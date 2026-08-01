@@ -1,5 +1,5 @@
 import React from 'react';
-const ctaBgImage = '/assets/Remove_card_stuff_from_image_202607301617 3.png';
+import ctaBgImage from '../../assets/Remove_card_stuff_from_image_202607301617 3.png';
 
 interface CtaFooterSectionProps {
   onOrderSample?: () => void;

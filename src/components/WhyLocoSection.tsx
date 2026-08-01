@@ -96,10 +96,8 @@ export function WhyLocoSection({ onOrderSample }: WhyLocoSectionProps) {
                 loop
                 muted
                 playsInline
-              >
-                <source src={leftCardVideo} type="video/mp4" />
-                <source src="/assets/background video.mp4" type="video/mp4" />
-              </video>
+                src={leftCardVideo}
+              />
               <div className="absolute inset-0 bg-black/20 z-0 pointer-events-none" />
 
               {/* Inner Content Padding Container */}
