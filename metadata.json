@@ -1,0 +1,6 @@
+{
+  "name": "Loco Studios",
+  "description": "Full-screen hero section for Loco Studios atmospheric comic books brand",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
