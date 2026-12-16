@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { MapCursor } from "@/components/map-cursor";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
@@ -21,7 +22,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={inter.variable}>
       <body className="bg-ink font-sans text-white">
         <SmoothScroll />
-        {children}
+        <MapCursor />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );
