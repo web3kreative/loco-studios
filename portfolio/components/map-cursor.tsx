@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 
 /**
  * Site-wide night map background + navigation-arrow cursor.
- * - The map is barely visible everywhere; a glow around the pointer reveals the streets.
+ * - The page stays plain dark; only a soft glow around the pointer reveals the streets.
  * - On mouse devices the cursor is a glowing arrow that turns toward its direction
  *   of travel and leaves a fading light trail.
- * - On touch devices there is no arrow: the glow follows the finger and drifts when idle.
+ * - On touch devices there is no arrow: the glow follows the finger, then fades away.
  */
 export function MapCursor() {
   const layer = useRef<HTMLDivElement>(null);
@@ -25,7 +25,7 @@ export function MapCursor() {
     let angle = 0;
     let hovering = false;
     let lastMove = 0;
-    let visible = !fine; // arrow appears after the first mouse move
+    let visible = false; // nothing shows until the pointer moves
     const trail: { x: number; y: number; t: number }[] = [];
 
     const cv = canvas.current!;
@@ -43,7 +43,7 @@ export function MapCursor() {
       target.y = e.clientY;
       lastMove = performance.now();
       if (!visible) {
-        visible = true;
+        if (fine) visible = true;
         pos.x = target.x;
         pos.y = target.y;
       }
@@ -61,13 +61,9 @@ export function MapCursor() {
 
     let raf = 0;
     const tick = (now: number) => {
-      // idle drift on touch screens so the map still feels alive
-      if (!fine && now - lastMove > 2500) {
-        const t = now / 4000;
-        target.x = window.innerWidth * (0.5 + Math.sin(t) * 0.25);
-        target.y = window.innerHeight * (0.45 + Math.cos(t * 0.8) * 0.15);
-      }
-      const k = fine ? 0.28 : 0.06;
+      // touch screens: plain dark until the finger moves, then fade out again
+      if (!fine) visible = now - lastMove < 1200;
+      const k = fine ? 0.28 : 0.2;
       const dx = target.x - pos.x;
       const dy = target.y - pos.y;
       pos.x += dx * k;
@@ -78,7 +74,7 @@ export function MapCursor() {
       if (l) {
         l.style.setProperty("--mx", `${pos.x}px`);
         l.style.setProperty("--my", `${pos.y}px`);
-        l.style.setProperty("--r", `${hovering ? 340 : 280}px`);
+        l.style.setProperty("--r", `${hovering ? 300 : 240}px`);
         l.style.setProperty("--on", visible ? "1" : "0");
       }
 
