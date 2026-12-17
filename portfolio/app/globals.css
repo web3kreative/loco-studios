@@ -48,33 +48,8 @@ html.lenis body {
   }
 }
 
-/* ---------- night map background + arrow cursor ---------- */
-.map-cursor,
-.map-cursor * {
+/* ---------- arrow cursor ---------- */
+.arrow-cursor,
+.arrow-cursor * {
   cursor: none !important;
-}
-
-.map-base,
-.map-reveal {
-  background-image: url("/images/map.webp");
-  background-size: cover;
-  background-position: center;
-}
-
-.map-base {
-  opacity: 0;
-}
-
-.map-reveal {
-  opacity: calc(var(--on, 1) * 0.55);
-  transition: opacity 0.4s;
-  -webkit-mask-image: radial-gradient(circle var(--r, 280px) at var(--mx, 50%) var(--my, 45%), #000 0%, rgba(0, 0, 0, 0.35) 40%, transparent 100%);
-  mask-image: radial-gradient(circle var(--r, 280px) at var(--mx, 50%) var(--my, 45%), #000 0%, rgba(0, 0, 0, 0.35) 40%, transparent 100%);
-}
-
-.map-glow {
-  opacity: var(--on, 1);
-  transition: opacity 0.4s;
-  background: radial-gradient(circle calc(var(--r, 280px) * 0.9) at var(--mx, 50%) var(--my, 45%), rgba(140, 175, 255, 0.07), rgba(140, 175, 255, 0.02) 45%, transparent 70%);
-  mix-blend-mode: screen;
 }
