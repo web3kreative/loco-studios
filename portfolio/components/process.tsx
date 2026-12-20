@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import type { MouseEvent } from "react";
 import { STEPS } from "@/lib/content";
-import { Label, Reveal, SectionTitle } from "./ui";
+import { Reveal, SectionTitle } from "./ui";
 
 function GlassCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
   const mx = useMotionValue(0.5);
@@ -66,9 +66,6 @@ export function Process() {
       <Image src="/images/process/sky.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-8 py-20 md:gap-12 md:px-20 md:py-[120px]">
         <Reveal className="flex flex-col gap-4 px-5 md:px-0">
-          <Label>
-            <span className="text-white/70">Process</span>
-          </Label>
           <SectionTitle>How we get there</SectionTitle>
         </Reveal>
         <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0">

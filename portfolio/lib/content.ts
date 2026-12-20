@@ -17,8 +17,6 @@ export const NAV = [
 ];
 
 export const HERO = {
-  greetingBefore: "Hi",
-  greetingAfter: "I’m Akin",
   sub: "I design apps and websites for Web3 and SaaS founders. I fix confusing flows in Figma and build sites that make the next step clear.",
 };
 
@@ -28,7 +26,6 @@ export const ABOUT = {
     "I take products that are hard to explain and make them easy to use.",
     "I design in Figma and ship in code, so the details survive the trip.",
   ],
-  signature: "Alimi Akin · Product designer · West Africa Time (UTC+1)",
 };
 
 export type Project = {

@@ -1,90 +1,129 @@
 "use client";
 
 import Image from "next/image";
-import { LINKS, PROMISES } from "@/lib/content";
-import { CallButtons, CheckIcon, Reveal } from "./ui";
+import { ShaderEffect, type Shader } from "@figma/expressive-components";
+import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { LINKS } from "@/lib/content";
+import {
+  manifest as lensManifest,
+  render as lensRender,
+  setup as lensSetup,
+} from "@/lib/custom-effects/CodeComponentId_505065ffcd2ca330e2c78951d58d5c7d9d78a08d_414";
+import { CallButtons } from "./ui";
 
-export function FinalCta() {
+// Lens distortion exactly as set in Figma.
+const shaders: Shader[] = [
+  {
+    setup: lensSetup,
+    render: lensRender,
+    manifest: lensManifest,
+    params: { chromaticMode: 0, distortionStrength: 0.5, aberrationStrength: 0.09999999403953552, centre: { x: 50, y: 50 }, quality: 1 },
+  },
+];
+
+const TAGS = [
+  { t: "UI Design", x: 131, y: 761 },
+  { t: "UX Design", x: 263, y: 691 },
+  { t: "Conversion", x: 453, y: 765 },
+  { t: "Intuitive", x: 671, y: 724 },
+];
+
+function Hand({ className, delay = 0 }: { className: string; delay?: number }) {
   return (
-    <section id="contact" className="mx-auto max-w-[1280px] px-5 py-16 md:px-20 md:py-[120px]">
-      <Reveal className="hairline flex flex-col items-center gap-5 rounded-3xl bg-surface px-5 py-12 text-center md:px-10 md:py-20">
-        <Image src="/images/avatar.png" alt="Alimi Akin" width={56} height={56} className="rounded-full" />
-        <h2 className="text-4xl font-medium tracking-[-1.8px] md:text-[56px] md:tracking-[-2.4px]">Got a product to fix?</h2>
-        <p className="max-w-[480px] text-lg leading-[1.4] tracking-[-0.3px] text-white/60">
-          Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.
-        </p>
-        <div className="mt-2 w-full sm:w-auto">
-          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
-        </div>
-        <a href={LINKS.email ? `mailto:${LINKS.email}` : "#contact"} className="text-base tracking-[-0.3px] text-white/60 underline underline-offset-4 hover:text-white">
-          Prefer to write? Send a message.
-        </a>
-        <div className="mt-3 h-px w-full max-w-[480px] bg-line/60" />
-        <ul className="flex flex-col items-center gap-2.5 md:flex-row md:gap-7">
-          {PROMISES.map((p) => (
-            <li key={p} className="flex items-center gap-2 text-sm tracking-[-0.2px] text-white/60">
-              <CheckIcon size={16} className="text-white/60" />
-              {p}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
+    <motion.div
+      animate={{ rotate: [-27, -19, -27], y: [0, -8, 0] }}
+      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay }}
+      whileHover={{ scale: 1.1 }}
+      className={`absolute ${className}`}
+    >
+      <Image src="/images/rock-hand.webp" alt="" fill sizes="161px" className="object-contain" />
+    </motion.div>
   );
 }
 
-const XIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
-const TgIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
-    <path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.4 2.9c.9-.3 1.7.2 1.5 1.4z" />
-  </svg>
-);
-
-export function Footer() {
-  const cols: [string, [string, string][]][] = [
-    ["Pages", [["Home", "#top"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]]],
-    ["Elsewhere", [["X", LINKS.x], ["Behance", LINKS.behance], ["Contra", LINKS.contra], ["Telegram", LINKS.telegram]]],
-    ["Contact", [["Book a call", LINKS.booking], [LINKS.email || "[your email]", LINKS.email ? `mailto:${LINKS.email}` : "#contact"]]],
-  ];
-  return (
-    <footer className="border-t-[0.5px] border-line">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 pt-12 pb-8 md:gap-14 md:px-20 md:pt-[72px] md:pb-10">
-        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2.5">
-              <Image src="/images/avatar.png" alt="" width={32} height={32} className="rounded-full" />
-              <span className="text-lg font-medium tracking-[-0.5px]">Alimi Akin</span>
-            </div>
-            <p className="text-sm tracking-[-0.3px] text-white/55">Product designer for Web3 and SaaS founders.</p>
-            <div className="flex items-center gap-3.5 text-white/80">
-              <a href={LINKS.x} aria-label="X" className="hover:text-white"><XIcon /></a>
-              <a href={LINKS.behance} aria-label="Behance" className="text-sm font-bold hover:text-white">Bē</a>
-              <a href={LINKS.telegram} aria-label="Telegram" className="hover:text-white"><TgIcon /></a>
-            </div>
+function Content({ mobile }: { mobile: boolean }) {
+  if (mobile) {
+    return (
+      <div className="relative h-[640px] w-[390px] bg-ink">
+        <Hand className="top-[40px] left-[262px] h-[110px] w-[106px]" />
+        <Hand className="top-[400px] left-[4px] h-[110px] w-[106px]" delay={0.6} />
+        <div className="absolute top-[150px] left-1/2 flex w-[350px] -translate-x-1/2 flex-col items-center gap-6 text-center">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-4xl font-medium tracking-[-1.6px]">Got a product to fix?</h2>
+            <p className="text-base leading-[1.4] tracking-[-0.3px] text-white/60">Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.</p>
           </div>
-          <div className="flex justify-between gap-6 md:gap-24">
-            {cols.map(([title, items]) => (
-              <div key={title} className="flex flex-col gap-3.5">
-                <p className="text-sm font-medium tracking-[-0.2px]">{title}</p>
-                {items.map(([label, href]) => (
-                  <a key={label} href={href} className="text-sm tracking-[-0.2px] text-white/55 transition-colors hover:text-white">
-                    {label}
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
+          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
         </div>
-        <div className="h-px w-full bg-line/60" />
-        <div className="flex flex-col gap-2 text-[13px] tracking-[-0.1px] text-white/45 md:flex-row md:justify-between">
-          <p>© 2026 Alimi Akin. Working worldwide from West Africa Time.</p>
-          <p>Designed in Figma. Built with Claude.</p>
-        </div>
+        <p className="absolute bottom-[34px] left-1/2 -translate-x-1/2 text-[48px] leading-none font-medium tracking-[-3.6px] whitespace-nowrap">DESIGN DOCTOR</p>
+        {TAGS.map((g, i) => (
+          <span key={g.t} style={{ left: 24 + i * 88, top: i % 2 ? 548 : 590 }} className="absolute rounded-full bg-[#1c1c1c]/45 p-1 text-[10px] font-medium tracking-[-0.8px] backdrop-blur-[2px]">
+            {g.t}
+          </span>
+        ))}
       </div>
-    </footer>
+    );
+  }
+  return (
+    <div className="relative h-[832px] w-[1280px] bg-ink">
+      <div className="absolute top-[262px] left-1/2 flex w-[499px] -translate-x-1/2 flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <h2 className="text-[56px] font-medium tracking-[-2.4px]">Got a product to fix?</h2>
+          <p className="w-[480px] text-lg leading-[1.4] tracking-[-0.3px] text-white/60">Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.</p>
+        </div>
+        <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} stackOnMobile={false} />
+      </div>
+      <Hand className="top-[178px] left-[969px] h-[167px] w-[161px]" />
+      <Hand className="top-[419px] left-[72px] h-[167px] w-[161px]" delay={0.6} />
+      <p className="absolute top-[671px] left-[99px] text-[148px] leading-none font-medium tracking-[-11.76px] whitespace-nowrap">DESIGN DOCTOR</p>
+      {TAGS.map((g) => (
+        <span key={g.t} style={{ left: g.x, top: g.y }} className="absolute rounded-full bg-[#1c1c1c]/45 p-[4.3px] text-[10.4px] font-medium tracking-[-0.86px] backdrop-blur-[2px]">
+          {g.t}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Final call to action. The section is laid out at the Figma frame size
+ * (1280×832 desktop, 390×640 phone) and scaled to fit, then run through
+ * Figma's lens distortion shader. Browsers without WebGPU + HTML-in-Canvas
+ * show the same section without the distortion.
+ */
+export function FinalCta() {
+  const box = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+
+  useEffect(() => {
+    const el = box.current!;
+    const ro = new ResizeObserver(() => setW(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const mobile = w > 0 && w < 768;
+  const baseW = mobile ? 390 : 1280;
+  const baseH = mobile ? 640 : 832;
+  const scale = w ? Math.min(w / baseW, 1) : 1;
+  const width = Math.round(baseW * scale);
+  const height = Math.round(baseH * scale);
+
+  return (
+    <section id="contact" className="overflow-hidden">
+      <div ref={box} className="mx-auto w-full max-w-[1280px]" style={{ height: w ? height : undefined }}>
+        {w > 0 && (
+          <div className="mx-auto" style={{ width, height }}>
+            <ShaderEffect key={`${width}x${height}`} shaders={shaders} width={width} height={height}>
+              <div style={{ width, height, overflow: "hidden" }}>
+                <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+                  <Content mobile={mobile} />
+                </div>
+              </div>
+            </ShaderEffect>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

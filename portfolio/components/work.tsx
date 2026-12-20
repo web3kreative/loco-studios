@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { MouseEvent } from "react";
 import { PROJECTS, type Project } from "@/lib/content";
-import { Label, Reveal, SectionTitle } from "./ui";
+import { Reveal } from "./ui";
 
 function Card({ p, i }: { p: Project; i: number }) {
   const x = useSpring(useMotionValue(0), { stiffness: 300, damping: 30 });
@@ -52,12 +52,27 @@ function Card({ p, i }: { p: Project; i: number }) {
 
 export function Work() {
   return (
-    <section id="work" className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-20 md:gap-12 md:px-20 md:py-[120px]">
-      <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-4">
-          <Label>Work</Label>
-          <SectionTitle>Selected work</SectionTitle>
-        </div>
+    <section id="work" className="mx-auto flex max-w-[1280px] flex-col gap-12 px-5 py-20 md:gap-20 md:px-20 md:py-[120px]">
+      <Reveal className="flex items-center justify-center gap-2 md:gap-2.5">
+        <h2 className="text-[42px] leading-[1.02] font-medium tracking-[-2px] italic sm:text-[80px] md:text-[120px] md:tracking-[-6px]">
+          SELECTED
+          <br />
+          WORK
+        </h2>
+        <motion.div
+          animate={{ y: [0, -10, 0], rotate: [0, 3, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="relative aspect-[327/245] w-[30vw] max-w-[327px] shrink-0"
+        >
+          <Image src="/images/work-icon.webp" alt="" fill sizes="327px" className="object-contain" />
+        </motion.div>
+      </Reveal>
+      <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-14">
+        {PROJECTS.map((p, i) => (
+          <Card key={p.name} p={p} i={i} />
+        ))}
+      </div>
+      <Reveal className="flex justify-end">
         <a href="#" className="group flex items-center gap-1.5 text-base font-medium tracking-[-0.3px] text-white/90">
           See all projects
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden>
@@ -65,11 +80,6 @@ export function Work() {
           </svg>
         </a>
       </Reveal>
-      <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-14">
-        {PROJECTS.map((p, i) => (
-          <Card key={p.name} p={p} i={i} />
-        ))}
-      </div>
     </section>
   );
 }

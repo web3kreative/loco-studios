@@ -2,13 +2,12 @@
 
 import { motion } from "motion/react";
 import { ADD_ON, LINKS, SERVICES, SERVICES_NOTE } from "@/lib/content";
-import { CheckIcon, Label, Reveal, SectionTitle } from "./ui";
+import { CheckIcon, Reveal, SectionTitle } from "./ui";
 
 export function Services() {
   return (
     <section id="services" className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-20 md:gap-12 md:px-20 md:py-[120px]">
       <Reveal className="flex flex-col gap-4">
-        <Label>Services</Label>
         <SectionTitle>What I can do for you</SectionTitle>
         <p className="text-lg tracking-[-0.3px] text-white/60">Two main services. Each one ends with something you can use, not just something to look at.</p>
       </Reveal>

@@ -1,5 +1,5 @@
 import { About } from "@/components/about";
-import { FinalCta, Footer } from "@/components/cta-footer";
+import { FinalCta } from "@/components/cta-footer";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
@@ -22,7 +22,6 @@ export default function Home() {
         <Faq />
         <FinalCta />
       </main>
-      <Footer />
     </>
   );
 }
