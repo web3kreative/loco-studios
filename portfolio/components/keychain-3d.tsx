@@ -13,22 +13,30 @@ import {
   useSphericalJoint,
   type RapierRigidBody,
 } from "@react-three/rapier";
-import { useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 
 /* ---------- materials ---------- */
 
 const metal = new THREE.MeshStandardMaterial({ color: "#dfe2e7", metalness: 1, roughness: 0.16 });
 const rubber = new THREE.MeshStandardMaterial({ color: "#151517", roughness: 0.62 });
-const glossy = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12 });
+const glossyCache = new Map<string, THREE.MeshPhysicalMaterial>();
+const glossy = (color: string) => {
+  let m = glossyCache.get(color);
+  if (!m) {
+    m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12 });
+    glossyCache.set(color, m);
+  }
+  return m;
+};
 const purpleGlass = new THREE.MeshPhysicalMaterial({
-  color: "#b59bff",
-  roughness: 0.06,
-  transmission: 0.9,
-  thickness: 0.35,
-  ior: 1.45,
-  attenuationColor: new THREE.Color("#7c4dff"),
-  attenuationDistance: 0.6,
+  color: "#9d7bff",
+  emissive: "#3a1d8f",
+  emissiveIntensity: 0.35,
+  roughness: 0.08,
   clearcoat: 1,
+  clearcoatRoughness: 0.05,
+  transparent: true,
+  opacity: 0.92,
 });
 const cream = new THREE.MeshPhysicalMaterial({ color: "#efe3cc", roughness: 0.45, clearcoat: 0.4 });
 
@@ -256,7 +264,9 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
       const m = charm.current.mass();
       const dt = 1 / 60;
       // soft spring (scaled by weight) with a little damping so it doesn't wobble forever
-      charm.current.applyImpulse({ x: ((def.spread - p.x) * 60 - v.x * 1.5) * m * dt, y: 0, z: ((z - p.z) * 30 - v.z) * m * dt }, true);
+      if (Math.abs(def.spread - p.x) > 0.01 || Math.abs(v.x) > 0.01 || Math.abs(z - p.z) > 0.01) {
+        charm.current.applyImpulse({ x: ((def.spread - p.x) * 60 - v.x * 1.5) * m * dt, y: 0, z: ((z - p.z) * 30 - v.z) * m * dt }, true);
+      }
     }
 
     // follow the pointer while dragging
@@ -371,24 +381,38 @@ function Rig() {
   );
 }
 
-/** Real-time 3D keychain: drag, fling or tap any charm. */
+/** Real-time 3D keychain: drag, fling or tap any charm. Pauses completely while off screen. */
 export default function Keychain3D() {
   const box = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px" });
+    io.observe(box.current!);
+    const onVis = () => setVisible(!document.hidden && box.current!.getBoundingClientRect().bottom > -100);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, []);
+
   return (
     <div ref={box} className="h-[300px] w-full md:h-[360px]" style={{ touchAction: "pan-y" }}>
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
+        frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0.25, 10], fov: 19 }}
-        gl={{ alpha: true, antialias: true }}
+        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         eventSource={box as RefObject<HTMLElement>}
         aria-label="3D keychain you can drag"
       >
         <ambientLight intensity={0.35} />
         <directionalLight position={[3, 4, 5]} intensity={1.6} />
-        <Physics gravity={[0, -14, 0]} timeStep={1 / 60} numSolverIterations={16}>
+        <Physics gravity={[0, -14, 0]} timeStep={1 / 60} numSolverIterations={8} paused={!visible}>
           <Rig />
         </Physics>
-        <Environment resolution={256}>
+        <Environment resolution={64} frames={1}>
           <Lightformer intensity={2.2} position={[0, 4, 4]} scale={[10, 2, 1]} />
           <Lightformer intensity={1.4} position={[-5, 1, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />
           <Lightformer intensity={1.4} position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />

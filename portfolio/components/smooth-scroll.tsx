@@ -5,7 +5,7 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return;
     const lenis = new Lenis({ duration: 1.1, anchors: { offset: -80 } });
     let id = 0;
     const raf = (t: number) => {

@@ -29,12 +29,11 @@ const TAGS = [
   { t: "Intuitive", x: 671, y: 724 },
 ];
 
-function Hand({ className, delay = 0 }: { className: string; delay?: number }) {
+function Hand({ className }: { className: string }) {
   return (
     <motion.div
-      animate={{ rotate: [-27, -19, -27], y: [0, -8, 0] }}
-      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay }}
-      whileHover={{ scale: 1.1 }}
+      initial={{ rotate: -27 }}
+      whileHover={{ rotate: [-27, -15, -30, -27], scale: 1.1, transition: { duration: 0.6 } }}
       className={`absolute ${className}`}
     >
       <Image src="/images/rock-hand.webp" alt="" fill sizes="161px" className="object-contain" />
@@ -47,7 +46,7 @@ function Content({ mobile }: { mobile: boolean }) {
     return (
       <div className="relative h-[640px] w-[390px] bg-ink">
         <Hand className="top-[40px] left-[262px] h-[110px] w-[106px]" />
-        <Hand className="top-[70px] left-[14px] h-[100px] w-[96px]" delay={0.6} />
+        <Hand className="top-[70px] left-[14px] h-[100px] w-[96px]" />
         <div className="absolute top-[150px] left-1/2 flex w-[350px] -translate-x-1/2 flex-col items-center gap-6 text-center">
           <div className="flex flex-col gap-2">
             <h2 className="text-4xl font-medium tracking-[-1.6px]">Got a product to fix?</h2>
@@ -74,7 +73,7 @@ function Content({ mobile }: { mobile: boolean }) {
         <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} stackOnMobile={false} />
       </div>
       <Hand className="top-[178px] left-[969px] h-[167px] w-[161px]" />
-      <Hand className="top-[419px] left-[72px] h-[167px] w-[161px]" delay={0.6} />
+      <Hand className="top-[419px] left-[72px] h-[167px] w-[161px]" />
       <p className="absolute top-[671px] left-[99px] text-[148px] leading-none font-medium tracking-[-11.76px] whitespace-nowrap">DESIGN DOCTOR</p>
       {TAGS.map((g) => (
         <span key={g.t} style={{ left: g.x, top: g.y }} className="absolute rounded-full bg-[#1c1c1c]/45 p-[4.3px] text-[10.4px] font-medium tracking-[-0.86px] backdrop-blur-[2px]">

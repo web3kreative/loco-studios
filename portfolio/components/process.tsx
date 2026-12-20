@@ -36,7 +36,7 @@ function GlassCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
         onMouseMove={move}
         onMouseLeave={leave}
         style={{ rotateX: rx, rotateY: ry }}
-        className="relative h-[340px] overflow-hidden rounded-xl border border-white/35 bg-white/[0.08] backdrop-blur-xl"
+        className="relative h-[340px] overflow-hidden rounded-xl border border-white/35 bg-white/[0.12] backdrop-blur-sm md:bg-white/[0.08] md:backdrop-blur-xl"
       >
         {/* crosshair + ring */}
         <span className="absolute inset-y-0 left-1/2 w-px bg-white/[0.18]" />
