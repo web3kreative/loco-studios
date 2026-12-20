@@ -65,21 +65,44 @@ function CursorCharm() {
   );
 }
 
-function FobCharm() {
-  const keys: [number, number, string][] = [
-    [-0.12, 0.14, "#ff3b30"], [0.12, 0.14, "#ff8a00"],
-    [-0.12, -0.1, "#7c4dff"], [0.12, -0.1, "#22c55e"],
-    [0, -0.34, "#2f6bff"],
-  ];
+// Rounded rectangle with its own radius per corner: [top-left, top-right, bottom-right, bottom-left].
+function roundedRect(x0: number, y0: number, x1: number, y1: number, [tl, tr, br, bl]: number[]) {
+  const sh = new THREE.Shape();
+  sh.moveTo(x0 + bl, y0);
+  sh.lineTo(x1 - br, y0);
+  if (br) sh.quadraticCurveTo(x1, y0, x1, y0 + br);
+  sh.lineTo(x1, y1 - tr);
+  if (tr) sh.quadraticCurveTo(x1, y1, x1 - tr, y1);
+  sh.lineTo(x0 + tl, y1);
+  if (tl) sh.quadraticCurveTo(x0, y1, x0, y1 - tl);
+  sh.lineTo(x0, y0 + bl);
+  if (bl) sh.quadraticCurveTo(x0, y0, x0 + bl, y0);
+  return sh;
+}
+
+/** The Figma mark as five chunky glossy pieces. */
+function FigmaCharm() {
+  const pieces = useMemo(() => {
+    const u = 0.22; // one cell
+    const r = u / 2;
+    const extrude = (sh: THREE.Shape) =>
+      new THREE.ExtrudeGeometry(sh, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.018, bevelSegments: 4, curveSegments: 24 }).translate(0, 0, -0.045);
+    const blue = new THREE.Shape();
+    blue.absarc(r, 0, r * 0.98, 0, Math.PI * 2, false);
+    return [
+      { g: extrude(roundedRect(-u, r, 0, 3 * r, [r, 0, 0, r])), c: "#f24e1e" }, // top left
+      { g: extrude(roundedRect(0, r, u, 3 * r, [0, r, r, 0])), c: "#ff7262" }, // top right
+      { g: extrude(roundedRect(-u, -r, 0, r, [r, 0, 0, r])), c: "#a259ff" }, // middle left
+      { g: extrude(blue), c: "#1abcfe" }, // middle right (circle)
+      { g: extrude(roundedRect(-u, -3 * r, 0, -r, [r, 0, r, r])), c: "#0acf83" }, // bottom left
+    ];
+  }, []);
   return (
     <group>
-      <RoundedBox args={[0.62, 0.92, 0.18]} radius={0.08} smoothness={4} material={rubber} />
-      {keys.map(([x, y, c], i) => (
-        <RoundedBox key={i} args={[0.2, 0.2, 0.08]} radius={0.04} smoothness={3} position={[x, y, 0.1]} material={glossy(c)} />
+      {pieces.map((p, i) => (
+        <mesh key={i} geometry={p.g} material={glossy(p.c)} />
       ))}
-      <mesh position={[0, 0.56, 0]} material={glossy("#e8342b")}>
-        <torusGeometry args={[0.09, 0.02, 10, 24]} />
-      </mesh>
+      <JumpRing y={0.4} />
     </group>
   );
 }
@@ -179,7 +202,7 @@ type CharmDef = {
 
 const CHARMS: CharmDef[] = [
   { id: "cursor", angle: -76, seg: 0.16, spread: -1.2, top: 0.42, size: [0.22, 0.36, 0.08], node: <CursorCharm /> },
-  { id: "fob", angle: -46, seg: 0.2, spread: -0.78, top: 0.6, size: [0.31, 0.46, 0.09], node: <FobCharm /> },
+  { id: "figma", angle: -46, seg: 0.22, spread: -0.78, top: 0.4, size: [0.22, 0.33, 0.07], node: <FigmaCharm /> },
   { id: "person", angle: -16, seg: 0.18, spread: -0.26, top: 0.46, size: [0.26, 0.4, 0.09], node: <PersonCharm /> },
   { id: "tag", angle: 14, seg: 0.12, spread: 0.24, top: 0.98, size: [0.14, 0.86, 0.04], node: <TagCharm /> },
   { id: "keys", angle: 44, seg: 0.18, spread: 0.74, top: 0.62, size: [0.22, 0.54, 0.08], node: <KeysCharm /> },
@@ -352,10 +375,10 @@ function Rig() {
 export default function Keychain3D() {
   const box = useRef<HTMLDivElement>(null);
   return (
-    <div ref={box} className="h-[380px] w-full md:h-[460px]" style={{ touchAction: "pan-y" }}>
+    <div ref={box} className="h-[300px] w-full md:h-[360px]" style={{ touchAction: "pan-y" }}>
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0, 10], fov: 24 }}
+        camera={{ position: [0, 0.25, 10], fov: 19 }}
         gl={{ alpha: true, antialias: true }}
         eventSource={box as RefObject<HTMLElement>}
         aria-label="3D keychain you can drag"

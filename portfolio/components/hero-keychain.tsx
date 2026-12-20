@@ -8,7 +8,7 @@ import { Keychain } from "./keychain";
 // The 3D scene is loaded on the client only, after the page.
 const Keychain3D = dynamic(() => import("./keychain-3d"), {
   ssr: false,
-  loading: () => <div className="h-[380px] w-full md:h-[460px]" />,
+  loading: () => <div className="h-[300px] w-full md:h-[360px]" />,
 });
 
 const subscribe = () => () => {};
@@ -31,7 +31,7 @@ export function HeroKeychain({ sway }: { sway: MotionValue<number> }) {
   const webgl = useSyncExternalStore(subscribe, hasWebGL, () => null);
   const mode = webgl === null ? "pending" : webgl ? "3d" : "2d";
 
-  if (mode === "pending") return <div className="h-[380px] w-full md:h-[460px]" />;
+  if (mode === "pending") return <div className="h-[300px] w-full md:h-[360px]" />;
   if (mode === "2d") return <Keychain sway={sway} />;
   return <Keychain3D />;
 }

@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
 
-const pill = "hairline rounded-full bg-raised/80 backdrop-blur-md";
+const pill = "hairline rounded-full bg-raised/45 backdrop-blur-xl backdrop-saturate-150";
 
 export function Nav() {
   const { scrollY } = useScroll();
