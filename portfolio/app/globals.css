@@ -47,9 +47,3 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ---------- arrow cursor ---------- */
-.arrow-cursor,
-.arrow-cursor * {
-  cursor: none !important;
-}

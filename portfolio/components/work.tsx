@@ -18,7 +18,7 @@ function Card({ p, i }: { p: Project; i: number }) {
   return (
     <Reveal delay={(i % 2) * 0.1}>
       <a href="#" className="group flex flex-col gap-4" aria-label={`View ${p.name}`}>
-        <div onMouseMove={move} className="hairline relative aspect-[548/380] overflow-hidden rounded-2xl bg-raised md:cursor-none">
+        <div onMouseMove={move} className="hairline relative aspect-[548/380] overflow-hidden rounded-2xl bg-raised">
           {p.image ? (
             <Image
               src={p.image}
