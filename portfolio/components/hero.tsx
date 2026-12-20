@@ -3,7 +3,7 @@
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type MouseEvent } from "react";
 import { HERO, LINKS } from "@/lib/content";
-import { Keychain } from "./keychain";
+import { HeroKeychain } from "./hero-keychain";
 import { CallButtons } from "./ui";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -30,9 +30,9 @@ export function Hero() {
         animate={{ y: 0, opacity: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 70, damping: 9, delay: 0.1 }}
         style={{ transformOrigin: "50% 0%" }}
-        className="relative -mt-4 w-[min(897px,135vw)] shrink-0 md:-mt-6"
+        className="relative -mt-6 w-[min(1100px,100vw)] shrink-0 md:-mt-8"
       >
-        <Keychain sway={swing} />
+        <HeroKeychain sway={swing} />
       </motion.div>
 
       <motion.div style={{ y, opacity }} className="-mt-2 flex w-full max-w-[645px] flex-col items-center gap-[30px] text-center md:mt-0">
