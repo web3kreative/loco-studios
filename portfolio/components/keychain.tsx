@@ -14,7 +14,7 @@ const RING_CENTRE_Y = RING.y + RING.h / 2;
 // angle = where the chain leaves the ring, rest = how far the charm hangs out to the side.
 const CHARMS = [
   { id: "cursor", label: "Cursor", w: 88, h: 250, ax: 0.417, angle: -52, rest: 40 },
-  { id: "fob", label: "Colour keys", w: 94, h: 235, ax: 0.498, angle: -32, rest: 24 },
+  { id: "figma", label: "Figma", w: 101, h: 235, ax: 0.501, angle: -32, rest: 24 },
   { id: "person", label: "Person", w: 96, h: 290, ax: 0.497, angle: -12, rest: 8 },
   { id: "tag", label: "Intentional tag", w: 45, h: 380, ax: 0.494, angle: 8, rest: -6, z: 2 },
   { id: "keys", label: "Keyboard keys", w: 67, h: 300, ax: 0.495, angle: 28, rest: -22 },
