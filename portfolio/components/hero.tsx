@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type MouseEvent } from "react";
 import { HERO, LINKS } from "@/lib/content";
@@ -7,8 +8,9 @@ import { HeroKeychain } from "./hero-keychain";
 import { CallButtons } from "./ui";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const words: { t: string; italic?: boolean }[] = [
-  { t: "Make" }, { t: "your" }, { t: "product" }, { t: "easy", italic: true }, { t: "to" }, { t: "understand.", italic: true },
+const ORANGE = "#fe5704";
+const words: { t: string; italic?: boolean; orange?: boolean; after?: string }[] = [
+  { t: "Make" }, { t: "your" }, { t: "product" }, { t: "easy", italic: true, orange: true }, { t: "to" }, { t: "understand", italic: true, orange: true, after: "." },
 ];
 
 export function Hero() {
@@ -24,6 +26,10 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} onMouseMove={onMove} onMouseLeave={() => mx.set(0)} className="relative flex min-h-svh flex-col items-center overflow-hidden px-5 pb-20">
+      <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 h-[620px] w-[1100px] -translate-x-[calc(50%+34px)] md:h-[776px] md:w-[1378px] md:-translate-x-[calc(50%+43px)]">
+        <Image src="/images/hero-glow.webp" alt="" fill priority sizes="(min-width: 768px) 1378px, 1100px" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[28%] to-ink" />
+      </div>
       {/* drops in on load; each charm swings on its own when tapped */}
       <motion.div
         initial={{ y: -80, opacity: 0, rotate: -6 }}
@@ -46,7 +52,8 @@ export function Hero() {
                   transition={{ duration: 1, ease, delay: 0.35 + i * 0.07 }}
                   className={`inline-block ${w.italic ? "font-normal italic" : ""}`}
                 >
-                  {w.t}
+                  <span style={w.orange ? { color: ORANGE } : undefined}>{w.t}</span>
+                  {w.after}
                 </motion.span>
                 {i < words.length - 1 && "\u00a0"}
               </span>
@@ -64,7 +71,7 @@ export function Hero() {
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 1.05 }} className="w-full sm:w-auto">
-          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
+          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} size="lg" />
         </motion.div>
       </motion.div>
     </section>

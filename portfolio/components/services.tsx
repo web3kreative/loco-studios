@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ADD_ON, LINKS, SERVICES, SERVICES_NOTE } from "@/lib/content";
 import { CheckIcon, Reveal, SectionTitle } from "./ui";
@@ -18,15 +19,25 @@ export function Services() {
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              className="hairline flex h-full flex-col gap-7 rounded-[20px] bg-surface p-6 transition-colors hover:border-white/40 md:p-8"
+              className="hairline relative flex h-full flex-col gap-7 overflow-hidden rounded-[20px] bg-surface p-6 pt-20 transition-colors hover:border-white/40 md:p-8 md:pt-[88px]"
             >
-              <div className="flex flex-col gap-3">
+              {/* orange glow across the top; the two cards glow from opposite sides */}
+              <Image
+                src="/images/card-glow.webp"
+                alt=""
+                width={1337}
+                height={599}
+                aria-hidden
+                className="pointer-events-none absolute top-[-370px] max-w-none select-none"
+                style={{ left: i === 0 ? -124 : -696, width: 1337, height: 599 }}
+              />
+              <div className="relative flex flex-col gap-3">
                 <h3 className="text-2xl font-medium tracking-[-0.8px] md:text-[28px] md:tracking-[-1px]">{s.name}</h3>
                 <p className="text-xl font-medium tracking-[-0.6px] text-white/90">{s.price}</p>
                 <p className="text-base tracking-[-0.3px] text-white/60">{s.line}</p>
               </div>
-              <div className="h-px w-full bg-line/60" />
-              <div className="flex flex-1 flex-col gap-3.5">
+              <div className="relative h-px w-full bg-line/60" />
+              <div className="relative flex flex-1 flex-col gap-3.5">
                 <p className="text-sm font-medium tracking-[-0.2px] text-white/50">What you get</p>
                 <ul className="flex flex-col gap-3.5">
                   {s.items.map((it) => (
@@ -37,7 +48,7 @@ export function Services() {
                   ))}
                 </ul>
               </div>
-              <a href={LINKS.booking} className="self-stretch rounded-lg bg-white px-5 py-2.5 text-center text-lg font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.02] md:self-start">
+              <a href={LINKS.booking} className="relative self-stretch rounded-lg bg-white px-5 py-2.5 text-center text-lg font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.02] md:self-start">
                 {s.button}
               </a>
             </motion.div>

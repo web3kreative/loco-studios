@@ -67,14 +67,15 @@ export function CheckIcon({ size = 20, className = "" }: { size?: number; classN
 }
 
 /** Primary (white) and secondary (dark) call buttons, shared by the hero and the final CTA. */
-export function CallButtons({ booking, telegram, stackOnMobile = true }: { booking: string; telegram: string; stackOnMobile?: boolean }) {
+export function CallButtons({ booking, telegram, stackOnMobile = true, size = "md" }: { booking: string; telegram: string; stackOnMobile?: boolean; size?: "md" | "lg" }) {
+  const py = size === "lg" ? "py-[15px]" : "py-2.5";
   return (
     <div className={`flex gap-3 ${stackOnMobile ? "w-full flex-col sm:w-auto sm:flex-row" : "flex-row"}`}>
       <motion.a
         href={booking}
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
-        className="flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xl font-medium tracking-[-0.8px] text-ink shadow-[0_0_0_rgba(255,255,255,0)] transition-shadow hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)]"
+        className={`flex items-center justify-center gap-2 rounded-lg bg-white px-5 ${py} text-xl font-medium tracking-[-0.8px] text-ink shadow-[0_0_0_rgba(255,255,255,0)] transition-shadow hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)]`}
       >
         <MeetIcon />
         Book a call
@@ -83,7 +84,7 @@ export function CallButtons({ booking, telegram, stackOnMobile = true }: { booki
         href={telegram}
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
-        className="hairline flex items-center justify-center gap-2 rounded-lg bg-raised px-5 py-2.5 text-xl font-medium tracking-[-0.8px] text-white transition-colors hover:bg-[#222]"
+        className={`hairline flex items-center justify-center gap-2 rounded-lg bg-raised px-5 ${py} text-xl font-medium tracking-[-0.8px] text-white transition-colors hover:bg-[#222]`}
       >
         <TelegramIcon />
         Say hi on Telegram

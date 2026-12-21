@@ -1,171 +1,102 @@
 "use client";
 
 import Image from "next/image";
-import { ShaderEffect, type Shader } from "@figma/expressive-components";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
 import { LINKS } from "@/lib/content";
-import {
-  manifest as lensManifest,
-  render as lensRender,
-  setup as lensSetup,
-} from "@/lib/custom-effects/CodeComponentId_505065ffcd2ca330e2c78951d58d5c7d9d78a08d_414";
-import { CallButtons } from "./ui";
+import { CallButtons, Reveal } from "./ui";
 
-// Lens distortion exactly as set in Figma.
-const shaders: Shader[] = [
+// X, Telegram and Behance marks from Simple Icons (CC0).
+const SOCIALS = [
   {
-    setup: lensSetup,
-    render: lensRender,
-    manifest: lensManifest,
-    params: { chromaticMode: 0, distortionStrength: 0.5, aberrationStrength: 0.09999999403953552, centre: { x: 50, y: 50 }, quality: 1 },
+    label: "X (Twitter)",
+    href: LINKS.x,
+    size: 16,
+    path: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+  },
+  {
+    label: "Telegram",
+    href: LINKS.telegram,
+    size: 24,
+    path: "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
+  },
+  {
+    label: "Behance",
+    href: LINKS.behance,
+    size: 24,
+    path: "M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z",
   },
 ];
 
-const TAGS = [
-  { t: "UI Design", x: 131, y: 761 },
-  { t: "UX Design", x: 263, y: 691 },
-  { t: "Conversion", x: 453, y: 765 },
-  { t: "Intuitive", x: 671, y: 724 },
-];
-
-function Hand({ className }: { className: string }) {
+function Socials() {
   return (
-    <motion.div
-      initial={{ rotate: -27 }}
-      whileHover={{ rotate: [-27, -15, -30, -27], scale: 1.1, transition: { duration: 0.6 } }}
-      className={`absolute ${className}`}
-    >
-      <Image src="/images/rock-hand.webp" alt="" fill sizes="161px" className="object-contain" />
-    </motion.div>
-  );
-}
-
-function Content({ mobile }: { mobile: boolean }) {
-  if (mobile) {
-    return (
-      <div className="relative h-[640px] w-[390px] bg-ink">
-        <Hand className="top-[40px] left-[262px] h-[110px] w-[106px]" />
-        <Hand className="top-[70px] left-[14px] h-[100px] w-[96px]" />
-        <div className="absolute top-[150px] left-1/2 flex w-[350px] -translate-x-1/2 flex-col items-center gap-6 text-center">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-4xl font-medium tracking-[-1.6px]">Got a product to fix?</h2>
-            <p className="text-base leading-[1.4] tracking-[-0.3px] text-white/60">Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.</p>
-          </div>
-          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
-        </div>
-        <p className="absolute bottom-[34px] left-1/2 -translate-x-1/2 text-[48px] leading-none font-medium tracking-[-3.6px] whitespace-nowrap">DESIGN DOCTOR</p>
-        {TAGS.map((g, i) => (
-          <span key={g.t} style={{ left: 24 + i * 88, top: i % 2 ? 548 : 590 }} className="absolute rounded-full bg-[#1c1c1c]/45 p-1 text-[10px] font-medium tracking-[-0.8px] backdrop-blur-[2px]">
-            {g.t}
-          </span>
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div className="relative h-[832px] w-[1280px] bg-ink">
-      <div className="absolute top-[262px] left-1/2 flex w-[499px] -translate-x-1/2 flex-col items-center gap-8">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <h2 className="text-[56px] font-medium tracking-[-2.4px]">Got a product to fix?</h2>
-          <p className="w-[480px] text-lg leading-[1.4] tracking-[-0.3px] text-white/60">Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.</p>
-        </div>
-        <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} stackOnMobile={false} />
-      </div>
-      <Hand className="top-[178px] left-[969px] h-[167px] w-[161px]" />
-      <Hand className="top-[419px] left-[72px] h-[167px] w-[161px]" />
-      <p className="absolute top-[671px] left-[99px] text-[148px] leading-none font-medium tracking-[-11.76px] whitespace-nowrap">DESIGN DOCTOR</p>
-      {TAGS.map((g) => (
-        <span key={g.t} style={{ left: g.x, top: g.y }} className="absolute rounded-full bg-[#1c1c1c]/45 p-[4.3px] text-[10.4px] font-medium tracking-[-0.86px] backdrop-blur-[2px]">
-          {g.t}
-        </span>
+    <div className="flex items-center gap-4 p-1">
+      {SOCIALS.map((s) => (
+        <motion.a
+          key={s.label}
+          href={s.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={s.label}
+          whileHover={{ y: -2 }}
+          className="grid size-6 place-items-center text-white transition-opacity hover:opacity-70"
+        >
+          <svg width={s.size} height={s.size} viewBox="0 0 24 24" aria-hidden>
+            <path fill="currentColor" d={s.path} />
+          </svg>
+        </motion.a>
       ))}
     </div>
   );
 }
 
-// "Reach me" list under the closing section: label on the left, links on the right.
-const REACH: { label: string; links: { name: string; href: string }[] }[] = [
-  { label: "Instant", links: [{ name: "Telegram", href: LINKS.telegram }] },
-  { label: "Work", links: [{ name: "Behance", href: LINKS.behance }, { name: "Contra", href: LINKS.contra }] },
-  { label: "Updates", links: [{ name: "Twitter (X)", href: LINKS.x }] },
-];
-
-function Plus({ className }: { className: string }) {
+/** Big DESIGNER wordmark over an orange glow, scaled with the page width (Figma frame: 1181 × 324). */
+function Wordmark() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className={`absolute ${className}`}>
-      <path d="M8 0v16M0 8h16" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-function ReachMe() {
-  return (
-    <div className="mx-auto max-w-[1280px] px-5 pb-16 md:px-20 md:pb-24">
-      <div className="relative border-y-[0.5px] border-line/70 py-10 text-white/80 md:py-14">
-        <Plus className="-top-2 -right-2" />
-        <Plus className="-bottom-2 -left-2" />
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-y-5 md:grid-cols-[1fr_1fr_1fr]">
-          <p className="col-span-2 mb-3 text-sm tracking-[0.2px] text-white/50 uppercase md:col-span-1 md:row-span-3 md:mb-0">Reach me</p>
-          {REACH.map((r) => (
-            <div key={r.label} className="contents">
-              <p className="text-base tracking-[0.2px] text-white/40 uppercase">{r.label}</p>
-              <p className="flex flex-wrap gap-x-5 gap-y-1 text-base tracking-[-0.3px]">
-                {r.links.map((l) => (
-                  <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className="group relative text-white">
-                    {l.name}
-                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
-                  </a>
-                ))}
-              </p>
-            </div>
-          ))}
-        </div>
+    <div className="relative mx-auto aspect-[1181/324] w-full max-w-[1181px] overflow-hidden [container-type:inline-size]">
+      <div className="absolute" style={{ left: "-49.62%", top: "-91.98%", width: "192.38%", height: "394.44%" }}>
+        <Image src="/images/designer-bg.webp" alt="" fill sizes="(min-width: 1181px) 2272px, 190vw" className="object-cover" />
       </div>
+      <div className="absolute bg-[#0a0a0a]/[0.58]" style={{ left: "2.54%", right: "2.54%", top: "9.57%", bottom: 0 }} />
+      <p
+        aria-hidden
+        className="absolute left-1/2 -translate-x-1/2 font-semibold whitespace-nowrap text-white mix-blend-overlay"
+        style={{ top: "25.9%", fontSize: "19.53cqw", lineHeight: 1.21, letterSpacing: "-0.05em" }}
+      >
+        DESIGNER
+      </p>
     </div>
   );
 }
 
-/**
- * Final call to action. The section is laid out at the Figma frame size
- * (1280×832 desktop, 390×640 phone) and scaled to fit, then run through
- * Figma's lens distortion shader. Browsers without WebGPU + HTML-in-Canvas
- * show the same section without the distortion.
- */
+/** Closing section: call to action, socials, copyright and the DESIGNER wordmark. */
 export function FinalCta() {
-  const box = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(0);
-
-  useEffect(() => {
-    const el = box.current!;
-    const ro = new ResizeObserver(() => setW(el.clientWidth));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const mobile = w > 0 && w < 768;
-  const baseW = mobile ? 390 : 1280;
-  const baseH = mobile ? 640 : 832;
-  const scale = w ? Math.min(w / baseW, 1) : 1;
-  const width = Math.round(baseW * scale);
-  const height = Math.round(baseH * scale);
-
   return (
-    <section id="contact" className="overflow-hidden">
-      <div ref={box} className="mx-auto w-full max-w-[1280px]" style={{ height: w ? height : undefined }}>
-        {w > 0 && (
-          <div className="mx-auto" style={{ width, height }}>
-            <ShaderEffect key={`${width}x${height}`} shaders={shaders} width={width} height={height}>
-              <div style={{ width, height, overflow: "hidden" }}>
-                <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
-                  <Content mobile={mobile} />
-                </div>
-              </div>
-            </ShaderEffect>
+    <section id="contact" className="bg-black pt-16 md:pt-[91px]">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 md:flex-row md:items-start md:justify-between md:px-[45px]">
+        <Reveal className="flex flex-col gap-2 md:w-[499px]">
+          <h2 className="text-4xl font-medium tracking-[-1.6px] md:text-[56px] md:tracking-[-2.4px]">Got a product to fix?</h2>
+          <p className="max-w-[480px] text-lg leading-[1.4] tracking-[-0.3px] text-white/60 md:pl-2">
+            Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.
+          </p>
+          <div className="mt-6 hidden md:block">
+            <Socials />
           </div>
-        )}
+        </Reveal>
+        <Reveal delay={0.1} className="w-full md:w-auto">
+          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
+        </Reveal>
+        <div className="md:hidden">
+          <Socials />
+        </div>
       </div>
-      <ReachMe />
+
+      <p className="mt-20 text-center text-base font-medium tracking-[-0.05em] md:mt-[170px] md:text-lg">
+        © 2027 Designed &amp; Developed by Akin
+      </p>
+
+      <div className="mt-8 px-3 md:mt-[34px] md:px-[49px]">
+        <Wordmark />
+      </div>
     </section>
   );
 }
