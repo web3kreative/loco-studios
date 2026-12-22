@@ -71,7 +71,7 @@ export function Hero() {
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 1.05 }} className="w-full sm:w-auto">
-          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} size="lg" />
+          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} size="sm" />
         </motion.div>
       </motion.div>
     </section>
