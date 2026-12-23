@@ -33,16 +33,12 @@ function Charm({
   sway,
   register,
   onTap,
-  onSelect,
-  muted = false,
   tangle = 0,
 }: {
   c: (typeof CHARMS)[number];
   sway: MotionValue<number>;
   register: (fn: Knock) => void;
   onTap: (velocity: number) => void;
-  onSelect?: (id: string, el: HTMLElement) => void;
-  muted?: boolean;
   tangle?: number;
 }) {
   const knock = useMotionValue(tangle);
@@ -72,9 +68,8 @@ function Charm({
   return (
     <motion.div
       role="button"
-      aria-label={onSelect ? c.label : `Swing the ${c.label} charm`}
+      aria-label={`Swing the ${c.label} charm`}
       onPointerDown={tap}
-      onClick={onSelect && ((e) => onSelect(c.id, e.currentTarget))}
       style={{
         rotate,
         left: anchorX - c.w * c.ax,
@@ -85,11 +80,11 @@ function Charm({
         transformOrigin: `${c.ax * 100}% 0%`,
       }}
       whileHover={{ scale: 1.03 }}
-      className={`absolute touch-manipulation select-none ${onSelect ? "pointer-events-none" : "before:absolute before:inset-y-0 before:-inset-x-3 before:content-['']"}`}
+      className="pointer-events-none absolute touch-manipulation select-none"
     >
-      {/* as a menu, only the charm itself takes taps, so neighbours don't steal them */}
-      {onSelect && <span className="pointer-events-auto absolute" style={{ inset: BODY[c.id] }} />}
-      <Image src={`/images/charms/${c.id}.webp`} alt="" fill sizes={`${c.w * 2}px`} className={`pointer-events-none object-contain ${onSelect ? "transition-[filter,opacity] duration-300" : ""} ${muted ? "opacity-40 grayscale" : ""}`} draggable={false} />
+      {/* only the charm itself takes taps, not its chain, so neighbours don't steal them */}
+      <span className="pointer-events-auto absolute" style={{ inset: BODY[c.id] }} />
+      <Image src={`/images/charms/${c.id}.webp`} alt="" fill sizes={`${c.w * 2}px`} className="pointer-events-none object-contain" draggable={false} />
     </motion.div>
   );
 }
@@ -97,13 +92,9 @@ function Charm({
 /** A keychain where each charm swings on its own chain when tapped. */
 export function Keychain({
   sway,
-  onSelect,
-  active = null,
   tangled = false,
 }: {
   sway: MotionValue<number>;
-  onSelect?: (id: string, el: HTMLElement) => void;
-  active?: string | null;
   tangled?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -137,8 +128,6 @@ export function Keychain({
             sway={sway}
             register={(fn) => (knocks.current[i] = fn)}
             onTap={(v) => hit(i, v)}
-            onSelect={onSelect}
-            muted={active !== null && active !== c.id}
             tangle={tangled ? TANGLE[i] : 0}
           />
         ))}

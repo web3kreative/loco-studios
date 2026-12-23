@@ -96,7 +96,7 @@ export function Opening() {
       });
     });
     // fetch the 3D early, so it is at hand when the name is finished
-    if (!window.matchMedia("(pointer: coarse)").matches && window.innerWidth >= 768) import("./keychain-3d");
+    if (!window.matchMedia("(pointer: coarse)").matches && window.innerWidth >= 768) import("../keychain-3d");
 
     const place = (x: number, y: number) => (pointer.style.transform = `translate3d(${x}px, ${y}px, 0)`);
     /** drawing units → pixels in the frame */

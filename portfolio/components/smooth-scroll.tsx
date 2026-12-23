@@ -7,14 +7,6 @@ import { reveal } from "./v2/intro";
 
 let current: Lenis | null = null;
 
-/** Scroll to an element or a pixel position, through Lenis when it's running. */
-export function scrollToTarget(target: HTMLElement | number) {
-  if (current) return current.scrollTo(target, { duration: 1.4 });
-  const top = typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY;
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
-}
-
 /** A page opened from a link starts at its top. Without this, a glide still in progress carries on into the new page. */
 function useStartAtTop() {
   const path = usePathname();

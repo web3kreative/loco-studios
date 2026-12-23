@@ -311,12 +311,10 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
     down.current = { x: e.clientX, y: e.clientY, t: performance.now() };
     const t = charm.current!.translation();
     setDragged(new THREE.Vector3(e.point.x - t.x, e.point.y - t.y, 0));
-    document.body.style.cursor = "grabbing";
   };
   const onUp = (e: ThreeEvent<PointerEvent>) => {
     (e.target as Element).releasePointerCapture?.(e.pointerId);
     setDragged(false);
-    document.body.style.cursor = "";
     // a quick tap (no real drag) knocks the charm away from where it was hit
     const d = down.current;
     if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6 && performance.now() - d.t < 350) {
@@ -356,7 +354,7 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
         canSleep={false}
       >
         <CuboidCollider args={def.size} density={1} />
-        <group onPointerDown={onDown} onPointerUp={onUp} onPointerOver={() => (document.body.style.cursor = "grab")} onPointerOut={() => !dragged && (document.body.style.cursor = "")}>
+        <group onPointerDown={onDown} onPointerUp={onUp}>
           {def.node}
         </group>
       </RigidBody>
@@ -365,8 +363,12 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
   );
 }
 
-function Rig() {
+function Rig({ onReady }: { onReady?: () => void }) {
   const ring = useRef<RapierRigidBody>(null);
+  const frames = useRef(0);
+  useFrame(() => {
+    if (++frames.current === 3) onReady?.();
+  });
   return (
     <>
       <RigidBody ref={ring} type="fixed" position={[0, RING_Y, 0]} colliders={false}>
@@ -382,7 +384,7 @@ function Rig() {
 }
 
 /** Real-time 3D keychain: drag, fling or tap any charm. Pauses completely while off screen. */
-export default function Keychain3D() {
+export default function Keychain3D({ onReady }: { onReady?: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
 
@@ -410,7 +412,7 @@ export default function Keychain3D() {
         <ambientLight intensity={0.35} />
         <directionalLight position={[3, 4, 5]} intensity={1.6} />
         <Physics gravity={[0, -14, 0]} timeStep={1 / 60} numSolverIterations={8} paused={!visible}>
-          <Rig />
+          <Rig onReady={onReady} />
         </Physics>
         <Environment resolution={64} frames={1}>
           <Lightformer intensity={2.2} position={[0, 4, 4]} scale={[10, 2, 1]} />
