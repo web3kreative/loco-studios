@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
 
@@ -21,9 +22,9 @@ export function Nav() {
     >
       {/* Desktop */}
       <nav className={`hidden items-center gap-1 md:flex ${scrolled ? "drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)]" : ""}`}>
-        <a href="#top" className={`${pill} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
+        <Link href="/" className={`${pill} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
           akin
-        </a>
+        </Link>
         <div className={`${pill} flex items-center gap-5 py-1 pr-1 pl-5`}>
           {NAV.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70 transition-colors hover:text-white">
@@ -38,9 +39,9 @@ export function Nav() {
 
       {/* Mobile */}
       <nav className="flex w-full items-center justify-between md:hidden">
-        <a href="#top" className={`${pill} px-4 py-2.5 text-base font-semibold`}>
+        <Link href="/" className={`${pill} px-4 py-2.5 text-base font-semibold`}>
           akin
-        </a>
+        </Link>
         <div className="flex items-center gap-2">
           <a href={LINKS.booking} className="rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
             Book a call

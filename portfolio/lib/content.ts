@@ -2,8 +2,8 @@
 
 // TODO: replace these placeholders before launch.
 export const LINKS = {
-  booking: "#contact", // booking link (Cal.com, Calendly or Google Calendar)
-  telegram: "#contact", // https://t.me/your-handle
+  booking: "/#contact", // booking link (Cal.com, Calendly or Google Calendar)
+  telegram: "/#contact", // https://t.me/your-handle
   email: "", // public email
   x: "#",
   behance: "#",
@@ -11,9 +11,9 @@ export const LINKS = {
 };
 
 export const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Pricing", href: "#services" },
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Pricing", href: "/#services" },
 ];
 
 export const HERO = {
@@ -30,13 +30,14 @@ export const ABOUT = {
 
 export type Project = {
   name: string;
+  href?: string; // case study page, once it exists
   label: string;
   line: string;
   image?: string; // leave empty until a cover exists
 };
 
 export const PROJECTS: Project[] = [
-  { name: "Shade", label: "Payments wallet, hackathon concept", line: "Sending crypto to a phone number, email or link.", image: "/images/work/shade.webp" },
+  { name: "Shade", href: "/work/shade", label: "Payments wallet, hackathon concept", line: "Sending crypto to a phone number, email or link.", image: "/images/work/shade.webp" },
   { name: "Zerra", label: "Web3 creator platform", line: "Turning a creator's audience into paid campaigns, on one dashboard." },
   { name: "PlayRush", label: "Web3 gaming marketplace", line: "Games, rewards and a wallet in one place." },
   { name: "Raise Network", label: "Social design", line: "Explaining an on-chain product at a glance.", image: "/images/work/raise-network.webp" },
