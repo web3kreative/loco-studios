@@ -14,7 +14,7 @@ export function Faq() {
         <Label>FAQ</Label>
         <SectionTitle>Good questions to ask first</SectionTitle>
         <p className="text-base tracking-[-0.3px] text-white/60">Still unsure? Ask me on a call.</p>
-        <a href={LINKS.booking} className="mt-2 self-start rounded-lg bg-white px-5 py-2.5 text-lg font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.03]">
+        <a href={LINKS.booking} target="_blank" rel="noopener noreferrer" className="mt-2 self-start rounded-lg bg-white px-5 py-2.5 text-lg font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.03]">
           <Swap>Book a call</Swap>
         </a>
       </Reveal>

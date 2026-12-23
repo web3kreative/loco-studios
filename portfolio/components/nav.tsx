@@ -44,7 +44,7 @@ export function Nav({ base = "/" }: { base?: string }) {
               <Swap>{l.label}</Swap>
             </a>
           ))}
-          <a href={LINKS.booking} className="rounded-full bg-white px-3.5 py-[7px] text-sm font-medium tracking-[-0.3px] text-ink transition-transform hover:scale-[1.03]">
+          <a href={LINKS.booking} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-3.5 py-[7px] text-sm font-medium tracking-[-0.3px] text-ink transition-transform hover:scale-[1.03]">
             <Swap>Book a call</Swap>
           </a>
         </div>
@@ -56,7 +56,7 @@ export function Nav({ base = "/" }: { base?: string }) {
           akin
         </Link>
         <div className="flex items-center gap-2">
-          <a href={LINKS.booking} className="nav-in rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
+          <a href={LINKS.booking} target="_blank" rel="noopener noreferrer" className="nav-in rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
             <Swap>Book a call</Swap>
           </a>
           <button

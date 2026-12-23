@@ -98,6 +98,8 @@ export function CallButtons({ booking, telegram, stackOnMobile = true, size = "m
     <div className={`flex gap-3 ${stackOnMobile ? "w-full flex-col sm:w-auto sm:flex-row" : "flex-row"}`}>
       <motion.a
         href={booking}
+        target="_blank"
+        rel="noopener noreferrer"
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
         className={`flex items-center justify-center gap-2 rounded-lg bg-white px-5 ${py} ${text} font-medium text-ink shadow-[0_0_0_rgba(255,255,255,0)] transition-shadow hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)]`}
@@ -107,6 +109,8 @@ export function CallButtons({ booking, telegram, stackOnMobile = true, size = "m
       </motion.a>
       <motion.a
         href={telegram}
+        target="_blank"
+        rel="noopener noreferrer"
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.97 }}
         className={`hairline flex items-center justify-center gap-2 rounded-lg bg-raised px-5 ${py} ${text} font-medium text-white transition-colors hover:bg-[#222]`}

@@ -49,7 +49,7 @@ export function Services() {
                   ))}
                 </ul>
               </div>
-              <a href={LINKS.booking} className="relative self-stretch rounded-lg bg-white px-5 py-2.5 text-center text-lg leading-[22px] font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.02] md:self-start">
+              <a href={LINKS.booking} target="_blank" rel="noopener noreferrer" className="relative self-stretch rounded-lg bg-white px-5 py-2.5 text-center text-lg leading-[22px] font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.02] md:self-start">
                 <Swap>{s.button}</Swap>
               </a>
             </motion.div>
