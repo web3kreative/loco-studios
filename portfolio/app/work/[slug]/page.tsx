@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/case-study";
 import { FinalCta } from "@/components/cta-footer";
 import { Nav } from "@/components/nav";
-import { WordmarkV2 } from "@/components/v2/wordmark";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies";
 
 export async function generateStaticParams() {
@@ -27,7 +26,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
       <main className="bg-ink">
         <CaseStudy cs={cs} />
       </main>
-      <FinalCta wordmark={<WordmarkV2 />} />
+      <FinalCta />
     </>
   );
 }

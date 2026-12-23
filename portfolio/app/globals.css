@@ -86,3 +86,16 @@ html.lenis body {
   70% { transform: scale(1.08, 0.92); }
 }
 .flame { animation: flame 0.16s linear infinite; transform-origin: 50% 0; }
+
+/* ---------- footer ---------- */
+/* point at "fix?" and it comes loose; leave and it springs back into place */
+.fix-sign { transition: transform 0.7s cubic-bezier(0.3, 1.9, 0.5, 1); }
+@media (hover: hover) {
+  .fix-sign:hover { transform: rotate(13deg); transition: transform 0.6s cubic-bezier(0.3, 2.4, 0.6, 1); }
+  #contact a:hover .tg-plane { animation: tg-fly 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+}
+@keyframes tg-fly {
+  45% { transform: translate(20px, -16px); }
+  46% { transform: translate(-20px, 16px); }
+  100% { transform: none; }
+}

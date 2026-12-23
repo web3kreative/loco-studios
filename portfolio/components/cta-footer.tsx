@@ -1,18 +1,20 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { LINKS } from "@/lib/content";
-import { CallButtons, Reveal } from "./ui";
+import { CallButtons } from "./ui";
+import { Wordmark } from "./wordmark";
 
-// X, Telegram and Behance marks from Simple Icons (CC0).
+const ease = [0.16, 1, 0.3, 1] as const;
+
+// X from Bootstrap Icons (MIT), as in Figma. Telegram and Behance from Simple Icons (CC0).
 const SOCIALS = [
   {
     label: "X (Twitter)",
     href: LINKS.x,
     size: 16,
-    path: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+    box: 16,
+    path: "M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z",
   },
   {
     label: "Telegram",
@@ -28,75 +30,113 @@ const SOCIALS = [
   },
 ];
 
-function Socials() {
+function Socials({ className = "" }: { className?: string }) {
   return (
-    <div className="flex items-center gap-4 p-1">
-      {SOCIALS.map((s) => (
+    <div className={`flex items-center gap-4 p-1 ${className}`}>
+      {SOCIALS.map((s, i) => (
         <motion.a
           key={s.label}
           href={s.href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={s.label}
-          whileHover={{ y: -2 }}
-          className="grid size-6 place-items-center text-white transition-opacity hover:opacity-70"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease, delay: 0.45 + i * 0.07 }}
+          className="group relative grid h-6 place-items-center overflow-hidden"
+          style={{ width: s.size }}
         >
-          <svg width={s.size} height={s.size} viewBox="0 0 24 24" aria-hidden>
-            <path fill="currentColor" d={s.path} />
-          </svg>
+          {/* rolls over to an orange copy of itself */}
+          <span className="flex flex-col gap-2 transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.15,1)] group-hover:-translate-y-8" style={{ marginBottom: -32 }}>
+            {["text-white", "text-[#fe5704]"].map((c) => (
+              <span key={c} className={`grid h-6 place-items-center ${c}`}>
+                <svg width={s.size} height={s.size} viewBox={`0 0 ${s.box ?? 24} ${s.box ?? 24}`} aria-hidden>
+                  <path fill="currentColor" d={s.path} />
+                </svg>
+              </span>
+            ))}
+          </span>
         </motion.a>
       ))}
     </div>
   );
 }
 
-/** Big DESIGNER wordmark over an orange glow, scaled with the page width (Figma frame: 1181 × 324). */
-function Wordmark() {
+/** The word "fix" lands crooked, hangs for a moment, then gets fixed. Point at it to knock it loose again. */
+function Heading() {
+  const calm = useReducedMotion();
   return (
-    <div className="relative mx-auto aspect-[1181/324] w-full max-w-[1181px] overflow-hidden [container-type:inline-size]">
-      <div className="absolute" style={{ left: "-49.62%", top: "-91.98%", width: "192.38%", height: "394.44%" }}>
-        <Image src="/images/designer-bg.webp" alt="" fill sizes="(min-width: 1181px) 2272px, 190vw" className="object-cover" />
-      </div>
-      <div className="absolute bg-[#0a0a0a]/[0.58]" style={{ left: "2.54%", right: "2.54%", top: "9.57%", bottom: 0 }} />
-      <p
+    <motion.h2
+      initial="down"
+      whileInView="up"
+      viewport={{ once: true, amount: 0.8 }}
+      transition={{ staggerChildren: calm ? 0 : 0.08 }}
+      aria-label="Got a product to fix?"
+      className="text-4xl leading-[1.21] font-medium tracking-[-0.038em] whitespace-nowrap md:text-[56px]"
+    >
+      {["Got", "a", "product", "to"].map((w) => (
+        <span key={w} aria-hidden className="-mb-[0.2em] inline-block overflow-hidden pb-[0.2em] align-top">
+          <motion.span className="inline-block" variants={{ down: { y: "115%" }, up: { y: "0%", transition: { duration: calm ? 0 : 0.9, ease } } }}>
+            {w}&nbsp;
+          </motion.span>
+        </span>
+      ))}
+      <motion.span
         aria-hidden
-        className="absolute left-1/2 -translate-x-1/2 font-semibold whitespace-nowrap text-white mix-blend-overlay"
-        style={{ top: "25.9%", fontSize: "19.53cqw", lineHeight: 1.21, letterSpacing: "-0.05em" }}
+        className="inline-block align-top"
+        variants={{ down: { opacity: 0, y: "60%" }, up: { opacity: 1, y: "0%", transition: { duration: calm ? 0 : 0.7, ease } } }}
       >
-        DESIGNER
-      </p>
-    </div>
+        <span className="fix-sign inline-block origin-[6%_30%]">
+          <motion.span
+            className="inline-block origin-[6%_30%]"
+            variants={{
+              down: { rotate: 0 },
+              up: calm ? { rotate: 0 } : { rotate: [0, 19, 9, 15, 12, 13, 13, -3, 1, 0], transition: { duration: 2.3, times: [0, 0.16, 0.27, 0.37, 0.46, 0.54, 0.76, 0.84, 0.92, 1], delay: 0.35 } },
+            }}
+          >
+            fix?
+          </motion.span>
+        </span>
+      </motion.span>
+    </motion.h2>
   );
 }
 
-/** Closing section: call to action, socials, copyright and the DESIGNER wordmark. */
-export function FinalCta({ wordmark = <Wordmark /> }: { wordmark?: ReactNode }) {
+/** Closing section: call to action, socials, copyright and the DESIGNER panel. */
+export function FinalCta() {
   return (
-    <section id="contact" className="bg-black pt-16 md:pt-[91px]">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 md:flex-row md:items-start md:justify-between md:px-[45px]">
-        <Reveal className="flex flex-col gap-2 md:w-[499px]">
-          <h2 className="text-4xl font-medium tracking-[-1.6px] md:text-[56px] md:tracking-[-2.4px]">Got a product to fix?</h2>
-          <p className="max-w-[480px] text-lg leading-[1.4] tracking-[-0.3px] text-white/60 md:pl-2">
+    <section id="contact" className="overflow-x-clip bg-black pt-16 md:pt-[91px]">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 md:flex-row md:items-start md:justify-between md:gap-4 md:pr-[50px] md:pl-[41px]">
+        <div className="flex flex-col gap-2 md:w-[499px]">
+          <Heading />
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, ease, delay: 0.3 }}
+            className="max-w-[490px] text-lg leading-[1.4] tracking-[-0.38px] text-white/60 md:pl-2.5"
+          >
             Tell me what you&apos;re building and what isn&apos;t working. I&apos;ll reply within 24 hours.
-          </p>
-          <div className="mt-6 hidden md:block">
-            <Socials />
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="w-full md:w-auto">
-          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
-        </Reveal>
-        <div className="md:hidden">
-          <Socials />
+          </motion.p>
+          <Socials className="mt-[25px] hidden md:ml-[9px] md:flex" />
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, ease, delay: 0.4 }}
+          className="w-full md:w-auto"
+        >
+          <CallButtons booking={LINKS.booking} telegram={LINKS.telegram} />
+        </motion.div>
+        <Socials className="self-start md:hidden" />
       </div>
 
-      <p className="mt-20 text-center text-base font-medium tracking-[-0.05em] md:mt-[170px] md:text-lg">
-        © 2027 Designed &amp; Developed by Akin
-      </p>
+      <p className="mt-20 text-center text-base leading-[1.21] font-medium tracking-[-0.05em] md:mt-[170px] md:text-lg">© 2027 Designed &amp; Developed by Akin</p>
 
-      <div className="mt-8 px-3 md:mt-[34px] md:px-[49px]">
-        {wordmark}
+      <div className="mt-8 px-5 md:mt-[34px] md:px-[49px]">
+        <Wordmark />
       </div>
     </section>
   );

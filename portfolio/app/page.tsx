@@ -6,7 +6,6 @@ import { Testimonials } from "@/components/testimonials";
 import { HeroV2 } from "@/components/v2/hero";
 import { NavV2 } from "@/components/v2/nav";
 import { ProcessLaunch } from "@/components/v2/process-launch";
-import { WordmarkV2 } from "@/components/v2/wordmark";
 import { WorkStack } from "@/components/v2/work-stack";
 
 export default function Home() {
@@ -21,7 +20,7 @@ export default function Home() {
         <ProcessLaunch />
         <Testimonials />
         <Faq />
-        <FinalCta wordmark={<WordmarkV2 />} />
+        <FinalCta />
       </main>
     </>
   );
