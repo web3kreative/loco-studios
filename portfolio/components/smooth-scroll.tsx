@@ -7,18 +7,30 @@ import { reveal } from "./v2/intro";
 
 let current: Lenis | null = null;
 
-/** A page opened from a link starts at its top. Without this, a glide still in progress carries on into the new page. */
+const jump = (top: number) => {
+  window.scrollTo({ top, behavior: "instant" });
+  current?.reset(); // drop any glide still in progress, or it carries on into the new page
+};
+
+/**
+ * A page opened from a link starts at its top. Back returns to where you were: with a section in
+ * the address (/#about) the browser would go to that section instead.
+ */
 function useStartAtTop() {
   const path = usePathname();
   const seen = useRef(path);
   const back = useRef(false);
+  const places = useRef<Record<string, number>>({});
 
   useEffect(() => {
     const onPop = () => (back.current = true);
     const onClick = () => (back.current = false);
+    const onScroll = () => (places.current[seen.current] = window.scrollY);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("popstate", onPop);
     window.addEventListener("click", onClick, true);
     return () => {
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("click", onClick, true);
     };
@@ -27,9 +39,13 @@ function useStartAtTop() {
   useLayoutEffect(() => {
     if (seen.current === path) return;
     seen.current = path;
-    // drop the glide; Back and links to a section keep the position the browser gives them
-    if (!back.current && !window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
-    current?.reset();
+    const place = back.current ? places.current[path] : window.location.hash ? undefined : 0;
+    if (place === undefined) return current?.reset();
+    jump(place);
+    if (!back.current) return;
+    // the browser may still make its own jump just after this
+    const id = requestAnimationFrame(() => jump(place));
+    return () => cancelAnimationFrame(id);
   }, [path]);
 }
 

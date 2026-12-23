@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useScroll, useSpring, useTransform, useVelocity, type MotionValue } from "motion/react";
-import { useRef, useState, ViewTransition, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { PROJECTS, type Project } from "@/lib/content";
 
 // timeline, in screens of scrolling
@@ -22,6 +22,14 @@ const depthOf = (t: number, i: number) => {
   for (let j = i + 1; j < PROJECTS.length; j++) d += landing(t, j);
   return d;
 };
+
+// Where the mouse was last seen. Kept outside the component, so it is still known after a visit to a project.
+let mouse: { x: number; y: number } | null = null;
+if (typeof window !== "undefined") {
+  const see = (e: PointerEvent) => (mouse = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null);
+  window.addEventListener("pointermove", see, { passive: true, capture: true });
+  document.documentElement.addEventListener("pointerleave", () => (mouse = null));
+}
 
 const labelOf = (p: Project) => (p.href ? "VIEW PRODUCT" : "COMING SOON");
 const GLASS = "rounded-full border border-white/20 bg-ink/35 font-medium whitespace-nowrap text-white backdrop-blur-xl backdrop-saturate-150";
@@ -64,7 +72,7 @@ function Cover({ p, i, t }: { p: Project; i: number; t: MotionValue<number> }) {
       </span>
     </>
   );
-  const box = "group absolute inset-0 block rounded-2xl outline-offset-4 [@media(hover:hover)]:cursor-none";
+  const box = "group absolute inset-0 block rounded-2xl outline-offset-4";
 
   return (
     <motion.article
@@ -103,27 +111,56 @@ export function WorkStack() {
   const x = useSpring(mx, { stiffness: 700, damping: 45 });
   const y = useSpring(my, { stiffness: 700, damping: 45 });
   const tilt = useSpring(useTransform(useVelocity(x), [-2400, 2400], [-16, 16], { clamp: true }), { stiffness: 260, damping: 14 });
-  const track = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const text = (e.target as Element).closest<HTMLElement>("[data-label]")?.dataset.label;
-    mx.set(e.clientX);
-    my.set(e.clientY);
-    if (text && !over) {
-      x.jump(e.clientX);
-      y.jump(e.clientY);
-    }
-    if (text) setLabel(text);
-    setOver(!!text);
-  };
+
+  // The page also moves under a mouse that is standing still, so look again after every scroll.
+  useEffect(() => {
+    let showing = false;
+    let frame = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const look = () => {
+      const at = mouse;
+      const text = at && document.elementFromPoint(at.x, at.y)?.closest<HTMLElement>("[data-label]")?.dataset.label;
+      if (at) {
+        mx.set(at.x);
+        my.set(at.y);
+        if (text && !showing) {
+          x.jump(at.x);
+          y.jump(at.y);
+        }
+      }
+      if (text) setLabel(text);
+      showing = !!text;
+      setOver(showing);
+    };
+    const onScroll = () => {
+      if (!mouse) return;
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      frame = requestAnimationFrame(look);
+      settle = setTimeout(look, 120); // once more when the covers have stopped
+    };
+    const root = document.documentElement;
+    onScroll(); // back from a project: the mouse may already be over a cover
+    window.addEventListener("pointermove", look, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    root.addEventListener("pointerleave", look);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      window.removeEventListener("pointermove", look);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      root.removeEventListener("pointerleave", look);
+      setOver(false);
+    };
+  }, [mx, my, x, y]);
 
   return (
     <section
       id="work"
       ref={ref}
-      onPointerMove={track}
-      onPointerOver={track}
-      onPointerLeave={() => setOver(false)}
-      className="relative motion-reduce:!h-auto"
+      className={`relative motion-reduce:!h-auto ${over ? "cursor-none" : ""}`}
       style={{ height: `${(TOTAL + 1) * 100}svh` }}
     >
       <div className="sticky top-0 h-svh overflow-clip motion-reduce:static motion-reduce:h-auto">
