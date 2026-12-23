@@ -3,7 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { getNeighbours, type CaseStudy as CaseStudyData } from "@/lib/case-studies";
 import { Reveal } from "./ui";
 
@@ -58,9 +58,41 @@ function TabBody({ tab, cs }: { tab: Tab; cs: CaseStudyData }) {
 
 function InfoPanel({ cs }: { cs: CaseStudyData }) {
   const [tab, setTab] = useState<Tab>("The challenge");
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Desktop: the tabs follow the gallery, each one owning an equal part of it. A clicked tab
+  // stays until the scroll moves into the next part. Phones have a swipe gallery, so tabs are tapped.
+  useEffect(() => {
+    const sticky = panel.current!.parentElement!;
+    const card = sticky.parentElement!;
+    let part = -1;
+    let frame = 0;
+    const follow = () => {
+      if (!card.offsetHeight || getComputedStyle(sticky).position !== "sticky") return;
+      const travel = card.offsetHeight - sticky.offsetHeight; // how far the gallery moves past the panel
+      const gone = parseFloat(getComputedStyle(sticky).top) - card.getBoundingClientRect().top;
+      const now = travel > 0 ? Math.min(TABS.length - 1, Math.max(0, Math.floor((gone / travel) * TABS.length))) : 0;
+      if (now === part) return;
+      part = now;
+      setTab(TABS[now]);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(follow);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const { previous, next } = getNeighbours(cs.slug);
   return (
-    <div className="flex flex-col md:min-h-[720px]">
+    <div ref={panel} className="flex flex-col md:min-h-[720px]">
       <Block first className="flex flex-col justify-between gap-9 pt-6 pb-[22px] md:min-h-[230px] md:pb-6">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-[34px] font-medium tracking-[-1.4px] md:text-[40px]">{cs.title}</h1>
