@@ -33,14 +33,12 @@ export function SectionTitle({ children, className = "" }: { children: ReactNode
   return <h2 className={`text-[32px] font-medium leading-[1.1] tracking-[-1.2px] md:text-[44px] md:tracking-[-1.6px] ${className}`}>{children}</h2>;
 }
 
-/** Text that rolls over to a copy of itself when its link or button is pointed at. `accent` makes the copy orange. */
-export function Swap({ children, accent = false }: { children: string; accent?: boolean }) {
+/** Text that rolls over to a copy of itself when its link or button is pointed at. */
+export function Swap({ children }: { children: string }) {
   return (
     <span className="swap">
       <span>{children}</span>
-      <span aria-hidden className={accent ? "text-[#fe5704]" : undefined}>
-        {children}
-      </span>
+      <span aria-hidden>{children}</span>
     </span>
   );
 }

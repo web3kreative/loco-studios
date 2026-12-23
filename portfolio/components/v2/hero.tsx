@@ -10,7 +10,7 @@ import { Keychain } from "../keychain";
 import { CallButtons } from "../ui";
 import { heroIsReady, isRevealed, useStage } from "./intro";
 
-const Keychain3D = dynamic(() => import("../keychain-3d"), { ssr: false, loading: () => <div className="h-[360px] w-full" /> });
+const Keychain3D = dynamic(() => import("../keychain-3d"), { ssr: false, loading: () => <div className="h-[376px] w-full" /> });
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const ORANGE = "#fe5704";
@@ -65,9 +65,9 @@ export function HeroV2() {
         initial={instant ? false : { y: "-105%" }}
         animate={{ y: revealed ? "0%" : "-105%" }}
         transition={{ type: "spring", stiffness: 70, damping: 11, delay: 0.25 }}
-        className="relative -mt-6 w-[min(1100px,100vw)] shrink-0 md:-mt-8"
+        className="relative z-10 -mt-6 w-[min(1100px,100vw)] shrink-0 md:-mt-8"
       >
-        {(mode === "pending" || (at === "drawing" && mode === "3d") || (!revealed && mode === "2d")) && <div className="h-[300px] w-full md:h-[360px]" />}
+        {(mode === "pending" || (at === "drawing" && mode === "3d") || (!revealed && mode === "2d")) && <div className="h-[300px] w-full md:h-[376px]" />}
         {mode === "2d" && revealed && (
           <motion.div initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 9, delay: 0.1 }}>
             <Keychain sway={swing} tangled={!instant} />

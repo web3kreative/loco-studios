@@ -30,7 +30,7 @@ export function Nav({ base = "/" }: { base?: string }) {
         <div className={`${pill} ${look} flex items-center gap-5 py-1 pr-1 pl-5`}>
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70">
-              <Swap accent>{l.label}</Swap>
+              <Swap>{l.label}</Swap>
             </a>
           ))}
           <a href={LINKS.booking} className="rounded-full bg-white px-3.5 py-[7px] text-sm font-medium tracking-[-0.3px] text-ink transition-transform hover:scale-[1.03]">

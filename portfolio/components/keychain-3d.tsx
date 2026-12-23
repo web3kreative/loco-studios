@@ -218,7 +218,14 @@ export const CHARMS: CharmDef[] = [
 ];
 
 export const LINK_GEO = new THREE.TorusGeometry(0.042, 0.013, 10, 24).scale(1, 1.5, 1);
-export const MAX_LINKS = 48;
+export const MAX_LINKS = 72;
+// The charms hang in a VIEW_H tall strip, but the canvas carries on below it (behind the headline),
+// so a charm pulled down is never cut off. HALF_H is half the strip in world units.
+const VIEW_H = 360;
+const CANVAS_H = 660;
+const HALF_H = 10 * Math.tan((19 * Math.PI) / 360);
+const UNIT = VIEW_H / (HALF_H * 2); // px per world unit
+const FLOOR = HALF_H - CANVAS_H / UNIT; // lowest visible point
 const tmp = {
   curve: new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3()]),
   m: new THREE.Matrix4(),
@@ -276,7 +283,11 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
       const t = -state.camera.position.z / tmp.ray.z;
       tmp.pointer.copy(state.camera.position).add(tmp.ray.multiplyScalar(t));
       [j1, j2, j3, charm].forEach((r) => r.current?.wakeUp());
-      charm.current.setNextKinematicTranslation({ x: tmp.pointer.x - dragged.x, y: tmp.pointer.y - dragged.y, z: 0 });
+      // stay in sight, however far the pointer goes
+      const wall = state.size.width / UNIT / 2 - 0.5;
+      const x = Math.min(wall, Math.max(-wall, tmp.pointer.x - dragged.x));
+      const y = Math.max(FLOOR + def.size[1] + 0.15, tmp.pointer.y - dragged.y);
+      charm.current.setNextKinematicTranslation({ x, y, z: 0 });
     }
 
     // draw the chain as metal links along a smooth curve through the joints
@@ -289,6 +300,7 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
     points[3].copy(j3.current.translation() as THREE.Vector3);
     points[4].copy(tmp.top);
     tmp.curve.points = points;
+    tmp.curve.updateArcLengths(); // the curve is reused, so measure it afresh
     const len = tmp.curve.getLength();
     const n = Math.min(MAX_LINKS, Math.max(2, Math.round(len / 0.1)));
     const mesh = links.current!;
@@ -366,9 +378,13 @@ function Strand({ ring, def, index }: { ring: RefObject<RapierRigidBody | null>;
 function Rig({ onReady }: { onReady?: () => void }) {
   const ring = useRef<RapierRigidBody>(null);
   const frames = useRef(0);
-  useFrame(() => {
+  useFrame(({ camera, size }) => {
     if (++frames.current === 3) onReady?.();
-  });
+    // keep the strip's framing and show more of the scene underneath it
+    const cam = camera as THREE.PerspectiveCamera;
+    const aspect = size.width / VIEW_H;
+    if (!cam.view || Math.abs(cam.aspect - aspect) > 0.001) cam.setViewOffset(size.width, VIEW_H, 0, 0, size.width, size.height);
+  }, -1);
   return (
     <>
       <RigidBody ref={ring} type="fixed" position={[0, RING_Y, 0]} colliders={false}>
@@ -400,9 +416,10 @@ export default function Keychain3D({ onReady }: { onReady?: () => void }) {
   }, []);
 
   return (
-    <div ref={box} className="h-[300px] w-full md:h-[360px]" style={{ touchAction: "pan-y" }}>
+    <div ref={box} className="relative h-[376px] w-full" style={{ touchAction: "pan-y" }}>
       <Canvas
         dpr={[1, 1.5]}
+        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: CANVAS_H }}
         frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0.25, 10], fov: 19 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}

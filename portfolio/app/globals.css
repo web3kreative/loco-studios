@@ -24,6 +24,16 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
+/* the mouse is the same Figma cursor that draws the name in the opening */
+@layer base {
+  @media (hover: hover) and (pointer: fine) {
+    html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='28' viewBox='0 0 20 22'%3E%3Cpath d='M2 2l15 7.2-6.7 1.9L7 18z' fill='%23fe5704' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, default; }
+    a, button, label, summary, [role="button"], [role="tab"] { cursor: inherit; }
+    p, h1, h2, h3, li, span { cursor: inherit; }
+    .opening { cursor: default; } /* one orange cursor at a time */
+  }
+}
+
 ::selection {
   background: #fff;
   color: var(--color-ink);

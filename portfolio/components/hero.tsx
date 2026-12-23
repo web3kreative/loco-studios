@@ -36,7 +36,7 @@ export function Hero() {
         animate={{ y: 0, opacity: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 70, damping: 9, delay: 0.1 }}
         style={{ transformOrigin: "50% 0%" }}
-        className="relative -mt-6 w-[min(1100px,100vw)] shrink-0 md:-mt-8"
+        className="relative z-10 -mt-6 w-[min(1100px,100vw)] shrink-0 md:-mt-8"
       >
         <HeroKeychain sway={swing} />
       </motion.div>
