@@ -28,7 +28,7 @@ export function Hero() {
     <section id="top" ref={ref} onMouseMove={onMove} onMouseLeave={() => mx.set(0)} className="relative flex min-h-svh flex-col items-center overflow-hidden px-5 pb-20">
       <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 h-[620px] w-[1100px] -translate-x-[calc(50%+34px)] md:h-[776px] md:w-[1378px] md:-translate-x-[calc(50%+43px)]">
         <Image src="/images/hero-glow.webp" alt="" fill priority sizes="(min-width: 768px) 1378px, 1100px" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[28%] to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[28%] to-page" />
       </div>
       {/* drops in on load; each charm swings on its own when tapped */}
       <motion.div

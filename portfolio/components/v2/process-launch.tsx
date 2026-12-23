@@ -103,7 +103,7 @@ export function ProcessLaunch() {
     <>
       <section id="process" className="motion-reduce:hidden">
         <div ref={ref} className="relative" style={{ height: `${(TOTAL + 1) * 100}svh` }}>
-          <div className="sticky top-0 h-svh overflow-clip bg-ink">
+          <div className="sticky top-0 h-svh overflow-clip bg-page">
             {/* sky: night underneath, dusk and sunset fade off it */}
             <motion.svg aria-hidden style={{ opacity: stars, y: starsY }} viewBox="0 0 1600 1400" preserveAspectRatio="xMidYMid slice" className="absolute inset-x-0 -top-[60svh] h-[165svh] w-full will-change-transform">
               {STARS.map((s, i) => (
@@ -111,7 +111,7 @@ export function ProcessLaunch() {
               ))}
             </motion.svg>
             <motion.div aria-hidden style={{ opacity: dusk }} className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(13,13,13,0)_0%,rgba(46,18,40,0.55)_45%,#7a2416_82%,#b83c10_100%)]" />
-            <motion.div aria-hidden style={{ opacity: sunset }} className="absolute inset-0 bg-[linear-gradient(to_bottom,#0d0d0d_0%,#3a120a_22%,#a8330a_50%,#ff6a13_76%,#ffb066_100%)]" />
+            <motion.div aria-hidden style={{ opacity: sunset }} className="absolute inset-0 bg-[linear-gradient(to_bottom,#000_0%,#3a120a_22%,#a8330a_50%,#ff6a13_76%,#ffb066_100%)]" />
 
             {/* ground drops away at lift-off */}
             <motion.div aria-hidden style={{ y: ground }} className="absolute top-[87svh] left-1/2 h-[60svh] w-[240vw] -translate-x-1/2 rounded-[50%] bg-[#0d0806] shadow-[0_-2px_0_rgba(255,140,70,0.45)] md:w-[170vw]" />

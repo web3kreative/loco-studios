@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-ink font-sans text-white">
+      <body className="bg-page font-sans text-white">
         <SmoothScroll />
         {children}
       </body>

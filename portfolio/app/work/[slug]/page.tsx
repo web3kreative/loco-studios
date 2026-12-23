@@ -24,7 +24,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
   return (
     <>
       <Nav />
-      <main>
+      <main className="bg-ink">
         <CaseStudy cs={cs} />
       </main>
       <FinalCta wordmark={<WordmarkV2 />} />

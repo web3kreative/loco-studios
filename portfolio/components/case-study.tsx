@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, ViewTransition, type ReactNode } from "react";
-import type { CaseStudy as CaseStudyData } from "@/lib/case-studies";
+import { getNeighbours, type CaseStudy as CaseStudyData } from "@/lib/case-studies";
 import { Reveal } from "./ui";
 
 const TABS = ["The challenge", "Process", "The result", "Deliverables"] as const;
@@ -21,7 +21,7 @@ function Plus({ className }: { className: string }) {
 /** A block of the info panel; every block after the first gets a divider with + marks. */
 function Block({ children, first = false, className = "" }: { children: ReactNode; first?: boolean; className?: string }) {
   return (
-    <div className={`relative px-5 py-6 md:px-7 ${first ? "" : "border-t border-[#2a2a2a]"} ${className}`}>
+    <div className={`relative px-[18px] md:px-7 ${first ? "" : "border-t border-[#2a2a2a]"} ${className}`}>
       {!first && (
         <>
           <Plus className="-top-1.5 -left-1.5" />
@@ -72,9 +72,10 @@ function TabBody({ tab, cs }: { tab: Tab; cs: CaseStudyData }) {
 
 function InfoPanel({ cs }: { cs: CaseStudyData }) {
   const [tab, setTab] = useState<Tab>("The challenge");
+  const { previous, next } = getNeighbours(cs.slug);
   return (
     <div className="flex flex-col md:min-h-[720px]">
-      <Block first className="flex flex-col justify-between gap-9 md:min-h-[230px]">
+      <Block first className="flex flex-col justify-between gap-9 pt-6 pb-[22px] md:min-h-[230px] md:pb-6">
         <div className="flex flex-col gap-1.5">
           <h1 className="text-[34px] font-medium tracking-[-1.4px] md:text-[40px]">{cs.title}</h1>
           <p className="text-[15px] text-white/50">{cs.headline}</p>
@@ -85,8 +86,8 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
         </div>
       </Block>
 
-      <Block className="flex flex-col gap-5 md:min-h-[260px]">
-        <div role="tablist" aria-label="Case study sections" className="no-scrollbar -mx-1 flex gap-5 overflow-x-auto px-1 md:justify-between md:gap-0">
+      <Block className="flex flex-col gap-5 py-5 md:min-h-[260px] md:py-6">
+        <div role="tablist" aria-label="Case study sections" className="no-scrollbar -mx-[18px] flex gap-[22px] overflow-x-auto px-[18px] md:mx-0 md:justify-between md:gap-0 md:px-0">
           {TABS.map((t) => (
             <button
               key={t}
@@ -115,18 +116,18 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
         </AnimatePresence>
       </Block>
 
-      <Block className="flex items-center md:flex-1">
+      <Block className="flex items-center py-5 md:flex-1 md:py-6">
         <p className="text-xs font-medium tracking-[0.2px] uppercase">{cs.projectType}</p>
       </Block>
 
       <div className="relative grid grid-cols-2 border-t border-[#2a2a2a] text-xs font-medium tracking-[0.2px]">
         <Plus className="-top-1.5 -left-1.5" />
         <Plus className="-top-1.5 -right-1.5" />
-        <Link href={cs.previous.href} aria-label={`Previous project: ${cs.previous.name}`} className="flex items-center justify-center gap-2 bg-raised py-3.5 transition-colors hover:bg-[#222]">
+        <Link href={`/work/${previous.slug}`} aria-label={`Previous project: ${previous.title}`} className="flex items-center justify-center gap-2 bg-raised py-3.5 transition-colors hover:bg-[#222]">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           PREVIOUS
         </Link>
-        <Link href={cs.next.href} aria-label={`Next project: ${cs.next.name}`} className="flex items-center justify-center gap-2 border-l border-[#2a2a2a] bg-raised py-3.5 transition-colors hover:bg-[#222]">
+        <Link href={`/work/${next.slug}`} aria-label={`Next project: ${next.title}`} className="flex items-center justify-center gap-2 border-l border-[#2a2a2a] bg-raised py-3.5 transition-colors hover:bg-[#222]">
           NEXT
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Link>
@@ -135,42 +136,87 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
   );
 }
 
+/** The opening board: the wide version on desktop, the 4:5 one on phones. A clicked project cover morphs into it. */
+function FirstBoard({ cs }: { cs: CaseStudyData }) {
+  const [file, alt, w, h] = cs.rows[0][0];
+  const [slide, slideAlt] = cs.slides[0];
+  const dir = `/images/work/${cs.slug}`;
+  const { props: wide } = getImageProps({ src: `${dir}/${file}.webp`, alt, width: w, height: h, sizes: "640px" });
+  const { props: tall } = getImageProps({ src: `${dir}/m/${slide}.webp`, alt: slideAlt, width: 1080, height: 1350, sizes: "100vw", loading: "eager", fetchPriority: "high" });
+  return (
+    <ViewTransition name={`cover-${cs.slug}`} share="morph" default="none">
+      <picture className="block w-full shrink-0 snap-center md:shrink">
+        <source media="(min-width: 768px)" srcSet={wide.srcSet} sizes={wide.sizes} width={w} height={h} />
+        <img {...tall} alt={slideAlt} className="block h-auto w-full" />
+      </picture>
+    </ViewTransition>
+  );
+}
+
+/** Desktop: boards stacked with thin white gaps, as in Figma. Phones: a swipe gallery with a counter and dots. */
+function Gallery({ cs }: { cs: CaseStudyData }) {
+  const [active, setActive] = useState(0);
+  const dir = `/images/work/${cs.slug}`;
+  const total = cs.slides.length;
+  return (
+    <div className="relative bg-black md:bg-white">
+      <div
+        role="region"
+        aria-label={`${cs.title} gallery`}
+        tabIndex={0}
+        onScroll={(e) => setActive(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain md:snap-none md:flex-col md:gap-[6.67px] md:overflow-visible"
+      >
+        <FirstBoard cs={cs} />
+        {cs.slides.slice(1).map(([file, alt], i) => (
+          <Image
+            key={file}
+            src={`${dir}/m/${file}.webp`}
+            alt={alt}
+            width={1080}
+            height={1350}
+            sizes="100vw"
+            // fetch the next two slides ahead of the swipe
+            loading={active > 0 && i + 1 <= active + 2 ? "eager" : "lazy"}
+            className="h-auto w-full shrink-0 snap-center md:hidden"
+          />
+        ))}
+        {cs.rows.slice(1).map((row) => (
+          // dark behind each row, so boards fade in from dark and only the gaps are white
+          <div key={row[0][0]} className="hidden overflow-clip bg-ink md:block">
+            <Reveal y={30} className="grid gap-[6.67px] bg-white" style={{ gridTemplateColumns: row.map(([, , w]) => `${w}fr`).join(" ") }}>
+              {row.map(([file, alt, w, h]) => (
+                <Image key={file} src={`${dir}/${file}.webp`} alt={alt} width={w} height={h} sizes={row.length > 1 ? "400px" : "640px"} className="h-auto w-full" />
+              ))}
+            </Reveal>
+          </div>
+        ))}
+      </div>
+      <span className="pointer-events-none absolute top-3.5 right-[18px] rounded-full bg-black/60 px-2.5 py-1 text-xs leading-[1.45] font-medium tracking-[-0.2px] tabular-nums md:hidden">
+        {active + 1}/{total}
+      </span>
+      <div aria-hidden className="pointer-events-none absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-[5px] rounded-full bg-black/45 px-2 py-[5px] md:hidden">
+        {cs.slides.map(([file], i) => (
+          <span key={file} className={`size-1.5 rounded-full bg-white transition-opacity ${i === active ? "" : "opacity-40"}`} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
- * Case study layout: a vertical gallery on the left and an info panel that stays
- * fixed on the right while the gallery scrolls. On phones the panel comes first,
- * then the gallery.
+ * Case study layout. Desktop: a vertical gallery on the left and an info panel that stays
+ * fixed on the right while the gallery scrolls. Phones: a swipe gallery first, then the panel.
  */
 export function CaseStudy({ cs }: { cs: CaseStudyData }) {
   return (
-    <section className="mx-auto max-w-[1122px] px-0 pt-20 pb-16 md:px-0 md:pt-[120px] md:pb-[120px]">
-      <div className="overflow-clip border-y border-[#2a2a2a] bg-surface md:flex md:items-start md:rounded-2xl md:border">
-        <div className="border-b border-[#2a2a2a] md:sticky md:top-24 md:order-2 md:w-[480px] md:shrink-0 md:border-b-0 md:border-l">
-          <InfoPanel cs={cs} />
+    <section className="mx-auto max-w-[1122px] pt-20 pb-16 md:pt-[120px] md:pb-[120px]">
+      <div className="overflow-clip border-b border-[#2a2a2a] md:flex md:items-start md:rounded-2xl md:border md:bg-surface">
+        <div className="md:w-[640px] md:shrink-0">
+          <Gallery cs={cs} />
         </div>
-        <div className="flex flex-col gap-2 bg-ink md:order-1 md:w-[640px] md:shrink-0">
-          {cs.gallery.map((g, i) => {
-            const image = (
-              <Image
-                src={g.src}
-                alt={g.alt}
-                width={1600}
-                height={1050}
-                priority={i === 0}
-                sizes="(min-width: 768px) 640px, 100vw"
-                className="h-auto w-full"
-              />
-            );
-            // the first board is what a clicked project cover morphs into
-            return i === 0 ? (
-              <ViewTransition key={g.src} name={`cover-${cs.slug}`} share="morph" default="none">
-                {image}
-              </ViewTransition>
-            ) : (
-              <Reveal key={g.src} y={30}>
-                {image}
-              </Reveal>
-            );
-          })}
+        <div className="border-[#2a2a2a] md:sticky md:top-24 md:w-[480px] md:shrink-0 md:border-l">
+          <InfoPanel cs={cs} />
         </div>
       </div>
     </section>

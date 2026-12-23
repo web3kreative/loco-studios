@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --color-page: #000;
   --color-ink: #0d0d0d;
   --color-surface: #141414;
   --color-raised: #1a1a1a;
@@ -9,7 +10,7 @@
 }
 
 html {
-  background: var(--color-ink);
+  background: var(--color-page);
   color: #fff;
   -webkit-font-smoothing: antialiased;
 }
@@ -37,6 +38,17 @@ html.lenis body {
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+/* the nav pieces drop in one by one; never fade their parent, it switches the blur off */
+.nav-in {
+  animation: nav-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
 
-const pill = "hairline rounded-full bg-raised/45 backdrop-blur-xl backdrop-saturate-150";
+// The blur only works while no parent of a pill is faded or has a filter, so each
+// piece fades itself in (nav-in) and carries its own shadow.
+const pill = "nav-in rounded-full transition-[background-color,box-shadow] duration-300";
+const atTop = "bg-raised/20 backdrop-blur-[7.5px]";
+const overPage = "bg-raised/55 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_rgba(0,0,0,0.35)]";
 
 export function Nav({ base = "/" }: { base?: string }) {
   const links = NAV.map((l) => ({ ...l, href: l.href.replace(/^\//, base) }));
@@ -13,20 +17,16 @@ export function Nav({ base = "/" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  const look = scrolled ? overPage : atTop;
 
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:pt-8"
-    >
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:pt-8">
       {/* Desktop */}
-      <nav className={`hidden items-center gap-1 md:flex ${scrolled ? "drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)]" : ""}`}>
-        <Link href={base} className={`${pill} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
+      <nav className="hidden items-center gap-1 md:flex">
+        <Link href={base} className={`${pill} ${look} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
           akin
         </Link>
-        <div className={`${pill} flex items-center gap-5 py-1 pr-1 pl-5`}>
+        <div className={`${pill} ${look} flex items-center gap-5 py-1 pr-1 pl-5`}>
           {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70 transition-colors hover:text-white">
               {l.label}
@@ -40,18 +40,18 @@ export function Nav({ base = "/" }: { base?: string }) {
 
       {/* Mobile */}
       <nav className="flex w-full items-center justify-between md:hidden">
-        <Link href={base} className={`${pill} px-4 py-2.5 text-base font-semibold`}>
+        <Link href={base} className={`${pill} ${look} hairline px-4 py-2.5 text-base font-semibold`}>
           akin
         </Link>
         <div className="flex items-center gap-2">
-          <a href={LINKS.booking} className="rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
+          <a href={LINKS.booking} className="nav-in rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
             Book a call
           </a>
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className={`${pill} grid size-10 place-items-center`}
+            className={`${pill} ${look} hairline grid size-10 place-items-center`}
           >
             <span className="relative block h-3 w-[18px]">
               <motion.span animate={open ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }} className="absolute top-0 left-0 h-0.5 w-full rounded bg-white" />
@@ -85,6 +85,6 @@ export function Nav({ base = "/" }: { base?: string }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

@@ -165,13 +165,13 @@ export function HeroV2() {
         className="pointer-events-none absolute top-0 left-[calc(50%-584px)] h-[620px] w-[1100px] md:left-[min(calc(50%-732px),0px)] md:h-[max(776px,44vw)] md:w-[max(1378px,calc(100vw+92px))]"
       >
         <Image src="/images/hero-glow.webp" alt="" fill priority sizes="(min-width: 1378px) 107vw, (min-width: 768px) 1378px, 1100px" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[28%] to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent from-[28%] to-page" />
         {/* soft top edge while it rises */}
         <motion.div
           initial={instant ? false : { opacity: 1 }}
           animate={{ opacity: revealed ? 0 : 1 }}
           transition={{ duration: 1.3, ease: "easeInOut", delay: 0.25 }}
-          className="absolute inset-x-0 -top-px h-3/4 bg-gradient-to-b from-ink from-[8%] to-transparent"
+          className="absolute inset-x-0 -top-px h-3/4 bg-gradient-to-b from-page from-[8%] to-transparent"
         />
       </motion.div>
 

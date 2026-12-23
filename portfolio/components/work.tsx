@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import type { MouseEvent } from "react";
 import { PROJECTS, type Project } from "@/lib/content";
@@ -17,25 +18,21 @@ function Card({ p, i }: { p: Project; i: number }) {
 
   return (
     <Reveal delay={(i % 2) * 0.1}>
-      <a href={p.href ?? "#work"} className="group flex flex-col gap-4" aria-label={`View ${p.name}`}>
+      <Link href={p.href ?? "#work"} className="group flex flex-col gap-4" aria-label={`View ${p.name}`}>
         <div onMouseMove={move} className="hairline relative aspect-[548/380] overflow-hidden rounded-2xl bg-raised">
-          {p.image ? (
-            <Image
-              src={p.image}
-              alt={`${p.name} cover`}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-            />
-          ) : (
-            <div className="grid h-full place-items-center text-2xl font-medium tracking-[-0.8px] text-white/20">{p.name}</div>
-          )}
+          <Image
+            src={p.image}
+            alt={`${p.name} cover`}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          />
           {/* cursor-following "View project" chip, desktop only */}
           <motion.span
             style={{ x, y }}
             className="pointer-events-none absolute top-0 left-0 hidden -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-ink transition-transform duration-300 group-hover:scale-100 md:block"
           >
-            View project
+            {p.href ? "View project" : "Coming soon"}
           </motion.span>
         </div>
         <div className="flex flex-col gap-1.5">
@@ -45,7 +42,7 @@ function Card({ p, i }: { p: Project; i: number }) {
           </div>
           <p className="text-base tracking-[-0.3px] text-white/60">{p.line}</p>
         </div>
-      </a>
+      </Link>
     </Reveal>
   );
 }

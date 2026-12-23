@@ -6,12 +6,12 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { useRef, ViewTransition, type ReactNode } from "react";
 import { PROJECTS, type Project } from "@/lib/content";
 
-// full-screen look per project: panel colour, text colour and cover
-const LOOKS: Record<string, { bg: string; ink?: boolean; image: string; slug?: string }> = {
-  Shade: { bg: "#ff6a14", ink: true, image: "/images/work/shade.webp", slug: "shade" },
-  Zerra: { bg: "#0b1533", image: "/images/v2/zerra.webp" },
-  PlayRush: { bg: "#1f0f3d", image: "/images/v2/playrush.webp" },
-  "Raise Network": { bg: "#0c3a2b", image: "/images/work/raise-network.webp" },
+// full-screen look per project: panel colour and text colour
+const LOOKS: Record<string, { bg: string; ink?: boolean }> = {
+  Shade: { bg: "#ff6a14", ink: true },
+  Zerra: { bg: "#0b1533" },
+  PlayRush: { bg: "#1f0f3d" },
+  "Raise Network": { bg: "#0c3a2b" },
 };
 
 // timeline, in screens of scrolling
@@ -59,16 +59,16 @@ function Panel({ p, i, t }: { p: Project; i: number; t: MotionValue<number> }) {
         <h3 className="text-[52px] leading-[0.95] font-medium tracking-[-2.6px] md:text-[clamp(56px,7vw,112px)] md:tracking-[-0.05em]">{p.name}</h3>
         <p className="max-w-[360px] text-lg leading-snug tracking-[-0.4px] opacity-90 md:text-xl">{p.line}</p>
         <p className="text-sm tracking-[-0.2px] opacity-70">{p.label}</p>
-        {look.slug ? (
-          <span className="mt-1 self-start rounded-lg bg-ink px-5 py-2.5 text-base font-medium tracking-[-0.4px] text-white transition-transform group-hover:-translate-y-0.5">See the case study</span>
+        {p.href ? (
+          <span className={`mt-1 self-start rounded-lg px-5 py-2.5 text-base font-medium tracking-[-0.4px] transition-transform group-hover:-translate-y-0.5 ${look.ink ? "bg-ink text-white" : "bg-white text-ink"}`}>See the case study</span>
         ) : (
           <span className="mt-1 text-sm tracking-[-0.2px] opacity-60">Case study coming soon</span>
         )}
       </div>
-      <motion.div style={{ y: coverY }} className="absolute right-[-38%] bottom-0 left-6 h-[51%] md:top-[13%] md:right-[-5%] md:bottom-auto md:left-[38%] md:h-[74%]">
-        <Cover slug={look.slug}>
+      <motion.div style={{ y: coverY }} className="absolute right-[-38%] bottom-0 left-6 h-[43%] md:top-[13%] md:right-[-5%] md:bottom-auto md:left-[38%] md:h-[74%]">
+        <Cover slug={p.href?.split("/").pop()}>
           <div className="relative size-full overflow-hidden rounded-t-2xl md:rounded-2xl">
-            <Image src={look.image} alt={`${p.name} screens`} fill sizes="(min-width: 768px) 65vw, 130vw" className="object-cover object-left-top" />
+            <Image src={p.image} alt={`${p.name} screens`} fill sizes="(min-width: 768px) 65vw, 130vw" className="object-cover object-left-top" />
           </div>
         </Cover>
       </motion.div>
@@ -80,8 +80,8 @@ function Panel({ p, i, t }: { p: Project; i: number; t: MotionValue<number> }) {
       style={{ y, rotateX, scale, visibility, backgroundColor: look.bg, transformOrigin: "50% 0%", ...(first && { transformOrigin: "50% 50%" }) }}
       className={`absolute inset-2 overflow-hidden rounded-[24px] will-change-transform md:inset-3 md:rounded-[28px] motion-reduce:!visible motion-reduce:relative motion-reduce:inset-auto motion-reduce:m-3 motion-reduce:h-[90svh] motion-reduce:!transform-none ${look.ink ? "text-ink" : "text-white"}`}
     >
-      {look.slug ? (
-        <Link href={`/work/${look.slug}`} className="group absolute inset-0 block">
+      {p.href ? (
+        <Link href={p.href} className="group absolute inset-0 block">
           {body}
         </Link>
       ) : (
