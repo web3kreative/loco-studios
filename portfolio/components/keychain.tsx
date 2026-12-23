@@ -21,6 +21,9 @@ const CHARMS = [
   { id: "sun", label: "Sun tile", w: 111, h: 255, ax: 0.495, angle: 50, rest: -46 },
 ] as const;
 
+// where each charm's visible body starts and ends in its image (the rest is chain and empty space)
+const BODY: Record<string, string> = { cursor: "47% 0 8%", figma: "36% 0 6%", person: "49% 0 1%", tag: "12% 0 0", keys: "44% 0 0", sun: "55% 0 0" };
+const TANGLE = [-75, 58, -50, 46, -64, 80]; // starting angles when tangled
 const R = 52; // radius where chains leave the ring
 
 type Knock = (velocity: number) => void;
@@ -30,18 +33,29 @@ function Charm({
   sway,
   register,
   onTap,
+  onSelect,
+  muted = false,
+  tangle = 0,
 }: {
   c: (typeof CHARMS)[number];
   sway: MotionValue<number>;
   register: (fn: Knock) => void;
   onTap: (velocity: number) => void;
+  onSelect?: (id: string, el: HTMLElement) => void;
+  muted?: boolean;
+  tangle?: number;
 }) {
-  const knock = useMotionValue(0);
+  const knock = useMotionValue(tangle);
   const rotate = useTransform(() => c.rest + sway.get() + knock.get());
 
   useEffect(() => {
     register((v) => animate(knock, 0, { type: "spring", stiffness: 45, damping: 2.6, velocity: knock.getVelocity() + v }));
   }, [knock, register]);
+
+  // starts out of place and swings into its spot
+  useEffect(() => {
+    if (tangle) animate(knock, 0, { type: "spring", stiffness: 40, damping: 4, delay: 0.5 });
+  }, [knock, tangle]);
 
   const rad = (c.angle * Math.PI) / 180;
   const anchorX = RING.x + R * Math.sin(rad);
@@ -58,8 +72,9 @@ function Charm({
   return (
     <motion.div
       role="button"
-      aria-label={`Swing the ${c.label} charm`}
+      aria-label={onSelect ? c.label : `Swing the ${c.label} charm`}
       onPointerDown={tap}
+      onClick={onSelect && ((e) => onSelect(c.id, e.currentTarget))}
       style={{
         rotate,
         left: anchorX - c.w * c.ax,
@@ -70,15 +85,27 @@ function Charm({
         transformOrigin: `${c.ax * 100}% 0%`,
       }}
       whileHover={{ scale: 1.03 }}
-      className="absolute touch-manipulation select-none before:absolute before:inset-y-0 before:-inset-x-3 before:content-['']"
+      className={`absolute touch-manipulation select-none ${onSelect ? "pointer-events-none" : "before:absolute before:inset-y-0 before:-inset-x-3 before:content-['']"}`}
     >
-      <Image src={`/images/charms/${c.id}.webp`} alt="" fill sizes={`${c.w * 2}px`} className="pointer-events-none object-contain" draggable={false} />
+      {/* as a menu, only the charm itself takes taps, so neighbours don't steal them */}
+      {onSelect && <span className="pointer-events-auto absolute" style={{ inset: BODY[c.id] }} />}
+      <Image src={`/images/charms/${c.id}.webp`} alt="" fill sizes={`${c.w * 2}px`} className={`pointer-events-none object-contain ${onSelect ? "transition-[filter,opacity] duration-300" : ""} ${muted ? "opacity-40 grayscale" : ""}`} draggable={false} />
     </motion.div>
   );
 }
 
 /** A keychain where each charm swings on its own chain when tapped. */
-export function Keychain({ sway }: { sway: MotionValue<number> }) {
+export function Keychain({
+  sway,
+  onSelect,
+  active = null,
+  tangled = false,
+}: {
+  sway: MotionValue<number>;
+  onSelect?: (id: string, el: HTMLElement) => void;
+  active?: string | null;
+  tangled?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const knocks = useRef<Knock[]>([]);
@@ -110,6 +137,9 @@ export function Keychain({ sway }: { sway: MotionValue<number> }) {
             sway={sway}
             register={(fn) => (knocks.current[i] = fn)}
             onTap={(v) => hit(i, v)}
+            onSelect={onSelect}
+            muted={active !== null && active !== c.id}
+            tangle={tangled ? TANGLE[i] : 0}
           />
         ))}
         <motion.div

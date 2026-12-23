@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useState, ViewTransition, type ReactNode } from "react";
 import type { CaseStudy as CaseStudyData } from "@/lib/case-studies";
 import { Reveal } from "./ui";
 
@@ -148,8 +148,8 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
           <InfoPanel cs={cs} />
         </div>
         <div className="flex flex-col gap-2 bg-ink md:order-1 md:w-[640px] md:shrink-0">
-          {cs.gallery.map((g, i) => (
-            <Reveal key={g.src} y={30}>
+          {cs.gallery.map((g, i) => {
+            const image = (
               <Image
                 src={g.src}
                 alt={g.alt}
@@ -159,8 +159,18 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
                 sizes="(min-width: 768px) 640px, 100vw"
                 className="h-auto w-full"
               />
-            </Reveal>
-          ))}
+            );
+            // the first board is what a clicked project cover morphs into
+            return i === 0 ? (
+              <ViewTransition key={g.src} name={`cover-${cs.slug}`} share="morph" default="none">
+                {image}
+              </ViewTransition>
+            ) : (
+              <Reveal key={g.src} y={30}>
+                {image}
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

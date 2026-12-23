@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import type { ReactNode } from "react";
 import { LINKS } from "@/lib/content";
 import { CallButtons, Reveal } from "./ui";
 
@@ -69,7 +70,7 @@ function Wordmark() {
 }
 
 /** Closing section: call to action, socials, copyright and the DESIGNER wordmark. */
-export function FinalCta() {
+export function FinalCta({ wordmark = <Wordmark /> }: { wordmark?: ReactNode }) {
   return (
     <section id="contact" className="bg-black pt-16 md:pt-[91px]">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 md:flex-row md:items-start md:justify-between md:px-[45px]">
@@ -95,7 +96,7 @@ export function FinalCta() {
       </p>
 
       <div className="mt-8 px-3 md:mt-[34px] md:px-[49px]">
-        <Wordmark />
+        {wordmark}
       </div>
     </section>
   );

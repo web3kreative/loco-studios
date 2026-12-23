@@ -7,7 +7,8 @@ import { LINKS, NAV } from "@/lib/content";
 
 const pill = "hairline rounded-full bg-raised/45 backdrop-blur-xl backdrop-saturate-150";
 
-export function Nav() {
+export function Nav({ base = "/" }: { base?: string }) {
+  const links = NAV.map((l) => ({ ...l, href: l.href.replace(/^\//, base) }));
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -22,11 +23,11 @@ export function Nav() {
     >
       {/* Desktop */}
       <nav className={`hidden items-center gap-1 md:flex ${scrolled ? "drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)]" : ""}`}>
-        <Link href="/" className={`${pill} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
+        <Link href={base} className={`${pill} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
           akin
         </Link>
         <div className={`${pill} flex items-center gap-5 py-1 pr-1 pl-5`}>
-          {NAV.map((l) => (
+          {links.map((l) => (
             <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70 transition-colors hover:text-white">
               {l.label}
             </a>
@@ -39,7 +40,7 @@ export function Nav() {
 
       {/* Mobile */}
       <nav className="flex w-full items-center justify-between md:hidden">
-        <Link href="/" className={`${pill} px-4 py-2.5 text-base font-semibold`}>
+        <Link href={base} className={`${pill} px-4 py-2.5 text-base font-semibold`}>
           akin
         </Link>
         <div className="flex items-center gap-2">
@@ -68,7 +69,7 @@ export function Nav() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="hairline absolute inset-x-4 top-[72px] rounded-2xl bg-surface/95 p-2 backdrop-blur-md md:hidden"
           >
-            {NAV.map((l, i) => (
+            {links.map((l, i) => (
               <motion.a
                 key={l.href}
                 href={l.href}

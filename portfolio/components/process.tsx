@@ -60,9 +60,9 @@ function GlassCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
   );
 }
 
-export function Process() {
+export function Process({ id = "process" }: { id?: string }) {
   return (
-    <section id="process" className="relative overflow-hidden">
+    <section id={id} className="relative overflow-hidden">
       <Image src="/images/process/sky.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="relative mx-auto flex max-w-[1280px] flex-col gap-8 py-20 md:gap-12 md:px-20 md:py-[120px]">
         <Reveal className="flex flex-col gap-4 px-5 md:px-0">

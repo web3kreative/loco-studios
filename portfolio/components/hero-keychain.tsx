@@ -26,11 +26,15 @@ function use3D() {
   return cached;
 }
 
+/** "pending" on the server and until the browser has answered, then "3d" or "2d". */
+export function useKeychainMode() {
+  const webgl = useSyncExternalStore(subscribe, use3D, () => null);
+  return webgl === null ? "pending" : webgl ? "3d" : "2d";
+}
+
 /** 3D keychain on desktops with WebGL; the light image keychain on phones, tablets and older devices. */
 export function HeroKeychain({ sway }: { sway: MotionValue<number> }) {
-  // null on the server, true/false once the browser has answered
-  const webgl = useSyncExternalStore(subscribe, use3D, () => null);
-  const mode = webgl === null ? "pending" : webgl ? "3d" : "2d";
+  const mode = useKeychainMode();
 
   if (mode === "pending") return <div className="h-[300px] w-full md:h-[360px]" />;
   if (mode === "2d") return <Keychain sway={sway} />;

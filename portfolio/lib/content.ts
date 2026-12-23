@@ -2,8 +2,8 @@
 
 // TODO: replace these placeholders before launch.
 export const LINKS = {
-  booking: "/#contact", // booking link (Cal.com, Calendly or Google Calendar)
-  telegram: "/#contact", // https://t.me/your-handle
+  booking: "#contact", // booking link (Cal.com, Calendly or Google Calendar)
+  telegram: "#contact", // https://t.me/your-handle
   email: "", // public email
   x: "#",
   behance: "#",

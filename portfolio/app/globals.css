@@ -47,3 +47,30 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- page morph: project cover → case study ---------- */
+::view-transition-group(.morph) {
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- v2 rocket flame ---------- */
+@keyframes flame {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(0.86, 1.14); }
+  70% { transform: scale(1.08, 0.92); }
+}
+.flame { animation: flame 0.16s linear infinite; transform-origin: 50% 0; }

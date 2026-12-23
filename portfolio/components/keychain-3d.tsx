@@ -17,7 +17,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 
 /* ---------- materials ---------- */
 
-const metal = new THREE.MeshStandardMaterial({ color: "#dfe2e7", metalness: 1, roughness: 0.16 });
+export const metal = new THREE.MeshStandardMaterial({ color: "#dfe2e7", metalness: 1, roughness: 0.16 });
 const rubber = new THREE.MeshStandardMaterial({ color: "#151517", roughness: 0.62 });
 const glossyCache = new Map<string, THREE.MeshPhysicalMaterial>();
 const glossy = (color: string) => {
@@ -194,11 +194,11 @@ function SunCharm() {
 
 /* ---------- physics: ring + strands ---------- */
 
-const RING_Y = 1.2;
-const RING_R = 0.85;
-const NO_COLLIDE = interactionGroups(1, []);
+export const RING_Y = 1.2;
+export const RING_R = 0.85;
+export const NO_COLLIDE = interactionGroups(1, []);
 
-type CharmDef = {
+export type CharmDef = {
   id: string;
   angle: number; // where the chain leaves the ring (degrees from the bottom)
   seg: number; // chain segment length (3 segments per chain)
@@ -208,7 +208,7 @@ type CharmDef = {
   node: ReactNode;
 };
 
-const CHARMS: CharmDef[] = [
+export const CHARMS: CharmDef[] = [
   { id: "cursor", angle: -76, seg: 0.16, spread: -1.2, top: 0.42, size: [0.22, 0.36, 0.08], node: <CursorCharm /> },
   { id: "figma", angle: -46, seg: 0.22, spread: -0.78, top: 0.4, size: [0.22, 0.33, 0.07], node: <FigmaCharm /> },
   { id: "person", angle: -16, seg: 0.18, spread: -0.26, top: 0.46, size: [0.26, 0.4, 0.09], node: <PersonCharm /> },
@@ -217,8 +217,8 @@ const CHARMS: CharmDef[] = [
   { id: "sun", angle: 74, seg: 0.14, spread: 1.18, top: 0.44, size: [0.37, 0.37, 0.1], node: <SunCharm /> },
 ];
 
-const LINK_GEO = new THREE.TorusGeometry(0.042, 0.013, 10, 24).scale(1, 1.5, 1);
-const MAX_LINKS = 48;
+export const LINK_GEO = new THREE.TorusGeometry(0.042, 0.013, 10, 24).scale(1, 1.5, 1);
+export const MAX_LINKS = 48;
 const tmp = {
   curve: new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3()]),
   m: new THREE.Matrix4(),
