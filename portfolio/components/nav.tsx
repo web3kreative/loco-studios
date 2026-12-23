@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import Link from "next/link";
 import { useState } from "react";
 import { LINKS, NAV } from "@/lib/content";
+import { Swap } from "./ui";
 
 // The blur only works while no parent of a pill is faded or has a filter, so each
 // piece fades itself in (nav-in) and carries its own shadow.
@@ -28,12 +29,12 @@ export function Nav({ base = "/" }: { base?: string }) {
         </Link>
         <div className={`${pill} ${look} flex items-center gap-5 py-1 pr-1 pl-5`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70 transition-colors hover:text-white">
-              {l.label}
+            <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70">
+              <Swap accent>{l.label}</Swap>
             </a>
           ))}
           <a href={LINKS.booking} className="rounded-full bg-white px-3.5 py-[7px] text-sm font-medium tracking-[-0.3px] text-ink transition-transform hover:scale-[1.03]">
-            Book a call
+            <Swap>Book a call</Swap>
           </a>
         </div>
       </nav>
@@ -45,7 +46,7 @@ export function Nav({ base = "/" }: { base?: string }) {
         </Link>
         <div className="flex items-center gap-2">
           <a href={LINKS.booking} className="nav-in rounded-full bg-white px-3.5 py-2 text-sm font-medium text-ink">
-            Book a call
+            <Swap>Book a call</Swap>
           </a>
           <button
             aria-label={open ? "Close menu" : "Open menu"}

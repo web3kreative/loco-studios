@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { FAQS, LINKS } from "@/lib/content";
-import { Label, Reveal, SectionTitle } from "./ui";
+import { Label, Reveal, SectionTitle, Swap } from "./ui";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -15,7 +15,7 @@ export function Faq() {
         <SectionTitle>Good questions to ask first</SectionTitle>
         <p className="text-base tracking-[-0.3px] text-white/60">Still unsure? Ask me on a call.</p>
         <a href={LINKS.booking} className="mt-2 self-start rounded-lg bg-white px-5 py-2.5 text-lg font-medium tracking-[-0.6px] text-ink transition-transform hover:scale-[1.03]">
-          Book a call
+          <Swap>Book a call</Swap>
         </a>
       </Reveal>
 

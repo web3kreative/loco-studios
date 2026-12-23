@@ -3,7 +3,7 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, ViewTransition, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { getNeighbours, type CaseStudy as CaseStudyData } from "@/lib/case-studies";
 import { Reveal } from "./ui";
 
@@ -156,11 +156,17 @@ function FirstBoard({ cs }: { cs: CaseStudyData }) {
 /** Desktop: boards stacked with thin white gaps, as in Figma. Phones: a swipe gallery with a counter and dots. */
 function Gallery({ cs }: { cs: CaseStudyData }) {
   const [active, setActive] = useState(0);
+  const strip = useRef<HTMLDivElement>(null);
+  // pages already seen are kept in memory with their last slide; always start from the first
+  useLayoutEffect(() => {
+    strip.current!.scrollLeft = 0;
+  }, []);
   const dir = `/images/work/${cs.slug}`;
   const total = cs.slides.length;
   return (
     <div className="relative bg-black md:bg-white">
       <div
+        ref={strip}
         role="region"
         aria-label={`${cs.title} gallery`}
         tabIndex={0}

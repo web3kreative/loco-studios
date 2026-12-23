@@ -92,10 +92,44 @@ html.lenis body {
 .fix-sign { transition: transform 0.7s cubic-bezier(0.3, 1.9, 0.5, 1); }
 @media (hover: hover) {
   .fix-sign:hover { transform: rotate(13deg); transition: transform 0.6s cubic-bezier(0.3, 2.4, 0.6, 1); }
-  #contact a:hover .tg-plane { animation: tg-fly 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+  a:hover .tg-plane { animation: tg-fly 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
 }
 @keyframes tg-fly {
   45% { transform: translate(20px, -16px); }
   46% { transform: translate(-20px, 16px); }
   100% { transform: none; }
+}
+
+/* opening frame: skipped when arriving at a section */
+.no-opening .opening { display: none; }
+
+/* text that rolls over to a copy of itself */
+.swap { position: relative; display: inline-block; overflow-x: visible; overflow-y: clip; white-space: nowrap; }
+.swap > span { display: block; }
+.swap > span + span { position: absolute; top: 100%; left: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .swap > span { transition: transform 0.5s cubic-bezier(0.7, 0, 0.15, 1); }
+  a:focus-visible .swap > span { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  a:hover .swap > span { transform: translateY(-100%); }
+}
+
+/* Google Meet icon: the lens tucks in, someone joins the call, the lens snaps back */
+.meet-guest { transform: translateY(34px); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .meet-guest { transition: transform 0.25s ease-in; }
+  a:hover .meet-guest { transform: none; transition: transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1) 0.22s; }
+  a:hover .meet-lens { animation: meet-lens 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
+  a:hover .meet { animation: meet-ring 0.75s ease-in-out; }
+}
+@keyframes meet-lens {
+  30% { transform: translateX(-17px); }
+  62% { transform: translateX(6px); }
+  82% { transform: translateX(-2px); }
+}
+@keyframes meet-ring {
+  30% { transform: rotate(-9deg) scale(0.92); }
+  60% { transform: rotate(6deg) scale(1.1); }
+  82% { transform: rotate(-2deg); }
 }

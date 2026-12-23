@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type HTMLMotionProps } from "motion/react";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -33,14 +33,38 @@ export function SectionTitle({ children, className = "" }: { children: ReactNode
   return <h2 className={`text-[32px] font-medium leading-[1.1] tracking-[-1.2px] md:text-[44px] md:tracking-[-1.6px] ${className}`}>{children}</h2>;
 }
 
-export function MeetIcon() {
+/** Text that rolls over to a copy of itself when its link or button is pointed at. `accent` makes the copy orange. */
+export function Swap({ children, accent = false }: { children: string; accent?: boolean }) {
   return (
-    <svg width="24" height="20" viewBox="0 0 87.5 72" aria-hidden>
+    <span className="swap">
+      <span>{children}</span>
+      <span aria-hidden className={accent ? "text-[#fe5704]" : undefined}>
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/** On hover the lens tucks in, someone pops up in the window, and the lens snaps back out. */
+export function MeetIcon() {
+  const id = useId();
+  return (
+    <svg width="24" height="20" viewBox="0 0 87.5 72" aria-hidden className="meet overflow-visible">
+      <clipPath id={id}>
+        <path d="M20.5 20.5h29v31h-29z" />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>
+        <g className="meet-guest" fill="#0d0d0d">
+          <circle cx="35" cy="33" r="6.6" />
+          <path d="M22.5 56c0-8.5 5.5-13.5 12.5-13.5s12.5 5 12.5 13.5z" />
+        </g>
+      </g>
       <path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z" />
+      <path className="meet-lens" fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32z" />
       <path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z" />
       <path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z" />
       <path fill="#2684fc" d="M20.5 20.5H0v31h20.5z" />
-      <path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z" />
+      <path fill="#00ac47" d="M49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z" />
       <path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z" />
     </svg>
   );
@@ -81,7 +105,7 @@ export function CallButtons({ booking, telegram, stackOnMobile = true, size = "m
         className={`flex items-center justify-center gap-2 rounded-lg bg-white px-5 ${py} ${text} font-medium text-ink shadow-[0_0_0_rgba(255,255,255,0)] transition-shadow hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)]`}
       >
         <MeetIcon />
-        Book a call
+        <Swap>Book a call</Swap>
       </motion.a>
       <motion.a
         href={telegram}
@@ -90,7 +114,7 @@ export function CallButtons({ booking, telegram, stackOnMobile = true, size = "m
         className={`hairline flex items-center justify-center gap-2 rounded-lg bg-raised px-5 ${py} ${text} font-medium text-white transition-colors hover:bg-[#222]`}
       >
         <TelegramIcon size={size === "sm" ? 20 : 24} />
-        Say hi on Telegram
+        <Swap>Say hi on Telegram</Swap>
       </motion.a>
     </div>
   );
