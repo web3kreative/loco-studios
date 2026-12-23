@@ -1,26 +1,27 @@
 import { About } from "@/components/about";
 import { FinalCta } from "@/components/cta-footer";
 import { Faq } from "@/components/faq";
-import { Hero } from "@/components/hero";
-import { Nav } from "@/components/nav";
-import { Process } from "@/components/process";
 import { Services } from "@/components/services";
 import { Testimonials } from "@/components/testimonials";
-import { Work } from "@/components/work";
+import { HeroV2 } from "@/components/v2/hero";
+import { NavV2 } from "@/components/v2/nav";
+import { ProcessLaunch } from "@/components/v2/process-launch";
+import { WordmarkV2 } from "@/components/v2/wordmark";
+import { WorkStack } from "@/components/v2/work-stack";
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      <NavV2 />
       <main>
-        <Hero />
+        <HeroV2 />
         <About />
-        <Work />
+        <WorkStack />
         <Services />
-        <Process />
+        <ProcessLaunch />
         <Testimonials />
         <Faq />
-        <FinalCta />
+        <FinalCta wordmark={<WordmarkV2 />} />
       </main>
     </>
   );

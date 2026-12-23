@@ -81,7 +81,7 @@ function Panel({ p, i, t }: { p: Project; i: number; t: MotionValue<number> }) {
       className={`absolute inset-2 overflow-hidden rounded-[24px] will-change-transform md:inset-3 md:rounded-[28px] motion-reduce:!visible motion-reduce:relative motion-reduce:inset-auto motion-reduce:m-3 motion-reduce:h-[90svh] motion-reduce:!transform-none ${look.ink ? "text-ink" : "text-white"}`}
     >
       {look.slug ? (
-        <Link href={`/v2/work/${look.slug}`} className="group absolute inset-0 block">
+        <Link href={`/work/${look.slug}`} className="group absolute inset-0 block">
           {body}
         </Link>
       ) : (
