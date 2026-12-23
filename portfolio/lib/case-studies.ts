@@ -16,7 +16,7 @@ export type CaseStudy = {
   year: string;
   projectType: string;
   challenge: string[];
-  process: { title: string; text: string }[];
+  process: string[];
   result: string[];
   deliverables: string[];
   /** desktop: one entry per row, with one or two boards side by side */
@@ -40,10 +40,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Private payments come with unfamiliar rules. Money can be reserved, claimed, refunded, public or private. If people can't tell which, they won't trust it.",
     ],
     process: [
-      { title: "Four plain actions.", text: "Add funds, send, claim and track. No technical terms needed to get started." },
-      { title: "Design both sides.", text: "The sender creates a payment. The recipient opens a link, connects a wallet and claims it." },
-      { title: "Nothing gets lost.", text: "If a payment expires unclaimed, the sender can ask for it back." },
-      { title: "Say what's private.", text: "Public funds and the private Shade balance are kept apart, with clear labels on each." },
+      "I built it around something people already know: sending money to a person, not an address. The screens stay dark and quiet, so the name and the amount are the first things you see. Every payment says where it stands in plain words, like pending, link sent or completed. Orange light and a 3D wallet keep it warm, so private money never feels cold or technical.",
     ],
     // Suggested wording: replace with your own if you prefer.
     result: [
@@ -90,10 +87,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "That's a lot to follow: tasks, points, rankings, stats and trends. A creator should open the dashboard and know what to do next.",
     ],
     process: [
-      { title: "Next step first.", text: "Level, points and today's tasks sit at the top of the dashboard." },
-      { title: "A reason to return.", text: "A daily streak and a short task list turn posting into a routine." },
-      { title: "Show what's working.", text: "Trending content and audience interests help creators decide what to post." },
-      { title: "A ranking you can read.", text: "The top three stand on a podium, and your own row is marked." },
+      "I designed the dashboard around one question: what should I do next? Your level, points and today's tasks come before everything else. Black screens with an electric blue glow give it energy, and clear type keeps the numbers easy to scan. Streaks, badges and a podium borrow from games, so posting feels like progress and not another chore.",
     ],
     result: ["A creator dashboard for desktop and mobile, covering tasks, trending content, stats and the leaderboard."],
     deliverables: ["Dashboard", "Daily tasks", "Streaks and points", "Trending", "Leaderboard", "Mobile screens"],
@@ -136,10 +130,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Each of those comes with its own numbers and rules. Players are there for the games, so the token side has to stay easy to read.",
     ],
     process: [
-      { title: "One overview.", text: "The featured drop, balance, missions and daily reward share one screen." },
-      { title: "Rewards at a glance.", text: "A seven-day row shows what's claimed, what's ready and what's next." },
-      { title: "See it before you swap.", text: "The wallet shows what you give and what you get before you convert." },
-      { title: "Burns without guesswork.", text: "Your reserve, the units you burn and what they're worth sit together." },
+      "I kept the games loud and the money quiet. Big artwork leads the overview and the collection, while balances, rewards and swaps sit in calm, dark cards. Purple marks the main action, and burns get their own red so they never look like a normal swap. Before you convert or burn anything, you see exactly what you give and what you get.",
     ],
     result: ["A marketplace design for desktop and mobile, from the overview and wallet to rewards, burns, ownership and history."],
     deliverables: ["Overview", "Wallet", "Daily rewards", "Burns", "Ownership", "History"],

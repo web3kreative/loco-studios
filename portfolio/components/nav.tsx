@@ -2,8 +2,10 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState, type MouseEvent } from "react";
 import { LINKS, NAV } from "@/lib/content";
+import { scrollToTop } from "./smooth-scroll";
 import { Swap } from "./ui";
 
 // The blur only works while no parent of a pill is faded or has a filter, so each
@@ -18,13 +20,22 @@ export function Nav({ base = "/" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+  const path = usePathname();
+  // already on the home page: glide up to the hero (from a case study the link opens it as usual)
+  const goHome = (e: MouseEvent) => {
+    setOpen(false);
+    if (path !== base || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (window.location.hash) window.history.replaceState(window.history.state, "", path);
+    scrollToTop();
+  };
   const look = scrolled ? overPage : atTop;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 md:pt-8">
       {/* Desktop */}
       <nav className="hidden items-center gap-1 md:flex">
-        <Link href={base} className={`${pill} ${look} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
+        <Link href={base} onClick={goHome} aria-label="akin, back to the top" className={`${pill} ${look} px-4 py-2.5 text-base font-semibold tracking-[-0.3px]`}>
           akin
         </Link>
         <div className={`${pill} ${look} flex items-center gap-5 py-1 pr-1 pl-5`}>
@@ -41,7 +52,7 @@ export function Nav({ base = "/" }: { base?: string }) {
 
       {/* Mobile */}
       <nav className="flex w-full items-center justify-between md:hidden">
-        <Link href={base} className={`${pill} ${look} hairline px-4 py-2.5 text-base font-semibold`}>
+        <Link href={base} onClick={goHome} aria-label="akin, back to the top" className={`${pill} ${look} hairline px-4 py-2.5 text-base font-semibold`}>
           akin
         </Link>
         <div className="flex items-center gap-2">

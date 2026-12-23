@@ -7,6 +7,13 @@ import { reveal } from "./v2/intro";
 
 let current: Lenis | null = null;
 
+/** Glide back up to the hero. */
+export function scrollToTop() {
+  if (current) return current.scrollTo(0, { duration: 1.4 });
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
+}
+
 const jump = (top: number) => {
   window.scrollTo({ top, behavior: "instant" });
   current?.reset(); // drop any glide still in progress, or it carries on into the new page

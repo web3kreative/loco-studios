@@ -34,28 +34,14 @@ function Block({ children, first = false, className = "" }: { children: ReactNod
 }
 
 function TabBody({ tab, cs }: { tab: Tab; cs: CaseStudyData }) {
-  if (tab === "The challenge" || tab === "The result") {
-    const paras = tab === "The challenge" ? cs.challenge : cs.result;
+  if (tab !== "Deliverables") {
+    const paras = tab === "The challenge" ? cs.challenge : tab === "Process" ? cs.process : cs.result;
     return (
       <div className="flex flex-col gap-4">
         {paras.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
-    );
-  }
-  if (tab === "Process") {
-    return (
-      <ol className="flex flex-col gap-3">
-        {cs.process.map((s, i) => (
-          <li key={s.title} className="flex gap-3">
-            <span className="w-5 shrink-0 text-white/40 tabular-nums">0{i + 1}</span>
-            <span>
-              <span className="font-medium text-white">{s.title}</span> {s.text}
-            </span>
-          </li>
-        ))}
-      </ol>
     );
   }
   return (
