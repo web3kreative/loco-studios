@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
   { name: "Shade", href: "/work/shade", label: "Payments wallet, hackathon concept", line: "Sending crypto to a phone number, email or link.", image: "/images/work/shade.webp" },
   { name: "Zerra", href: "/work/zerra", label: "Web3 creator platform", line: "Turning a creator's audience into paid campaigns, on one dashboard.", image: "/images/work/zerra.webp" },
   { name: "PlayRush", href: "/work/playrush", label: "Web3 gaming marketplace", line: "Games, rewards and a wallet in one place.", image: "/images/work/playrush.webp" },
-  { name: "Raise Network", label: "Social design", line: "Explaining an on-chain product at a glance.", image: "/images/work/raise-network.webp" },
+  { name: "Raise Network", href: "/work/raise-network", label: "Social design", line: "Explaining an on-chain product at a glance.", image: "/images/work/raise-network.webp" },
 ];
 
 export const SERVICES = [

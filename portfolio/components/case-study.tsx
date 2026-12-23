@@ -154,13 +154,13 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
   );
 }
 
-/** The opening board: the wide version on desktop, the 4:5 one on phones. A clicked project cover morphs into it. */
+/** The opening board: the wide version on desktop, the phone slide on phones. A clicked project cover morphs into it. */
 function FirstBoard({ cs }: { cs: CaseStudyData }) {
   const [file, alt, w, h] = cs.rows[0][0];
   const [slide, slideAlt] = cs.slides[0];
   const dir = `/images/work/${cs.slug}`;
   const { props: wide } = getImageProps({ src: `${dir}/${file}.webp`, alt, width: w, height: h, sizes: "640px" });
-  const { props: tall } = getImageProps({ src: `${dir}/m/${slide}.webp`, alt: slideAlt, width: 1080, height: 1350, sizes: "100vw", loading: "eager", fetchPriority: "high" });
+  const { props: tall } = getImageProps({ src: `${dir}/m/${slide}.webp`, alt: slideAlt, width: 1080, height: cs.slideHeight ?? 1350, sizes: "100vw", loading: "eager", fetchPriority: "high" });
   return (
     <ViewTransition name={`cover-${cs.slug}`} share="morph" default="none">
       <picture className="block w-full shrink-0 snap-center md:shrink">
@@ -198,7 +198,7 @@ function Gallery({ cs }: { cs: CaseStudyData }) {
             src={`${dir}/m/${file}.webp`}
             alt={alt}
             width={1080}
-            height={1350}
+            height={cs.slideHeight ?? 1350}
             sizes="100vw"
             // fetch the next two slides ahead of the swipe
             loading={active > 0 && i + 1 <= active + 2 ? "eager" : "lazy"}

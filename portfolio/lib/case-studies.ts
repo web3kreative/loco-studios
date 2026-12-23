@@ -3,7 +3,7 @@
 
 /** One board of the desktop gallery: file name, description, width, height (Figma pixels). */
 export type Board = readonly [file: string, alt: string, w: number, h: number];
-/** One 4:5 slide of the phone gallery (files live in the project's /m folder). */
+/** One slide of the phone gallery, 4:5 unless the project says otherwise (files live in the project's /m folder). */
 export type Slide = readonly [file: string, alt: string];
 
 export type CaseStudy = {
@@ -21,6 +21,8 @@ export type CaseStudy = {
   deliverables: string[];
   /** desktop: one entry per row, with one or two boards side by side */
   rows: Board[][];
+  /** phones: height of a 1080px wide slide (1350, so 4:5, when left out) */
+  slideHeight?: number;
   /** phones: swipe gallery */
   slides: Slide[];
 };
@@ -157,6 +159,42 @@ export const CASE_STUDIES: CaseStudy[] = [
       ["activity", "Wallet activity and unit packs"],
       ["games", "Owned games and collectibles"],
       ["closer", "All the PlayRush screens and the PlayRush logo"],
+    ],
+  },
+  {
+    slug: "raise-network",
+    title: "Raise Network",
+    headline: "Making on-chain gift cards easy to get.",
+    metaTitle: "Raise Network: social design",
+    metaDescription: "Social graphics that explain programmable gift cards on Solana.",
+    discipline: "Social design",
+    year: "2025",
+    projectType: "Programmable gift cards on Solana",
+    challenge: [
+      "Raise Network is building programmable gift cards on Solana. I designed graphics for its social feed, from product updates and explainers to partner announcements.",
+      "Programmable gift cards take a while to explain. A social post gets about a second.",
+    ],
+    process: [
+      "I gave every post one idea and a few large words. Near-black backgrounds, mint light and the Raise name running behind the headline tie the feed together. The gold 3D coin leads the token posts, and the network became four stacked layers you can read at a glance. Type came before effects, so the message is clear on a phone first.",
+    ],
+    result: ["A set of social graphics with one shared look, from the network overview to the presale, early access and partnership posts."],
+    deliverables: ["Presale", "Network overview", "Token explainer", "Early access", "Partnership announcement"],
+    rows: [
+      [["hero", "Raise Network cover with three of the social posts", 2000, 1535]],
+      [["presale", "Raise Presale post with a gold coin", 1080, 1080]],
+      [["overview", "Raise Network overview: payment, settlement, application and infrastructure layers", 1080, 1080]],
+      [["why-raise", "Why $RAISE matters post with a large gold coin", 1080, 1080]],
+      [["early-access", "Early access post with a tap to join button", 1080, 1080]],
+      [["partnership", "Partnership announcement: Raise Network and Raise Marketplace", 1080, 1080]],
+    ],
+    slideHeight: 1080,
+    slides: [
+      ["hero", "Raise Network cover with three of the social posts"],
+      ["presale", "Raise Presale post with a gold coin"],
+      ["overview", "Raise Network overview: payment, settlement, application and infrastructure layers"],
+      ["why-raise", "Why $RAISE matters post with a large gold coin"],
+      ["early-access", "Early access post with a tap to join button"],
+      ["partnership", "Partnership announcement: Raise Network and Raise Marketplace"],
     ],
   },
 ];
