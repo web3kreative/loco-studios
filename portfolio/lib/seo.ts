@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { FAQS, LINKS, SERVICES } from "./content";
 import type { CaseStudy } from "./case-studies";
 
-/** The site's public address. When you buy a domain, change it here: every link Google reads follows. */
-export const SITE = "https://akin-portfolio-omega.vercel.app";
+/** The site's public address. When you buy a domain, change it here and in next.config.ts: every link Google reads follows. */
+export const SITE = "https://akinthedesigner.vercel.app";
 export const NAME = "Alimi Akin";
 
 /** Title, description, address and share image of one page. */
