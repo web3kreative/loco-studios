@@ -11,7 +11,7 @@ import { Label, Reveal, SectionTitle } from "../ui";
 // All positions are canvas pixels at 100% on a desktop; smaller screens shrink them with `z`.
 
 type Board = { src: string; name: string; x: number; y: number; w: number; h: number; size: readonly [number, number] };
-type Spot = { short?: string; color: string; ink: string; main: Board; extra: Board; pin: { x: number; y: number }; from: { x: number; y: number } };
+type Spot = { short?: string; color: string; ink: string; main: Board; extra?: Board; pin: { x: number; y: number }; from: { x: number; y: number } };
 
 const SPOTS: Record<string, Spot> = {
   Zerra: {
@@ -22,21 +22,29 @@ const SPOTS: Record<string, Spot> = {
     pin: { x: 430, y: 150 },
     from: { x: -420, y: 320 },
   },
+  PlayRush: {
+    color: "#8f2bff",
+    ink: "#fff",
+    // only the logo while the case study is hidden
+    main: { src: "playrush/logo", name: "PlayRush / Logo", x: 980, y: 150, w: 600, h: 344, size: [1920, 1100] },
+    pin: { x: 1500, y: 286 },
+    from: { x: 60, y: 480 },
+  },
   "Raise Network": {
     short: "Raise",
     color: "#00e5a8",
     ink: "#04140f",
-    main: { src: "raise-network/presale", name: "Raise / Presale", x: 980, y: 0, w: 440, h: 440, size: [1080, 1080] },
-    extra: { src: "raise-network/why-raise", name: "Raise / Why $RAISE", x: 1020, y: 486, w: 270, h: 270, size: [1080, 1080] },
-    pin: { x: 1290, y: 150 },
+    main: { src: "raise-network/presale", name: "Raise / Presale", x: 1960, y: 0, w: 440, h: 440, size: [1080, 1080] },
+    extra: { src: "raise-network/why-raise", name: "Raise / Why $RAISE", x: 2000, y: 486, w: 270, h: 270, size: [1080, 1080] },
+    pin: { x: 2270, y: 150 },
     from: { x: 420, y: -320 },
   },
   Shade: {
     color: "#ff6a14",
     ink: "#1c0a00",
-    main: { src: "shade/welcome", name: "Shade / Welcome", x: 1840, y: 150, w: 600, h: 394, size: [1920, 1260] },
-    extra: { src: "shade/success-2", name: "Shade / Success", x: 1890, y: -190, w: 300, h: 280, size: [1180, 1100] },
-    pin: { x: 2270, y: 300 },
+    main: { src: "shade/welcome", name: "Shade / Welcome", x: 2820, y: 150, w: 600, h: 394, size: [1920, 1260] },
+    extra: { src: "shade/success-2", name: "Shade / Success", x: 2870, y: -190, w: 300, h: 280, size: [1180, 1100] },
+    pin: { x: 3250, y: 300 },
     from: { x: 420, y: 380 },
   },
 };
@@ -52,13 +60,13 @@ const WIDE = TESTIMONIALS.filter((t) => SPOTS[t.client]).map((t) => ({
 // phones: one board per client, in a zigzag so that they all fit the tall frame
 const TALL = WIDE.map((c, i) => {
   const at = { x: i * 500, y: (i % 2) * 1200 };
-  return { ...c, main: { ...c.main, ...at }, pin: { x: at.x + c.main.w * 0.25, y: at.y + 170 } };
+  return { ...c, main: { ...c.main, ...at }, pin: { x: at.x + c.main.w * 0.25, y: at.y + Math.min(170, c.main.h * 0.4) } };
 });
 
 /** What the opening view has to fit in. */
 const AREA = {
-  wide: { left: -80, right: 2580, top: -230, bottom: 770 },
-  tall: { left: -40, right: 1700, top: -150, bottom: 1700 },
+  wide: { left: -80, right: 3560, top: -230, bottom: 770 },
+  tall: { left: -40, right: 2200, top: -150, bottom: 1700 },
 };
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -259,7 +267,7 @@ export function TestimonialsCanvas() {
         >
           <motion.div style={{ scale, transformOrigin: "0 0" }}>
             {clients.map((c, i) =>
-              (phone ? [c.main] : [c.extra, c.main]).map((b) => {
+              (phone || !c.extra ? [c.main] : [c.extra, c.main]).map((b) => {
                 const picked = active === i && b === c.main;
                 return (
                   <div key={b.src} className="absolute" style={{ left: b.x * z, top: b.y * z, width: b.w * z, height: b.h * z }}>
@@ -313,7 +321,7 @@ export function TestimonialsCanvas() {
                   initial={calm ? false : { opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1, transition: calm ? { duration: 0 } : { type: "spring", stiffness: 340, damping: 26, delay: 0.3 } }}
                   exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.15 } }}
-                  style={phone ? { left: current.main.x * z, top: (current.main.y + 402) * z, width: 300 } : { left: current.pin.x * z + 52, top: current.pin.y * z - 38, width: 360 }}
+                  style={phone ? { left: current.main.x * z, top: (current.main.y + Math.min(402, current.main.h + 8)) * z, width: 300 } : { left: current.pin.x * z + 52, top: current.pin.y * z - 38, width: 360 }}
                   className="absolute z-20 origin-top-left rounded-2xl border border-white/10 bg-[#2c2c2c] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
                 >
                   <figcaption className="flex items-center gap-3">

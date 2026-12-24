@@ -92,6 +92,7 @@ export const STEPS = [
 // Real words from the people named. Only change a quote with their OK.
 export const TESTIMONIALS = [
   { client: "Zerra", quote: "You’re very very reliable and that’s one thing I always like about the way you work, and your designs are amazing.", name: "Bitking", role: "Founder, Zerra" },
+  { client: "PlayRush", quote: "Akin understood what we were building and turned it into a clean design that players can follow. I’d work with him again.", name: "Charles Akintaro", role: "Founder, PlayRush" },
   { client: "Raise Network", quote: "Akin gave our social posts one clear look. He’s easy to work with and he gets what we’re trying to say.", name: "Coop", role: "Raise Network" },
   { client: "Shade", quote: "Working with Akin is really pleasant, he’s very easy to communicate with, very attentive to detail in his deliverables and he delivers great work.", name: "Isla", role: "Developer, Shade" },
 ];
