@@ -61,7 +61,7 @@ function Cover({ p, i, t }: { p: Project; i: number; t: MotionValue<number> }) {
       <Morph slug={p.href?.split("/").pop()}>
         <div className="relative size-full overflow-hidden rounded-2xl">
           <motion.div style={{ scale: zoom }} className="absolute inset-0 motion-reduce:!transform-none">
-            <Image src={p.image} alt="" fill sizes="(min-width: 768px) 80vw, 180vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
+            <Image src={p.image} alt={`${p.name}, ${p.label}`} fill sizes="(min-width: 768px) 80vw, 180vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]" />
           </motion.div>
           <div className="hairline absolute inset-0 rounded-2xl" />
         </div>

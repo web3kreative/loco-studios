@@ -90,7 +90,7 @@ export const STEPS = [
   { n: "0-5", name: "Ship", line: "We test on real devices, fix what's off and go live.", image: "/images/process/ship.webp" },
 ];
 
-// Placeholders: replace with real client words before launch.
+// Real words from the people named. Only change a quote with their OK.
 export const TESTIMONIALS = [
   { client: "Zerra", quote: "You’re very very reliable and that’s one thing I always like about the way you work, and your designs are amazing.", name: "Bitking", role: "Founder, Zerra" },
   { client: "PlayRush", quote: "Akin understood what we were building and turned it into a clean design that players can follow. I’d work with him again.", name: "Charles Akintaro", role: "Founder, PlayRush" },
