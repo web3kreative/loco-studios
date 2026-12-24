@@ -133,7 +133,7 @@ export function FinalCta() {
         <Socials className="self-start md:hidden" />
       </div>
 
-      <p className="mt-20 text-center text-base leading-[1.21] font-medium tracking-[-0.05em] md:mt-[170px] md:text-lg">© 2027 Designed &amp; Developed by Akin</p>
+      <p className="mt-20 text-center text-[13px] leading-[1.4] tracking-[-0.2px] text-white/60 md:mt-[170px] md:text-sm">© 2027 Designed &amp; Developed by Akin</p>
 
       <div className="mt-8 px-5 md:mt-[34px] md:px-[49px]">
         <Wordmark />
