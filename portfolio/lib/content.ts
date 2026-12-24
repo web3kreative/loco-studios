@@ -92,10 +92,10 @@ export const STEPS = [
 
 // Placeholders: replace with real client words before launch.
 export const TESTIMONIALS = [
-  { client: "Zerra", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], Zerra" },
-  { client: "PlayRush", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], PlayRush" },
+  { client: "Zerra", quote: "You’re very very reliable and that’s one thing I always like about the way you work, and your designs are amazing.", name: "Bitking", role: "Founder, Zerra" },
+  { client: "PlayRush", quote: "Akin understood what we were building and turned it into a clean design that players can follow. I’d work with him again.", name: "Charles Akintaro", role: "Founder, PlayRush" },
   { client: "Raise Network", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], Raise Network" },
-  { client: "Shade", quote: "[Teammate's words go here. One or two sentences about what it was like working together.]", name: "[Name]", role: "Teammate, STRK20 Private Sprint" },
+  { client: "Shade", quote: "Working with Akin is really pleasant, he’s very easy to communicate with, very attentive to detail in his deliverables and he delivers great work.", name: "Isla", role: "Developer, Shade" },
 ];
 
 export const FAQS = [

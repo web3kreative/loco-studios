@@ -52,8 +52,8 @@ const SPOTS: Record<string, Spot> = {
 const WIDE = TESTIMONIALS.filter((t) => SPOTS[t.client]).map((t) => ({
   ...t,
   ...SPOTS[t.client],
-  // until a real name is filled in, the cursor carries the client's name
-  tag: t.name.startsWith("[") ? t.client : t.name,
+  // until a real name is filled in, the cursor carries the client's name; after that, the person's first name
+  tag: t.name.startsWith("[") ? t.client : t.name.split(" ")[0],
   href: PROJECTS.find((p) => p.name === t.client)?.href,
 }));
 
@@ -139,8 +139,9 @@ export function TestimonialsCanvas() {
     const { main, pin } = clients[i];
     const { clientWidth: w, clientHeight: h } = frame.current!;
     const fx = phone ? main.x * z + 150 : (main.x * z + pin.x * z + 412) / 2;
-    const fy = phone ? main.y * z + 222 : (main.y + main.h / 2) * z + 60;
-    return { x: w / 2 - fx, y: h / 2 - fy };
+    // phones: the board starts near the top, leaving the rest for the comment
+    const y = phone ? 56 - main.y * z : h / 2 - (main.y + main.h / 2) * z - 60;
+    return { x: w / 2 - fx, y };
   };
 
   const moveTo = (to: { x: number; y: number }, duration: number) => {
@@ -245,7 +246,7 @@ export function TestimonialsCanvas() {
         role="group"
         aria-label="Client comments on a design canvas"
         onPointerDown={onDown}
-        className="hairline relative h-[560px] touch-pan-y overflow-clip rounded-2xl bg-[#121212] select-none md:h-[min(680px,84svh)] md:min-h-[560px] [@media(hover:hover)]:cursor-grab [@media(hover:hover)]:active:cursor-grabbing"
+        className="hairline relative h-[620px] touch-pan-y overflow-clip rounded-2xl bg-[#121212] select-none md:h-[min(680px,84svh)] md:min-h-[560px] [@media(hover:hover)]:cursor-grab [@media(hover:hover)]:active:cursor-grabbing"
       >
         <motion.div aria-hidden style={{ x: dotX, y: dotY }} className="pointer-events-none absolute -inset-6 bg-[radial-gradient(rgba(255,255,255,0.13)_1px,transparent_1px)] bg-size-[24px_24px]" />
 
