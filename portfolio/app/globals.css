@@ -143,3 +143,12 @@ html.lenis body {
   60% { transform: rotate(6deg) scale(1.1); }
   82% { transform: rotate(-2deg); }
 }
+
+/* client cursors on the testimonials canvas never sit perfectly still */
+.drift { animation: drift 6s ease-in-out infinite; }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(7px, -5px); }
+  65% { transform: translate(-4px, 6px); }
+}
+@media (prefers-reduced-motion: reduce) { .drift { animation: none; } }
