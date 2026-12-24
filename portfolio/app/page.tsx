@@ -16,8 +16,8 @@ const meta = pageMeta({
   title: "Alimi Akin, Product Designer for Web3 and SaaS",
   description: "Product design for Web3 and SaaS founders, plus websites I design and build myself. Websites from $1k, product design from $2k.",
   path: "/",
-  image: "/og/home.jpg",
-  imageAlt: "Alimi Akin. I design apps and websites people understand and use.",
+  image: "/og/akin.jpg",
+  imageAlt: "Alimi Akin, product designer",
 });
 export const metadata: Metadata = { ...meta, title: { absolute: "Alimi Akin, Product Designer for Web3 and SaaS" } };
 
