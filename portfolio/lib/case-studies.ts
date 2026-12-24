@@ -74,7 +74,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       ["closer", "All the Shade screens and the Shade logo"],
     ],
   },
-  // Suggested wording for Zerra and PlayRush, written from the designs: replace with your own if you prefer.
+  // Suggested wording for Zerra, written from the designs: replace with your own if you prefer.
   {
     slug: "zerra",
     title: "Zerra",
@@ -116,49 +116,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       ["interests", "Influence points and top audience interests"],
       ["leaderboard", "Leaderboard with the top three on a podium"],
       ["closer", "All the Zerra screens and the Zerra logo"],
-    ],
-  },
-  {
-    slug: "playrush",
-    title: "PlayRush",
-    headline: "Games, rewards and a wallet in one place.",
-    metaTitle: "PlayRush: Web3 gaming marketplace design",
-    metaDescription: "How I designed PlayRush, a Web3 gaming marketplace that keeps games, daily rewards and a crypto wallet easy to read.",
-    discipline: "Product design, web and mobile",
-    year: "2026",
-    projectType: "Web3 gaming marketplace",
-    challenge: [
-      "PlayRush is a Web3 gaming marketplace. Players buy games and collectibles, claim daily rewards, manage a wallet and burn units for PR tokens.",
-      "Each of those comes with its own numbers and rules. Players are there for the games, so the token side has to stay easy to read.",
-    ],
-    process: [
-      "I kept the games loud and the money quiet. Big artwork leads the overview and the collection, while balances, rewards and swaps sit in calm, dark cards. Purple marks the main action, and burns get their own red so they never look like a normal swap. Before you convert or burn anything, you see exactly what you give and what you get.",
-    ],
-    result: ["A marketplace design for desktop and mobile, from the overview and wallet to rewards, burns, ownership and history."],
-    deliverables: ["Overview", "Wallet", "Daily rewards", "Burns", "Ownership", "History"],
-    rows: [
-      [["hero", "PlayRush wallet, rewards and ownership screens", 1920, 1240]],
-      [["rewards-1", "Daily reward card with a seven-day streak", 1180, 1100], ["rewards-2", "Ownership screen", 720, 1100]],
-      [["desktop", "PlayRush overview on desktop", 1920, 1260]],
-      [["wallet-1", "Wallet screen", 720, 1140], ["wallet-2", "Balance and token conversion", 1180, 1140]],
-      [["burns", "Burn reserve and burn units", 1920, 1260]],
-      [["spend-1", "Spending in 2026 as a chart", 950, 740], ["spend-2", "Recent purchases", 950, 740]],
-      [["activity-1", "Wallet activity", 950, 740], ["activity-2", "Unit packs to top up the reserve", 950, 740]],
-      [["games", "Owned games and collectibles", 1920, 1260]],
-      [["screens", "All the PlayRush screens at an angle", 1920, 1400]],
-      [["closer", "PlayRush logo", 1920, 1100]],
-    ],
-    slides: [
-      ["hero", "PlayRush rewards screen"],
-      ["rewards", "Daily reward card with a seven-day streak"],
-      ["ownership", "Ownership screen"],
-      ["desktop", "Desktop overview and burn reserve"],
-      ["wallet", "Wallet screen"],
-      ["convert", "Balance and token conversion"],
-      ["spend", "Spending in 2026 and recent purchases"],
-      ["activity", "Wallet activity and unit packs"],
-      ["games", "Owned games and collectibles"],
-      ["closer", "All the PlayRush screens and the PlayRush logo"],
     ],
   },
   {

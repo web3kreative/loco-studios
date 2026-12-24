@@ -22,29 +22,21 @@ const SPOTS: Record<string, Spot> = {
     pin: { x: 430, y: 150 },
     from: { x: -420, y: 320 },
   },
-  PlayRush: {
-    color: "#8f2bff",
-    ink: "#fff",
-    main: { src: "playrush/games", name: "PlayRush / Ownership", x: 980, y: 150, w: 600, h: 394, size: [1920, 1260] },
-    extra: { src: "playrush/rewards-1", name: "PlayRush / Rewards", x: 1030, y: -190, w: 300, h: 280, size: [1180, 1100] },
-    pin: { x: 1410, y: 300 },
-    from: { x: 60, y: 480 },
-  },
   "Raise Network": {
     short: "Raise",
     color: "#00e5a8",
     ink: "#04140f",
-    main: { src: "raise-network/presale", name: "Raise / Presale", x: 1960, y: 0, w: 440, h: 440, size: [1080, 1080] },
-    extra: { src: "raise-network/why-raise", name: "Raise / Why $RAISE", x: 2000, y: 486, w: 270, h: 270, size: [1080, 1080] },
-    pin: { x: 2270, y: 150 },
+    main: { src: "raise-network/presale", name: "Raise / Presale", x: 980, y: 0, w: 440, h: 440, size: [1080, 1080] },
+    extra: { src: "raise-network/why-raise", name: "Raise / Why $RAISE", x: 1020, y: 486, w: 270, h: 270, size: [1080, 1080] },
+    pin: { x: 1290, y: 150 },
     from: { x: 420, y: -320 },
   },
   Shade: {
     color: "#ff6a14",
     ink: "#1c0a00",
-    main: { src: "shade/welcome", name: "Shade / Welcome", x: 2820, y: 150, w: 600, h: 394, size: [1920, 1260] },
-    extra: { src: "shade/success-2", name: "Shade / Success", x: 2870, y: -190, w: 300, h: 280, size: [1180, 1100] },
-    pin: { x: 3250, y: 300 },
+    main: { src: "shade/welcome", name: "Shade / Welcome", x: 1840, y: 150, w: 600, h: 394, size: [1920, 1260] },
+    extra: { src: "shade/success-2", name: "Shade / Success", x: 1890, y: -190, w: 300, h: 280, size: [1180, 1100] },
+    pin: { x: 2270, y: 300 },
     from: { x: 420, y: 380 },
   },
 };
@@ -65,8 +57,8 @@ const TALL = WIDE.map((c, i) => {
 
 /** What the opening view has to fit in. */
 const AREA = {
-  wide: { left: -80, right: 3560, top: -230, bottom: 770 },
-  tall: { left: -40, right: 2200, top: -150, bottom: 1700 },
+  wide: { left: -80, right: 2580, top: -230, bottom: 770 },
+  tall: { left: -40, right: 1700, top: -150, bottom: 1700 },
 };
 const ease = [0.16, 1, 0.3, 1] as const;
 
