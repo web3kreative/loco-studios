@@ -25,9 +25,9 @@ export function Testimonials() {
       <Reveal className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10">
         <div className="flex flex-col gap-4">
           <Label>Testimonials</Label>
-          <SectionTitle>What clients say</SectionTitle>
+          <SectionTitle>What people say</SectionTitle>
         </div>
-        <p className="max-w-[360px] text-base leading-normal tracking-[-0.3px] text-white/60">A few words from founders I&apos;ve designed and built with, in their own words.</p>
+        <p className="max-w-[360px] text-base leading-normal tracking-[-0.3px] text-white/60">A few words from founders and teammates I&apos;ve worked with, in their own words.</p>
       </Reveal>
 
       <div className="flex flex-col gap-8 md:flex-row md:gap-10">

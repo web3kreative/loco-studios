@@ -95,7 +95,7 @@ export const TESTIMONIALS = [
   { client: "Zerra", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], Zerra" },
   { client: "PlayRush", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], PlayRush" },
   { client: "Raise Network", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], Raise Network" },
-  { client: "Shade", quote: "[Client's words go here. One or two sentences about what changed after working together.]", name: "[Name]", role: "[Role], Shade" },
+  { client: "Shade", quote: "[Teammate's words go here. One or two sentences about what it was like working together.]", name: "[Name]", role: "Teammate, STRK20 Private Sprint" },
 ];
 
 export const FAQS = [
