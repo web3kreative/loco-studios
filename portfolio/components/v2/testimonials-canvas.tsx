@@ -331,8 +331,8 @@ export function TestimonialsCanvas() {
                       <span className="text-[13px] tracking-[-0.2px] text-white/55">{current.role}</span>
                     </span>
                   </figcaption>
-                  <blockquote className="mt-4 text-pretty text-[17px] leading-[1.4] font-medium tracking-[-0.4px] md:text-xl md:tracking-[-0.5px]">
-                    <Typed text={current.quote} color={current.color} calm={calm} />
+                  <blockquote className="mt-4 text-[17px] leading-[1.4] font-medium tracking-[-0.4px] md:text-xl md:tracking-[-0.5px]">
+                    <Typed text={current.quote.replace(/ (\S+)$/, "\u00a0$1")} color={current.color} calm={calm} />
                   </blockquote>
                   {current.href && (
                     <Link href={current.href} data-fixed draggable={false} className="mt-4 inline-flex items-center gap-1.5 text-sm tracking-[-0.2px] text-white/60 transition-colors hover:text-white">
