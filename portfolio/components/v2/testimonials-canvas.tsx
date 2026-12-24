@@ -11,7 +11,7 @@ import { Label, Reveal, SectionTitle } from "../ui";
 // All positions are canvas pixels at 100% on a desktop; smaller screens shrink them with `z`.
 
 type Board = { src: string; name: string; x: number; y: number; w: number; h: number; size: readonly [number, number] };
-type Spot = { color: string; ink: string; main: Board; extra: Board; pin: { x: number; y: number }; from: { x: number; y: number } };
+type Spot = { short?: string; color: string; ink: string; main: Board; extra: Board; pin: { x: number; y: number }; from: { x: number; y: number } };
 
 const SPOTS: Record<string, Spot> = {
   Zerra: {
@@ -31,12 +31,21 @@ const SPOTS: Record<string, Spot> = {
     from: { x: 60, y: 480 },
   },
   "Raise Network": {
+    short: "Raise",
     color: "#00e5a8",
     ink: "#04140f",
     main: { src: "raise-network/presale", name: "Raise / Presale", x: 1960, y: 0, w: 440, h: 440, size: [1080, 1080] },
     extra: { src: "raise-network/why-raise", name: "Raise / Why $RAISE", x: 2000, y: 486, w: 270, h: 270, size: [1080, 1080] },
     pin: { x: 2270, y: 150 },
     from: { x: 420, y: -320 },
+  },
+  Shade: {
+    color: "#ff6a14",
+    ink: "#1c0a00",
+    main: { src: "shade/welcome", name: "Shade / Welcome", x: 2820, y: 150, w: 600, h: 394, size: [1920, 1260] },
+    extra: { src: "shade/success-2", name: "Shade / Success", x: 2870, y: -190, w: 300, h: 280, size: [1180, 1100] },
+    pin: { x: 3250, y: 300 },
+    from: { x: 420, y: 380 },
   },
 };
 
@@ -48,16 +57,16 @@ const WIDE = TESTIMONIALS.filter((t) => SPOTS[t.client]).map((t) => ({
   href: PROJECTS.find((p) => p.name === t.client)?.href,
 }));
 
-// phones: one board per client, running diagonally so that all three fill the tall frame
+// phones: one board per client, in a zigzag so that they all fit the tall frame
 const TALL = WIDE.map((c, i) => {
-  const at = { x: i * 500, y: i * 1060 };
+  const at = { x: i * 500, y: (i % 2) * 1200 };
   return { ...c, main: { ...c.main, ...at }, pin: { x: at.x + c.main.w * 0.25, y: at.y + 170 } };
 });
 
 /** What the opening view has to fit in. */
 const AREA = {
-  wide: { left: -80, right: 2580, top: -230, bottom: 770 },
-  tall: { left: -40, right: 1780, top: -150, bottom: 2580 },
+  wide: { left: -80, right: 3560, top: -230, bottom: 770 },
+  tall: { left: -40, right: 2200, top: -150, bottom: 1700 },
 };
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -163,7 +172,7 @@ export function TestimonialsCanvas() {
     moveTo(to, 0.9);
   };
 
-  // Before anyone has looked: zoomed out, with all three projects in view. Also keeps things centred on resize.
+  // Before anyone has looked: zoomed out, with every project in view. Also keeps things centred on resize.
   const fit = useEffectEvent(() => {
     const el = frame.current;
     if (!el?.clientWidth) return;
@@ -193,7 +202,7 @@ export function TestimonialsCanvas() {
   const begin = useEffectEvent(() => active === null && open(0));
   useEffect(() => {
     if (!seen) return;
-    const id = setTimeout(() => begin(), calm ? 0 : 2000);
+    const id = setTimeout(() => begin(), calm ? 0 : 2100);
     return () => clearTimeout(id);
   }, [seen, calm]);
 
@@ -293,7 +302,7 @@ export function TestimonialsCanvas() {
                   aria-expanded={active === i}
                   initial={{ scale: 0 }}
                   animate={{ scale: seen ? 1 : 0 }}
-                  transition={calm ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 20, delay: active === null ? 0.8 + i * 0.3 : 0 }}
+                  transition={calm ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 20, delay: active === null ? 0.8 + i * 0.25 : 0 }}
                   whileHover={{ scale: 1.12 }}
                   onPointerEnter={(e) => e.pointerType === "mouse" && !e.buttons && active !== null && active !== i && open(i, true)}
                   onClick={() => !moved.current && open(i)}
@@ -345,7 +354,7 @@ export function TestimonialsCanvas() {
                   : active === i
                     ? { x: c.pin.x * z + (phone ? 62 : -150), y: c.pin.y * z + (phone ? 22 : 70) }
                     : { x: (c.main.x + c.main.w * 0.2) * z, y: (c.main.y + c.main.h * 0.7) * z };
-              const delay = active === null ? i * 0.3 : 0.15;
+              const delay = active === null ? i * 0.25 : 0.15;
               return (
                 <motion.div
                   key={c.client}
@@ -380,11 +389,11 @@ export function TestimonialsCanvas() {
               type="button"
               aria-pressed={active === i}
               onClick={() => open(i)}
-              className={`relative flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium tracking-[-0.2px] whitespace-nowrap transition-colors ${active === i ? "text-white" : "text-white/55 hover:text-white"}`}
+              className={`relative flex items-center gap-1.5 rounded-lg px-2 py-2 text-[13px] md:gap-2 md:px-3 font-medium tracking-[-0.2px] whitespace-nowrap transition-colors ${active === i ? "text-white" : "text-white/55 hover:text-white"}`}
             >
               {active === i && <motion.span layoutId="testimonial-tab" transition={{ type: "spring", stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-lg bg-white/12" />}
               <span className="relative size-2 rounded-full" style={{ background: c.color }} />
-              <span className="relative">{c.client}</span>
+              <span className="relative">{phone ? (c.short ?? c.client) : c.client}</span>
             </button>
           ))}
         </div>

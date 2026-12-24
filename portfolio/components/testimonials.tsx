@@ -31,7 +31,7 @@ export function Testimonials() {
       </Reveal>
 
       <div className="flex flex-col gap-8 md:flex-row md:gap-10">
-        <div role="tablist" aria-label="Clients" className="flex gap-5 md:w-1/2 md:flex-col">
+        <div role="tablist" aria-label="Clients" className="flex flex-wrap gap-5 md:w-1/2 md:flex-col">
           {TESTIMONIALS.map((x, i) => (
             <button
               key={x.client}
