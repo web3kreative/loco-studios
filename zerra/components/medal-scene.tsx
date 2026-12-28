@@ -23,10 +23,10 @@ const OPEN = [0.1, 0.26];
 const STEPS = [0.26, 0.45, 0.65, 0.86];
 const CLOSE = [0.87, 0.96];
 
-/** 1 while step i is the lit one, fading over a short stretch to the next. */
+/** 1 while step i is the lit one. It has faded out before the next one fades in, so their words never overlap. */
 function useLit(p: MotionValue<number>, i: number) {
   const f = 0.025;
-  return useTransform(p, [STEPS[i] - f, STEPS[i] + f, STEPS[i + 1] - f, STEPS[i + 1] + f], [0, 1, 1, 0]);
+  return useTransform(p, [STEPS[i], STEPS[i] + f, STEPS[i + 1] - f, STEPS[i + 1]], [0, 1, 1, 0]);
 }
 
 type Shared = { p: MotionValue<number>; spread: MotionValue<number>; px: MotionValue<number>; py: MotionValue<number> };
