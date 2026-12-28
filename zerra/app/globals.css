@@ -58,11 +58,6 @@ body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
   background:
     radial-gradient(60% 62% at 50% -8%, #dff0ff 0%, #5fb2ff 16%, #0a78ea 36%, #0b3f7e 58%, transparent 100%);
 }
-.shafts {
-  background: repeating-linear-gradient(90deg, rgb(196 226 255 / 0.2) 0 11%, transparent 15% 16.66%);
-  mask: linear-gradient(#000, transparent), linear-gradient(90deg, transparent, #000 20% 80%, transparent);
-  mask-composite: intersect;
-}
 .dots {
   background: radial-gradient(circle, rgb(190 222 255 / 0.5) 2px, transparent 2.6px) 0 0 / 34px 34px;
   mask: radial-gradient(70% 55% at 50% 0%, #000 20%, transparent 100%);
@@ -74,15 +69,12 @@ body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
 .light-on { animation: light 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: top; }
 .settle { animation: settle 1.25s cubic-bezier(0.22, 1.25, 0.36, 1) 0.1s both; }
 
-/* Light behind ribbed glass, as in the Zerra brand pictures. */
-.ribs { --rib: 64px; position: relative; background: linear-gradient(#01030c 22%, #04206f 58%, #1560ea 86%, #6fb4ff 112%); }
-.ribs::before {
-  content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, rgb(0 4 30 / 0.34) 0, rgb(170 205 255 / 0.12) calc(var(--rib) - 1px), rgb(0 4 30 / 0.34) var(--rib));
-}
-.ribs-violet { background: linear-gradient(200deg, #04010c 20%, #2a1064 52%, #7a49e6 84%, #e2a6f2 115%); }
-.ribs-band {
-  --rib: max(4.167vw, 48px); position: absolute;
+/* Dark panels lit from below. */
+.lit { position: relative; box-shadow: inset 0 0 0 1px rgb(140 185 255 / 0.13); background: linear-gradient(#01030c 22%, #04206f 58%, #1560ea 86%, #6fb4ff 112%); }
+.lit-violet { background: linear-gradient(200deg, #04010c 20%, #2a1064 52%, #7a49e6 84%, #e2a6f2 115%); }
+.lit-band {
+  position: absolute;
+  box-shadow: none;
   background: radial-gradient(75% 46% at 50% 56%, #7dbcff, #1d6bff 38%, #052a92 70%, #010514);
   mask: linear-gradient(transparent, #000 26% 62%, transparent 88%);
 }

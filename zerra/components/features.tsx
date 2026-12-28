@@ -38,7 +38,7 @@ function Streak() {
   const count = today ? 4 : 3;
   const pop = { type: "spring", duration: 0.55, bounce: 0.4 } as const;
   return (
-    <div className="ribs flex min-h-[500px] flex-col overflow-hidden rounded-[32px] p-6 min-[900px]:p-9">
+    <div className="lit flex min-h-[500px] flex-col overflow-hidden rounded-[32px] p-6 min-[900px]:p-9">
       <Words {...FEATURES.streak} />
       <div ref={ref} className="@container relative mx-auto my-auto w-full max-w-[480px] pt-10">
         <div className="relative overflow-hidden rounded-[1.5em] bg-[linear-gradient(150deg,#0c5cc0,#0650b4_55%,#2f86ee)] p-[1.3em] text-[4.3cqw] shadow-[0_2em_3.5em_rgb(0_12_60/0.55),inset_0_0_0_1px_rgb(255_255_255/0.2)]">
@@ -106,7 +106,7 @@ function Leaderboard() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 0.85"] });
   const p = useSpring(scrollYProgress, { stiffness: 200, damping: 36 });
   return (
-    <div className="ribs flex flex-col overflow-hidden rounded-[32px] pt-6 min-[900px]:pt-9">
+    <div className="lit flex flex-col overflow-hidden rounded-[32px] pt-6 min-[900px]:pt-9">
       <Words
         {...FEATURES.leaderboard}
         className="px-6 min-[900px]:px-9"
@@ -164,7 +164,7 @@ function Trending() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 0.8"] });
   const p = useSpring(scrollYProgress, { stiffness: 200, damping: 36 });
   return (
-    <div className="ribs ribs-violet grid gap-10 overflow-hidden rounded-[32px] p-6 min-[900px]:col-span-2 min-[900px]:grid-cols-[1fr_1.35fr] min-[900px]:p-9">
+    <div className="lit lit-violet grid gap-10 overflow-hidden rounded-[32px] p-6 min-[900px]:col-span-2 min-[900px]:grid-cols-[1fr_1.35fr] min-[900px]:p-9">
       <Words {...FEATURES.trending} />
       <div className="@container relative min-[900px]:py-6">
         <ul ref={ref} className="grid gap-[0.8em] text-[clamp(13px,2.7cqw,17px)]">

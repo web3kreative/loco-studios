@@ -153,7 +153,6 @@ export function MedalScene() {
         <motion.div aria-hidden className="absolute inset-0" style={{ opacity: light }}>
           <div className="light-on absolute inset-0">
             <div className="beams absolute inset-0" />
-            <div className="shafts absolute top-0 left-1/2 h-[72%] w-[min(520px,92vw)] -translate-x-1/2" />
             <div className="dots absolute inset-0" />
           </div>
         </motion.div>

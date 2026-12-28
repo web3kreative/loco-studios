@@ -40,7 +40,7 @@ export function Product() {
 
   return (
     <section id="tasks" className="relative overflow-x-clip pt-24 pb-10 min-[900px]:pt-32 min-[900px]:pb-14">
-      <div aria-hidden className="ribs ribs-band absolute inset-x-0 -top-10 bottom-0" />
+      <div aria-hidden className="lit lit-band absolute inset-x-0 -top-10 bottom-0" />
       <div className="shell relative">
         <h2 className="title mx-auto max-w-[16ch] text-center">Three small tasks a day</h2>
         <p className="lede mx-auto mt-5 max-w-[30rem] text-center text-[#d5e3fa]">This is a day on Zerra. Go on, tick the tasks off and watch your level go up.</p>
