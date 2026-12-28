@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #030810;
+  --color-navy: #0b1228;
+  --color-panel: #101a38;
+  --color-azure: #498fe8;
+  --color-sky: #73b1ff;
+  --color-mist: #a6b4cc;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+html { background: var(--color-ink); -webkit-text-size-adjust: 100%; }
+html.lenis { scroll-behavior: auto; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-azure); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; }
+
+@utility shell { width: min(100% - 40px, 1200px); margin-inline: auto; }
+@utility title { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+@utility lede { font-size: 1.0625rem; line-height: 1.55; color: var(--color-mist); text-wrap: pretty; }
+
+/* The opening: the medal comes apart as you scroll, one layer for each step. */
+.scene {
+  --medal: min(70vw, 34svh);
+  --gap: calc(var(--medal) * 0.56);
+  --rest-y: 30svh; /* where the closed medal waits, below the middle */
+  --open-x: 0px;
+  --open-y: -6svh;
+  --open-scale: 0.66;
+  --floor: 0; /* how visible a step is while another one is lit */
+  position: relative;
+  height: 440svh;
+}
+.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
+.layer { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.layer img { display: block; max-width: none; height: auto; }
+.step { opacity: calc(var(--floor) + (1 - var(--floor)) * var(--on, 0)); }
+.steps > .step { position: absolute; inset-inline: 24px; bottom: 9svh; text-align: center; }
+
+@media (min-width: 900px) {
+  .scene {
+    --medal: min(28vw, 38svh);
+    --rest-y: 30svh;
+    --open-x: -19vw;
+    --open-y: 8svh;
+    --open-scale: 0.88;
+    --gap: calc(var(--medal) * 0.66);
+    --floor: 0.28;
+    height: 480svh;
+  }
+  /* each step sits level with its layer: base at the bottom, badge at the top */
+  .steps > .step {
+    inset: auto; left: 54vw; width: min(36vw, 460px); text-align: left;
+    top: calc(58svh + var(--level) * var(--gap) * var(--open-scale)); translate: 0 -50%;
+  }
+}
+
+.beams {
+  background:
+    radial-gradient(60% 62% at 50% -8%, #dff0ff 0%, #5fb2ff 16%, #0a78ea 36%, #0b3f7e 58%, transparent 100%);
+}
+.shafts {
+  background: repeating-linear-gradient(90deg, rgb(196 226 255 / 0.2) 0 11%, transparent 15% 16.66%);
+  mask: linear-gradient(#000, transparent), linear-gradient(90deg, transparent, #000 20% 80%, transparent);
+  mask-composite: intersect;
+}
+.dots {
+  background: radial-gradient(circle, rgb(190 222 255 / 0.5) 2px, transparent 2.6px) 0 0 / 34px 34px;
+  mask: radial-gradient(70% 55% at 50% 0%, #000 20%, transparent 100%);
+}
+
+/* The light comes on and the medal closes, once, on load. */
+@keyframes light { from { opacity: 0; transform: scaleY(0.6); } }
+@keyframes settle { from { transform: translateY(var(--from)); } }
+.light-on { animation: light 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: top; }
+.settle { animation: settle 1.25s cubic-bezier(0.22, 1.25, 0.36, 1) 0.1s both; }
+
+.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02)), var(--color-navy);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(115 177 255 / 0.1);
+}
+
+.answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s; }
+.answer[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
