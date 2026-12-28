@@ -35,16 +35,18 @@ export function Product() {
   const calm = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.18"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [calm ? 0 : 38, 0]);
+  const arrive = useTransform(scrollYProgress, calm ? [0, 0.01] : [0.5, 1], [0, 1]);
   const scale = useTransform(scrollYProgress, [0, 1], [calm ? 1 : 0.86, 1]);
 
   return (
-    <section className="relative overflow-x-clip pt-10 pb-24 min-[900px]:pb-32">
-      <div aria-hidden className="absolute inset-x-0 -top-40 bottom-0 bg-[radial-gradient(72%_50%_at_50%_52%,#5b9ff0,#2f69b4_38%,rgb(24_54_104/0.7)_64%,transparent)]" />
+    <section id="tasks" className="relative overflow-x-clip pt-24 pb-10 min-[900px]:pt-32 min-[900px]:pb-14">
+      <div aria-hidden className="ribs ribs-band absolute inset-x-0 -top-10 bottom-0" />
       <div className="shell relative">
-        <h2 className="title mx-auto max-w-[16ch] text-center">See how your content is really doing</h2>
+        <h2 className="title mx-auto max-w-[16ch] text-center">Three small tasks a day</h2>
+        <p className="lede mx-auto mt-5 max-w-[30rem] text-center text-[#d5e3fa]">This is a day on Zerra. Go on, tick the tasks off and watch your level go up.</p>
         <div ref={ref} className="mt-12 perspective-[1600px] min-[900px]:mt-16">
           <motion.div style={{ rotateX, scale }} className="origin-top will-change-transform">
-            <Dashboard />
+            <Dashboard arrive={arrive} />
           </motion.div>
         </div>
         <dl className="mt-16 grid grid-cols-3 gap-4 text-center min-[900px]:mt-20">

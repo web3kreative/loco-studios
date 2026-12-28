@@ -11,9 +11,9 @@ export const NAV = [
 
 /** In climbing order: the base of the medal first, the badge last. */
 export const CREATOR_STEPS = [
-  { title: "Connect", body: "Connect your social accounts and let Zerra understand your audience, content, and performance." },
-  { title: "Grow", body: "Get personalized insights, content recommendations, and campaigns that match your profile." },
-  { title: "Earn", body: "Create content, compete on campaign leaderboards, and get rewarded for your real performance and impact." },
+  { title: "Do today’s tasks", body: "A few small things to do each day, like posting a Reel or replying to comments." },
+  { title: "Earn XP", body: "Every task you finish adds XP. Collect enough and you unlock the next badge." },
+  { title: "Climb and get paid", body: "Compete on campaign leaderboards. The strongest results earn rewards in USDC." },
 ];
 
 export const BUSINESS_STEPS = [
@@ -23,23 +23,13 @@ export const BUSINESS_STEPS = [
 ];
 
 export const FEATURES = {
-  Creators: [
-    { art: "verify", title: "Seamless social verification", body: "Link TikTok or YouTube in two clicks." },
-    { art: "coin", title: "Creator campaigns", body: "Earn rewards by participating in listed campaigns." },
-    { art: "deals", title: "Brand deals", body: "Browse active campaigns managed by Zerra, post content, and cash out." },
-  ],
-  Businesses: [
-    { art: "chart", title: "Dedicated business dashboard", body: "Monitor real-time impressions, view engagement rates, and track verified campaign ROI." },
-    { art: "managed", title: "End-to-end campaign management", body: "Zerra handles creator sourcing, brief guidelines, and payout logistics." },
-    { art: "medal", title: "Quality reach", body: "Access pre-vetted creators across TikTok, X, and YouTube with zero bot traffic." },
-  ],
-} as const;
-
-export type Audience = keyof typeof FEATURES;
-export type Art = (typeof FEATURES)[Audience][number]["art"];
+  streak: { title: "Keep your streak", body: "Finish your tasks every day and watch it grow." },
+  leaderboard: { title: "Climb the leaderboard", body: "See where you stand and who to pass next." },
+  trending: { title: "Spot what’s taking off", body: "See which TikTok and YouTube posts are trending before you make your next one." },
+};
 
 export const FAQS = [
-  ["What is Zerra?", "Zerra is a creator operating system that helps creators grow, discover opportunities, and earn from their influence, while helping businesses run creator campaigns based on real performance."],
+  ["What is Zerra?", "Zerra is where creators grow, rank and earn. You finish daily tasks, earn XP, climb the leaderboard, and join campaigns that pay for real performance. Businesses use it to run those campaigns."],
   ["How does Zerra rank creators?", "Zerra uses AI and social performance data to evaluate creators based on factors such as content performance, audience quality, engagement, and campaign impact."],
   ["Do creators earn on Zerra?", "Damn right they do! Creators participate in campaigns, create content, and compete on performance-based leaderboards. Rewards go to creators who deliver the strongest results."],
   ["How does Zerra help businesses?", "Businesses can launch campaigns, reach relevant creators, track campaign performance, and reward creators based on the impact they generate."],

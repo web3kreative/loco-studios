@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { CREATOR_STEPS, LOGIN } from "@/lib/content";
+import { GOAL, ranking, START, TASKS } from "@/lib/game";
+import { LevelBar, RankRow, Tick } from "./product-ui";
 import { Button } from "./ui";
 
 /**
@@ -54,10 +56,51 @@ function Layer({ i, p, spread, px, py }: Shared & { i: number }) {
   );
 }
 
+const PIECE = "@container mx-auto mb-6 w-full max-w-[340px] min-[900px]:mx-0 min-[900px]:mb-8 min-[900px]:max-w-[460px]";
+
+function MiniTask({ i, p }: { i: number; p: MotionValue<number> }) {
+  const at = STEPS[0] + 0.05 + i * 0.045;
+  const on = useTransform(p, [at, at + 0.012], [0, 1]);
+  return (
+    <p className="mt-[0.5em] flex h-[3em] items-center gap-[0.8em] rounded-[0.9em] bg-[#0a0d14] px-[1em] text-left whitespace-nowrap ring-1 ring-white/15 ring-inset first:mt-0">
+      <Tick on={on} />
+      {TASKS[i].label}
+    </p>
+  );
+}
+
+function MiniLevel({ p }: { p: MotionValue<number> }) {
+  const fill = useTransform(p, [STEPS[1], STEPS[1] + 0.13], [0, START / GOAL]);
+  const xp = useTransform(fill, (v) => `${Math.round((v * GOAL) / 10) * 10}`.replace(/(?=(\d{3})$)/, (_, __, at) => (at ? "," : "")));
+  return (
+    <div className="rounded-[1.4em] bg-black p-[1.5em] text-left shadow-[inset_0_0_2.2em_#1f6be0,inset_0_0_0.6em_#4d9dff,inset_0_-0.3em_1em_#7bd3ff]">
+      <p className="mb-[0.7em] text-[1.9em] leading-none tracking-[-0.045em] tabular-nums"><motion.span>{xp}</motion.span> XP</p>
+      <LevelBar fill={fill} />
+    </div>
+  );
+}
+
+const TOP = ranking(START);
+
+/** What each step looks like in the app. */
+function Piece({ i, p }: { i: number; p: MotionValue<number> }) {
+  const pieces: ReactNode[] = [
+    TASKS.map((t, k) => <MiniTask key={t.label} i={k} p={p} />),
+    <MiniLevel key="level" p={p} />,
+    <div key="rank" className="relative text-left">
+      <RankRow place={1} who={TOP[0]} className="ring-1 ring-white/12 ring-inset" />
+      <RankRow place={2} who={TOP[1]} className="mt-[0.5em] ring-1 ring-white/12 ring-inset" />
+      <Image src="/images/usdc.webp" width={760} height={760} alt="" sizes="110px" className="absolute -top-[1em] -right-[0.8em] w-[5.6em] rotate-12" />
+    </div>,
+  ];
+  return <div aria-hidden className={PIECE}><div className="text-[4.05cqw]">{pieces[i]}</div></div>;
+}
+
 function Step({ i, p }: { i: number; p: MotionValue<number> }) {
   const lit = useLit(p, i);
   return (
-    <motion.li className="step" style={{ "--on": lit, "--level": LAYERS[i].open } as unknown as CSSProperties}>
+    <motion.li className="step" style={{ "--on": lit } as unknown as CSSProperties}>
+      <Piece i={i} p={p} />
       <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.03em] min-[900px]:text-[2.25rem]">
         <span className="mr-3 text-sky tabular-nums">{i + 1}</span>
         {CREATOR_STEPS[i].title}
@@ -117,10 +160,10 @@ export function MedalScene() {
         <div aria-hidden className="absolute inset-0 bg-[url(/images/stars.webp)] bg-[length:900px] opacity-70" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink" />
 
-        <motion.div aria-hidden className="absolute top-[26%] left-[max(-22vw,-330px)] w-[min(52vw,560px)] max-[899px]:top-[44%]" style={{ x: leftX, opacity: sides }}>
+        <motion.div aria-hidden className="absolute top-[26%] left-[max(-28vw,-330px)] w-[min(52vw,560px)] max-[899px]:top-[44%]" style={{ x: leftX, opacity: sides }}>
           <Image src="/images/medal-base.webp" width={1000} height={892} alt="" loading="eager" sizes="40vw" className="h-auto w-full" />
         </motion.div>
-        <motion.div aria-hidden className="absolute -top-[24%] right-[max(-27vw,-320px)] w-[min(56vw,600px)] max-[899px]:-top-[8%]" style={{ x: rightX, opacity: sides }}>
+        <motion.div aria-hidden className="absolute -top-[24%] right-[max(-32vw,-320px)] w-[min(56vw,600px)] max-[899px]:-top-[8%]" style={{ x: rightX, opacity: sides }}>
           <Image src="/images/medal-base.webp" width={1000} height={892} alt="" loading="eager" sizes="40vw" className="h-auto w-full" />
         </motion.div>
 
@@ -138,13 +181,12 @@ export function MedalScene() {
           className="absolute inset-x-5 top-[clamp(104px,15svh,170px)] text-center"
           style={{ opacity: introOut, y: introY, visibility: introOn }}
         >
-          <h1 className="text-[min(9.4vw,8.4svh,5rem)] leading-[1.02] font-medium tracking-[-0.045em]">
-            <span className="block">Grow your influence. </span>
-            <span className="block">Unlock opportunities. </span>
-            <span className="block">Earn more.</span>
+          <h1 className="text-[min(8.8vw,10svh,5.75rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+            <span className="block">Where creators </span>
+            <span className="block">grow, rank and earn.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-[34rem] text-[1.0625rem] leading-normal text-pretty text-[#dbe8fb] min-[900px]:text-lg">
-            Zerra helps creators grow, find campaigns, and get paid in USDC for real performance.
+            Finish daily tasks, earn XP, climb the leaderboard, and get paid in USDC for real performance.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3 max-[359px]:*:px-4 max-[359px]:*:text-[15px]">
             <Button href={LOGIN}>Start your journey</Button>

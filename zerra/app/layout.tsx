@@ -6,9 +6,9 @@ import "./globals.css";
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Zerra | Grow your influence and earn",
+  title: "Zerra | Where creators grow, rank and earn",
   description:
-    "Zerra helps creators grow, find campaigns and get paid in USDC for real performance, and runs managed creator campaigns for businesses.",
+    "Finish daily tasks, earn XP, climb the leaderboard, and get paid in USDC for real performance.",
 };
 
 export const viewport: Viewport = { themeColor: "#030810", colorScheme: "dark" };

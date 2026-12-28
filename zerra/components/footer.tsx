@@ -44,7 +44,7 @@ export function Footer() {
         <section className="relative isolate grid min-h-[600px] overflow-hidden rounded-[26px] px-5 pt-20 pb-56 text-center min-[900px]:min-h-[min(72svh,640px)] min-[900px]:place-content-center min-[900px]:rounded-[32px] min-[900px]:py-24">
           <Light />
           <div className="relative">
-            <h2 className="title mx-auto max-w-[14ch] min-[900px]:text-[4.25rem]">Ready to monetize your reach?</h2>
+            <h2 className="title mx-auto max-w-[14ch] min-[900px]:text-[4.25rem]">Start your streak today</h2>
             <p className="lede mx-auto mt-5 max-w-[29rem] text-[#cddcf3]">Join 250+ creators already earning USDC on Zerra, or partner with us to launch your next managed campaign.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button href={LOGIN}>Start your journey</Button>
@@ -55,7 +55,7 @@ export function Footer() {
 
         <div className="px-5 min-[900px]:px-14">
           <div className="flex flex-col gap-12 pt-14 pb-16 min-[900px]:flex-row min-[900px]:justify-between min-[900px]:pt-20 min-[900px]:pb-24">
-            <p className="lede max-w-[24rem] min-[900px]:self-end">The creator intelligence platform bridging social engagement and distribution with campaigns and brand payouts.</p>
+            <p className="lede max-w-[24rem] min-[900px]:self-end">Finish daily tasks, earn XP, climb the leaderboard, and get paid in USDC for real performance.</p>
             <nav aria-label="Footer" className="grid grid-cols-[auto_auto] justify-between gap-x-6 min-[900px]:gap-x-24">
               {COLUMNS.map((c) => (
                 <div key={c.title}>

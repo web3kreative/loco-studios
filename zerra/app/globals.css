@@ -26,18 +26,18 @@ body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
   --gap: calc(var(--medal) * 0.56);
   --rest-y: 30svh; /* where the closed medal waits, below the middle */
   --open-x: 0px;
-  --open-y: -6svh;
-  --open-scale: 0.66;
-  --floor: 0; /* how visible a step is while another one is lit */
+  --open-y: -13svh;
+  --open-scale: 0.62;
   position: relative;
   height: 440svh;
 }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: clip; }
 .layer { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
 .layer img { display: block; max-width: none; height: auto; }
-.step { opacity: calc(var(--floor) + (1 - var(--floor)) * var(--on, 0)); }
-.steps > .step { position: absolute; inset-inline: 24px; bottom: 9svh; text-align: center; }
+.step { opacity: var(--on, 0); }
+.steps > .step { position: absolute; inset-inline: 24px; bottom: 6svh; text-align: center; }
 
+@media (max-width: 899px) and (max-height: 700px) { .scene { --open-y: -16svh; --open-scale: 0.48; } }
 @media (min-width: 900px) {
   .scene {
     --medal: min(28vw, 38svh);
@@ -46,13 +46,11 @@ body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
     --open-y: 8svh;
     --open-scale: 0.88;
     --gap: calc(var(--medal) * 0.66);
-    --floor: 0.28;
     height: 480svh;
   }
-  /* each step sits level with its layer: base at the bottom, badge at the top */
   .steps > .step {
     inset: auto; left: 54vw; width: min(36vw, 460px); text-align: left;
-    top: calc(58svh + var(--level) * var(--gap) * var(--open-scale)); translate: 0 -50%;
+    top: 55svh; translate: 0 -50%;
   }
 }
 
@@ -75,6 +73,19 @@ body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
 @keyframes settle { from { transform: translateY(var(--from)); } }
 .light-on { animation: light 1.3s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: top; }
 .settle { animation: settle 1.25s cubic-bezier(0.22, 1.25, 0.36, 1) 0.1s both; }
+
+/* Light behind ribbed glass, as in the Zerra brand pictures. */
+.ribs { --rib: 64px; position: relative; background: linear-gradient(#01030c 22%, #04206f 58%, #1560ea 86%, #6fb4ff 112%); }
+.ribs::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgb(0 4 30 / 0.34) 0, rgb(170 205 255 / 0.12) calc(var(--rib) - 1px), rgb(0 4 30 / 0.34) var(--rib));
+}
+.ribs-violet { background: linear-gradient(200deg, #04010c 20%, #2a1064 52%, #7a49e6 84%, #e2a6f2 115%); }
+.ribs-band {
+  --rib: max(4.167vw, 48px); position: absolute;
+  background: radial-gradient(75% 46% at 50% 56%, #7dbcff, #1d6bff 38%, #052a92 70%, #010514);
+  mask: linear-gradient(transparent, #000 26% 62%, transparent 88%);
+}
 
 .glass {
   background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02)), var(--color-navy);
