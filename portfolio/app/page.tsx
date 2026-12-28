@@ -12,13 +12,13 @@ import { WorkStack } from "@/components/v2/work-stack";
 import { homeData, pageMeta } from "@/lib/seo";
 
 const meta = pageMeta({
-  title: "Alimi Akin, Product Designer for Web3 and SaaS",
-  description: "Product design for Web3 and SaaS founders, plus websites I design and build myself. Websites from $1k, product design from $2k.",
+  title: "Alimi Akin, Product Designer for Startups",
+  description: "Product design for startups, plus websites I design and build myself. Websites from $1k, product design from $2k.",
   path: "/",
   image: "/og/akin.jpg",
   imageAlt: "Alimi Akin, product designer",
 });
-export const metadata: Metadata = { ...meta, title: { absolute: "Alimi Akin, Product Designer for Web3 and SaaS" } };
+export const metadata: Metadata = { ...meta, title: { absolute: "Alimi Akin, Product Designer for Startups" } };
 
 export default function Home() {
   return (

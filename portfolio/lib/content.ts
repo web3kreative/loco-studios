@@ -17,7 +17,7 @@ export const NAV = [
 ];
 
 export const HERO = {
-  sub: "I design apps and websites for Web3 and SaaS founders. I fix confusing flows in Figma and build sites that make the next step clear.",
+  sub: "I design apps and websites for startups. I fix confusing flows in Figma and build sites that make the next step clear.",
 };
 
 export const ABOUT = {
@@ -98,7 +98,7 @@ export const TESTIMONIALS = [
 ];
 
 export const FAQS = [
-  ["Who do you work with?", "Mostly Web3 and SaaS founders. Some have a live product that isn't landing. Others have an idea and a deadline."],
+  ["Who do you work with?", "Mostly startup founders. Some have a live product that isn't landing. Others have an idea and a deadline."],
   ["How much does it cost?", "Websites start from $1k. Product design for mobile apps starts from $2k. The final price depends on the scope, and you'll have it in writing after our first call."],
   ["How long will it take?", "That depends on how much we're making. Your quote comes with a timeline, so you can plan your launch around it."],
   ["Do you use AI?", "Yes, for building. I design in Figma, then use Claude to turn the design into code. The layout, the flow and the final check are mine."],

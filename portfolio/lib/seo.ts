@@ -27,7 +27,7 @@ const person = {
   url: SITE,
   image: `${SITE}/icon.png`,
   jobTitle: "Product Designer",
-  description: "Product designer for Web3 and SaaS founders. Designs in Figma and ships in code.",
+  description: "Product designer for startups. Designs in Figma and ships in code.",
   knowsAbout: ["Product design", "UI/UX design", "Web design", "Web3", "SaaS", "Figma", "Mobile app design"],
   sameAs: [LINKS.x, LINKS.behance, LINKS.telegram],
 };
