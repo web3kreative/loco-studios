@@ -1,4 +1,3 @@
-import { Closing } from "@/components/closing";
 import { Business } from "@/components/business";
 import { Faq } from "@/components/faq";
 import { Features } from "@/components/features";
@@ -17,7 +16,6 @@ export default function Page() {
         <Features />
         <Business />
         <Faq />
-        <Closing />
       </main>
       <Footer />
     </>
