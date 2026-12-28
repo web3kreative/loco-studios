@@ -22,7 +22,7 @@ export const HERO = {
 
 export const ABOUT = {
   parts: [
-    "I'm Akin, a product designer for Web3 and SaaS founders.",
+    "I'm Akin, a product designer for startups.",
     "I take products that are hard to explain and make them easy to use.",
     "I design in Figma and ship in code, so the details survive the trip.",
   ],
