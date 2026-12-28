@@ -7,7 +7,6 @@ import { Services } from "@/components/services";
 import { HeroV2 } from "@/components/v2/hero";
 import { NavV2 } from "@/components/v2/nav";
 import { Opening } from "@/components/v2/opening";
-import { ProcessLaunch } from "@/components/v2/process-launch";
 import { TestimonialsCanvas } from "@/components/v2/testimonials-canvas";
 import { WorkStack } from "@/components/v2/work-stack";
 import { homeData, pageMeta } from "@/lib/seo";
@@ -32,7 +31,7 @@ export default function Home() {
         <About />
         <WorkStack />
         <Services />
-        <ProcessLaunch />
+        {/* hidden for now: <ProcessLaunch /> from "@/components/v2/process-launch" goes here */}
         <TestimonialsCanvas />
         <Faq />
         <FinalCta />
