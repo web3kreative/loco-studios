@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import { getNeighbours, type CaseStudy as CaseStudyData } from "@/lib/case-studies";
+import { Film } from "./film";
 import { Reveal } from "./ui";
 
 const TABS = ["The challenge", "Process", "The result", "Deliverables"] as const;
@@ -95,7 +96,7 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
     <div ref={panel} className="flex flex-col md:min-h-[720px]">
       <Block first className="flex flex-col justify-between gap-9 pt-6 pb-[22px] md:min-h-[230px] md:pb-6">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[34px] font-medium tracking-[-1.4px] md:text-[40px]">{cs.title}</h1>
+          <h1 className="text-[34px] leading-[1.15] font-medium tracking-[-1.4px] lg:text-[40px] lg:leading-[inherit]">{cs.title}</h1>
           <p className="text-[15px] text-white/50">{cs.headline}</p>
         </div>
         <div className="flex justify-between text-[13px] font-medium">
@@ -105,7 +106,7 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
       </Block>
 
       <Block className="flex flex-col gap-5 py-5 md:min-h-[260px] md:py-6">
-        <div role="tablist" aria-label="Case study sections" className="no-scrollbar -mx-[18px] flex gap-[22px] overflow-x-auto px-[18px] md:mx-0 md:justify-between md:gap-0 md:px-0">
+        <div role="tablist" aria-label="Case study sections" className="no-scrollbar -mx-[18px] flex gap-[22px] overflow-x-auto px-[18px] md:mx-0 md:flex-wrap md:justify-between md:gap-x-4 md:gap-y-2 md:px-0">
           {TABS.map((t) => (
             <button
               key={t}
@@ -135,7 +136,15 @@ function InfoPanel({ cs }: { cs: CaseStudyData }) {
       </Block>
 
       <Block className="flex items-center py-5 md:flex-1 md:py-6">
-        <p className="text-xs font-medium tracking-[0.2px] uppercase">{cs.projectType}</p>
+        {cs.live ? (
+          <a href={cs.live} target="_blank" rel="noopener" className="group -my-3 inline-flex items-center gap-1.5 py-3 text-xs font-medium tracking-[0.2px]">
+            VIEW LIVE SITE
+            <span className="sr-only"> (opens in a new tab)</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M6 18L18 6M8 6h10v10" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </a>
+        ) : (
+          <p className="text-xs font-medium tracking-[0.2px] uppercase">{cs.projectType}</p>
+        )}
       </Block>
 
       <div className="relative grid grid-cols-2 border-t border-[#2a2a2a] text-xs font-medium tracking-[0.2px]">
@@ -159,6 +168,15 @@ function FirstBoard({ cs }: { cs: CaseStudyData }) {
   const [file, alt, w, h] = cs.rows[0][0];
   const [slide, slideAlt] = cs.slides[0];
   const dir = `/images/work/${cs.slug}`;
+  if (cs.film) {
+    return (
+      <ViewTransition name={`cover-${cs.slug}`} share="morph" default="none">
+        <div className="w-full shrink-0 snap-center md:shrink">
+          <Film src={`${dir}/video.mp4`} small={`${dir}/m/video.mp4`} poster={`${dir}/${file}.webp`} alt={alt} width={w} height={h} />
+        </div>
+      </ViewTransition>
+    );
+  }
   const { props: wide } = getImageProps({ src: `${dir}/${file}.webp`, alt, width: w, height: h, sizes: "640px" });
   const { props: tall } = getImageProps({ src: `${dir}/m/${slide}.webp`, alt: slideAlt, width: 1080, height: cs.slideHeight ?? 1350, sizes: "100vw", loading: "eager", fetchPriority: "high" });
   return (
@@ -182,7 +200,7 @@ function Gallery({ cs }: { cs: CaseStudyData }) {
   const dir = `/images/work/${cs.slug}`;
   const total = cs.slides.length;
   return (
-    <div className="relative bg-black md:bg-white">
+    <div className={`relative bg-black ${cs.gaps === "dark" ? "md:bg-surface" : "md:bg-white"}`}>
       <div
         ref={strip}
         role="region"
@@ -208,7 +226,7 @@ function Gallery({ cs }: { cs: CaseStudyData }) {
         {cs.rows.slice(1).map((row) => (
           // dark behind each row, so boards fade in from dark and only the gaps are white
           <div key={row[0][0]} className="hidden overflow-clip bg-ink md:block">
-            <Reveal y={30} className="grid gap-[6.67px] bg-white" style={{ gridTemplateColumns: row.map(([, , w]) => `${w}fr`).join(" ") }}>
+            <Reveal y={30} className={`grid gap-[6.67px] ${cs.gaps === "dark" ? "bg-surface" : "bg-white"}`} style={{ gridTemplateColumns: row.map(([, , w]) => `${w}fr`).join(" ") }}>
               {row.map(([file, alt, w, h]) => (
                 <Image key={file} src={`${dir}/${file}.webp`} alt={alt} width={w} height={h} sizes={row.length > 1 ? "400px" : "640px"} className="h-auto w-full" />
               ))}
@@ -229,17 +247,17 @@ function Gallery({ cs }: { cs: CaseStudyData }) {
 }
 
 /**
- * Case study layout. Desktop: a vertical gallery on the left and an info panel that stays
+ * Case study layout. Desktop: a vertical gallery on the left (640px of 1120, narrower on tablets) and an info panel that stays
  * fixed on the right while the gallery scrolls. Phones: a swipe gallery first, then the panel.
  */
 export function CaseStudy({ cs }: { cs: CaseStudyData }) {
   return (
-    <section className="mx-auto max-w-[1122px] pt-20 pb-16 md:pt-[120px] md:pb-[120px]">
+    <section className="mx-auto max-w-[1122px] pt-20 pb-16 md:w-[calc(100%-48px)] md:pt-[120px] md:pb-[120px]">
       <div className="overflow-clip border-b border-[#2a2a2a] md:flex md:items-start md:rounded-2xl md:border md:bg-surface">
-        <div className="md:w-[640px] md:shrink-0">
+        <div className="md:w-[calc(100%*4/7)] md:shrink-0">
           <Gallery cs={cs} />
         </div>
-        <div className="border-[#2a2a2a] md:sticky md:top-24 md:w-[480px] md:shrink-0 md:border-l">
+        <div className="border-[#2a2a2a] md:sticky md:top-24 md:min-w-0 md:flex-1 md:border-l">
           <InfoPanel cs={cs} />
         </div>
       </div>

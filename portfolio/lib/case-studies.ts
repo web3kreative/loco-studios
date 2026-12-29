@@ -15,10 +15,16 @@ export type CaseStudy = {
   discipline: string;
   year: string;
   projectType: string;
+  /** the finished site: shows a "View live site" link where the project type goes */
+  live?: string;
   challenge: string[];
   process: string[];
   result: string[];
   deliverables: string[];
+  /** the first board is a silent film: video.mp4 and m/video.mp4 (smaller), with the board's image as its opening picture */
+  film?: boolean;
+  /** desktop: colour of the thin gaps between boards, white when left out */
+  gaps?: "dark";
   /** desktop: one entry per row, with one or two boards side by side */
   rows: Board[][];
   /** phones: height of a 1080px wide slide (1350, so 4:5, when left out) */
@@ -116,6 +122,53 @@ export const CASE_STUDIES: CaseStudy[] = [
       ["interests", "Influence points and top audience interests"],
       ["leaderboard", "Leaderboard with the top three on a podium"],
       ["closer", "All the Zerra screens and the Zerra logo"],
+    ],
+  },
+  {
+    slug: "zerra-landing",
+    title: "Zerra landing page",
+    headline: "A landing page you can play.",
+    metaTitle: "Zerra landing page: design and build",
+    metaDescription: "How I designed and built Zerra's landing page: visitors finish three tasks, earn XP and climb the leaderboard before they sign up.",
+    discipline: "Landing page, design and build",
+    year: "2026",
+    projectType: "Landing page",
+    live: "https://zerra-blond.vercel.app",
+    challenge: [
+      "Zerra turns posting into a game: daily tasks, XP, streaks and a leaderboard. That is hard to explain in a paragraph.",
+      "The page had to let creators feel how it works before they sign up, and still give businesses a clear way in.",
+    ],
+    process: [
+      "I put the product at the centre of the page. Visitors tick off three tasks, watch their XP fill up and unlock a badge. Further down, those same points move them from 4th to 1st on the leaderboard. A 3D medal comes apart as you scroll, one piece for each step: do the tasks, earn XP, get paid. Everything stays in Zerra’s black and electric blue.",
+    ],
+    result: ["A live landing page where creators can try a day on Zerra before they sign up. It runs smoothly on desktop and phone."],
+    deliverables: ["Landing page design", "Copywriting", "Interactive dashboard", "Scroll animation", "Phone version", "Next.js build"],
+    film: true,
+    gaps: "dark",
+    rows: [
+      [["video", "Screen recording of the Zerra landing page in Safari", 1920, 1440]],
+      [["logo", "Zerra logo on blue", 950, 1120], ["colours", "Zerra colours: ink, navy, azure, sky and ice", 950, 1120]],
+      [["type", "DM Sans, shown on the number 3,000 next to a glass medal", 1920, 1420]],
+      [["phone-home", "Landing page opening on a phone", 950, 1120], ["phone-tasks", "Finished daily tasks on a phone", 950, 1120]],
+      [["steps", "The medal in three pieces: do today’s tasks, earn XP, climb and get paid", 1920, 1420]],
+      [["streak", "Four-day streak card", 950, 1120], ["leaderboard", "Leaderboard with the visitor in first place", 950, 1120]],
+      [["dashboard", "Dashboard with all tasks done and the badge unlocked", 1920, 1420]],
+      [["phone-trending", "Trending posts on a phone", 950, 1120], ["phone-steps", "How Zerra works on a phone", 950, 1120]],
+      [["closing", "Closing section with moving blue light and a large Zerra logo", 1920, 1500]],
+    ],
+    slides: [
+      ["video", "Screen recording of the Zerra landing page in Safari"],
+      ["logo", "Zerra logo on blue"],
+      ["colours", "Zerra colours: ink, navy, azure, sky and ice"],
+      ["type", "DM Sans, shown on the number 3,000 next to a glass medal"],
+      ["phone-home", "Landing page opening on a phone"],
+      ["phone-tasks", "Finished daily tasks on a phone"],
+      ["steps", "The medal in three pieces: do today’s tasks, earn XP, climb and get paid"],
+      ["streak", "Four-day streak card"],
+      ["leaderboard", "Leaderboard with the visitor in first place"],
+      ["phone-trending", "Trending posts on a phone"],
+      ["phone-steps", "How Zerra works on a phone"],
+      ["closing", "Closing section with moving blue light and a large Zerra logo"],
     ],
   },
   {

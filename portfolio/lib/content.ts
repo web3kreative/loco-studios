@@ -39,6 +39,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   { name: "Shade", href: "/work/shade", label: "Payments wallet, hackathon concept", line: "Sending crypto to a phone number, email or link.", image: "/images/work/shade.webp" },
   { name: "Zerra", href: "/work/zerra", label: "Web3 creator platform", line: "Turning a creator's audience into paid campaigns, on one dashboard.", image: "/images/work/zerra.webp" },
+  { name: "Zerra landing page", href: "/work/zerra-landing", label: "Landing page, design and build", line: "Letting creators play a day on Zerra before they sign up.", image: "/images/work/zerra-landing.webp" },
   { name: "Raise Network", href: "/work/raise-network", label: "Social design", line: "Explaining an on-chain product at a glance.", image: "/images/work/raise-network.webp" },
 ];
 
