@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type MouseEvent } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { LINKS, NAV } from "@/lib/content";
 import { scrollToTop } from "./smooth-scroll";
 import { Swap } from "./ui";
@@ -14,8 +14,15 @@ const pill = "nav-in rounded-full transition-[background-color,box-shadow] durat
 const atTop = "bg-raised/20 backdrop-blur-[7.5px]";
 const overPage = "bg-raised/55 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_rgba(0,0,0,0.35)]";
 
+/** Pages open without a reload; sections of the home page keep their plain links. */
+function NavLink({ href, here, ...rest }: { href: string; here: boolean; className: string; onClick?: () => void; children: ReactNode }) {
+  if (href.includes("#")) return <a href={href} {...rest} />;
+  return <Link href={href} aria-current={here ? "page" : undefined} {...rest} />;
+}
+
 export function Nav({ base = "/" }: { base?: string }) {
-  const links = NAV.map((l) => ({ ...l, href: l.href.replace(/^\//, base) }));
+  // sections belong to the home page being shown; the playground is a page of its own
+  const links = NAV.map((l) => ({ ...l, href: l.href.replace(/^\/#/, `${base}#`) }));
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -40,9 +47,9 @@ export function Nav({ base = "/" }: { base?: string }) {
         </Link>
         <div className={`${pill} ${look} flex items-center gap-5 py-1 pr-1 pl-5`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium tracking-[-0.3px] text-white/70">
+            <NavLink key={l.href} href={l.href} here={l.href === path} className={`text-sm font-medium tracking-[-0.3px] ${l.href === path ? "text-white" : "text-white/70"}`}>
               <Swap>{l.label}</Swap>
-            </a>
+            </NavLink>
           ))}
           <a href={LINKS.booking} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-3.5 py-[7px] text-sm font-medium tracking-[-0.3px] text-ink transition-transform hover:scale-[1.03]">
             <Swap>Book a call</Swap>
@@ -82,17 +89,11 @@ export function Nav({ base = "/" }: { base?: string }) {
             className="hairline absolute inset-x-4 top-[72px] rounded-2xl bg-surface/95 p-2 backdrop-blur-md md:hidden"
           >
             {links.map((l, i) => (
-              <motion.a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 * i }}
-                className="block rounded-xl px-4 py-3 text-2xl font-medium tracking-[-0.8px] active:bg-white/5"
-              >
-                {l.label}
-              </motion.a>
+              <motion.div key={l.href} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
+                <NavLink href={l.href} here={l.href === path} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-2xl font-medium tracking-[-0.8px] active:bg-white/5">
+                  {l.label}
+                </NavLink>
+              </motion.div>
             ))}
           </motion.div>
         )}

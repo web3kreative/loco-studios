@@ -14,7 +14,8 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
 }
 
-const jump = (top: number) => {
+/** Go somewhere at once, without the glide. */
+export const jump = (top: number) => {
   window.scrollTo({ top, behavior: "instant" });
   current?.reset(); // drop any glide still in progress, or it carries on into the new page
 };

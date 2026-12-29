@@ -152,3 +152,20 @@ html.lenis body {
   65% { transform: translate(-4px, 6px); }
 }
 @media (prefers-reduced-motion: reduce) { .drift { animation: none; } }
+
+/* ---------- playground ---------- */
+.play-pad { padding-inline: 20px; }
+@media (min-width: 768px) { .play-pad { padding-inline: max(32px, (100% - 1312px) / 2); } }
+@media (min-width: 1200px) { .play-pad { padding-inline: max(64px, (100% - 1312px) / 2); } }
+/* no transition: the reduced-motion rule above would delay it becoming visible, and focusable, again */
+.play-piece { transition: none !important; position: absolute; top: 0; left: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* only while things move: at rest the browser may draw them sharp again */
+.play-live .play-piece { will-change: transform; }
+.play-pile .play-piece { touch-action: none; }
+.play-window { background: #e8e8ea; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.play-print { background: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+.play-in { animation: play-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes play-in { from { opacity: 0; transform: translateY(14px); } }
+/* the menu steps aside while a piece is open */
+header { transition: visibility 0.2s; }
+html:has(.play-closer[open]) header { visibility: hidden; }
