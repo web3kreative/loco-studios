@@ -136,7 +136,16 @@ export function Playground() {
     if (animated) live(true);
     PIECES.forEach((p, i) => {
       const el = els.current[p.id]!;
-      const to = css(p, next.poses[p.id]);
+      const place = next.poses[p.id];
+      if (!place) {
+        // not in the tidy view: it drops off the bottom of the screen
+        if (!animated || grid) return;
+        const at = was[p.id];
+        const gone = css(p, { ...at, y: window.scrollY + screen + p.h, a: at.a + (i % 2 ? 0.7 : -0.7) });
+        flight.current.push(el.animate({ transform: [css(p, at), gone], visibility: ["visible", "visible"] }, { duration: 600, delay: i * 8, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)", fill: "backwards" }));
+        return;
+      }
+      const to = css(p, place);
       el.style.transform = to;
       if (!animated) return;
       flight.current.push(el.animate({ transform: [css(p, was[p.id]), to] }, { duration: 900, delay: i * 16, easing: EASE, fill: "backwards" }));
@@ -165,6 +174,7 @@ export function Playground() {
     const { H } = room();
     const from: Record<string, Pose> = {};
     for (const p of PIECES) {
+      if (!grid?.poses[p.id]) continue;
       const at = poseNow(p.id);
       at.y -= down;
       // what is on the screen falls from where it is; the rest comes in from above
@@ -321,7 +331,7 @@ export function Playground() {
                 <span className="hidden pointer-coarse:inline">Drag them, or tap one to look closer.</span>
               </>
             ) : (
-              "The same pieces, lined up so you can see everything in one go."
+              "The websites and posts, lined up so you can see them all in one go."
             )}
           </p>
         </div>
@@ -359,7 +369,7 @@ export function Playground() {
           onClick={(e) => onPick(p, e.detail === 0)}
           onDragStart={(e) => e.preventDefault()}
           className="play-piece block rounded-[10px] text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
-          style={{ width: p.w, height: p.h, opacity: ready ? 1 : 0, visibility: open?.id === p.id ? "hidden" : undefined }}
+          style={{ width: p.w, height: p.h, opacity: ready ? 1 : 0, visibility: open?.id === p.id || (grid && !grid.poses[p.id]) ? "hidden" : undefined }}
         >
           <PieceArt piece={p} playing={ready && !open} />
         </button>
@@ -375,7 +385,7 @@ export function Playground() {
         {named}
       </div>
 
-      {open && <Closer piece={open} onGo={setOpen} onClosed={onClosed} poseOf={onScreen} />}
+      {open && <Closer piece={open} among={grid ? PIECES.filter((p) => grid.poses[p.id]) : PIECES} onGo={setOpen} onClosed={onClosed} poseOf={onScreen} />}
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { PIECES, type Piece } from "@/lib/playground";
+import type { Piece } from "@/lib/playground";
 import type { Pose } from "./layout";
 import { film, Lights, src } from "./piece";
 
@@ -78,6 +78,8 @@ function Movie({ piece: p }: { piece: Piece }) {
 
 type Props = {
   piece: Piece;
+  /** The pieces that the next and previous buttons go through. */
+  among: Piece[];
   onGo: (p: Piece) => void;
   onClosed: () => void;
   /** Where that piece lies on the screen right now. */
@@ -85,7 +87,7 @@ type Props = {
 };
 
 /** One piece, lifted out of the pile and opened. */
-export function Closer({ piece: p, onGo, onClosed, poseOf }: Props) {
+export function Closer({ piece: p, among, onGo, onClosed, poseOf }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const media = useRef<HTMLDivElement>(null);
@@ -155,7 +157,7 @@ export function Closer({ piece: p, onGo, onClosed, poseOf }: Props) {
   const go = (dir: 1 | -1) => {
     if (closing.current) return;
     turn.current = dir;
-    onGo(PIECES[(PIECES.indexOf(p) + dir + PIECES.length) % PIECES.length]);
+    onGo(among[(among.indexOf(p) + dir + among.length) % among.length]);
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "ArrowRight") go(1);

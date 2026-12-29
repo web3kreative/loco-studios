@@ -17,7 +17,7 @@ export const margin = (W: number) => (W < 768 ? 20 : Math.max(W < 1200 ? 32 : 64
 /** How big the pieces are in the pile: they fill the same share of the free space on every screen. */
 export const pileScale = (W: number, H: number, top: number) => Math.min(1.25, Math.max(0.36, (W < 1024 ? 0.00086 : 0.00092) * Math.sqrt(W * Math.max(260, H - top))));
 
-/** Lines everything up below `top`. */
+/** Lines up the websites and posts below `top`. The 3D things only live in the pile. */
 export function tidy(W: number, top: number): Tidy {
   const m = margin(W);
   const C = W - 2 * m;
@@ -64,22 +64,6 @@ export function tidy(W: number, top: number): Tidy {
     }
     y += 24;
   };
-  /** Small things stand on one line. Even columns, or even gaps when there is room for everything at full size. */
-  const shelf = (list: Piece[][], grow: number, even: boolean) => {
-    for (const row of list) {
-      const h = Math.max(...row.map((p) => p.h)) * grow;
-      const cells = row.map((p) => (even ? C / row.length : Math.max(p.w * grow, 96)));
-      const gap = even ? 0 : (C - cells.reduce((a, b) => a + b, 0)) / (row.length - 1);
-      let x = m;
-      row.forEach((p, i) => {
-        const w = even ? Math.min(p.w * grow, cells[i] - 12) : p.w * grow;
-        place(p, x, y + h - (p.h * w) / p.w, w);
-        label(p, x, y + h + (phone ? 10 : 20), cells[i]);
-        x += cells[i] + gap;
-      });
-      y += h + (phone ? 76 : 100);
-    }
-  };
 
   head("sites", "Websites");
   if (phone) columns(of("site"));
@@ -87,10 +71,6 @@ export function tidy(W: number, top: number): Tidy {
   head("posts", "Posts and covers");
   if (phone) columns(of("post"));
   else rows(chunk(of("post"), [3, 4, 4]));
-  head("things", "Small things");
-  if (phone) shelf(chunk(of("thing"), [3, 3, 3]), 0.8, true);
-  else if (W < 1200) shelf(chunk(of("thing"), [4, 5]), 1, true);
-  else shelf([of("thing")], 1.08, false);
   out.height = Math.round(y + (phone ? 20 : 40));
   return out;
 }
