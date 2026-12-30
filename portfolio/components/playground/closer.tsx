@@ -86,20 +86,20 @@ type Props = {
   poseOf: (id: string) => Pose;
 };
 
-/** One piece, lifted out of the pile and opened. */
+/** One piece, lifted off the wall and opened. */
 export function Closer({ piece: p, among, onGo, onClosed, poseOf }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  const turn = useRef(0); // -1 or 1 when it was reached with the arrows, 0 when it was picked from the pile
+  const turn = useRef(0); // -1 or 1 when it was reached with the arrows, 0 when it was picked from the wall
   const closing = useRef(false);
   const [view, setView] = useState(() => ({ W: window.innerWidth, H: window.innerHeight }));
   const { w, h, bar, maxW, maxH } = sizeOf(p, view.W, view.H);
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /** The transform that puts the opened piece exactly over the one in the pile. */
+  /** The transform that puts the opened piece exactly over the one on the wall. */
   const overPiece = () => {
     const at = poseOf(p.id);
     const el = media.current!;

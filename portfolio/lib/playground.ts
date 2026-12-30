@@ -7,7 +7,7 @@ export type Piece = {
   name: string;
   kind: string;
   group: Group;
-  /** Size of the piece in Figma: the pile and the tidy view scale it from here. */
+  /** Size of the piece in Figma: the hall and the list scale it from here. */
   w: number;
   h: number;
   /** Size of the picture file. */
@@ -24,7 +24,7 @@ const site = (id: string, name: string, w: number, h: number, size: Piece["size"
 const post = (id: string, name: string, kind: string, w: number, h: number, size: Piece["size"]): Piece => ({ id, name, kind, group: "post", w, h, size });
 const thing = (id: string, name: string, w: number, h: number, size: Piece["size"], kind = "3D"): Piece => ({ id: `o-${id}`, name, kind, group: "thing", w, h, size });
 
-// In the order of the tidy view, which is also the order of the next and previous buttons.
+// In the order of the list.
 export const PIECES: Piece[] = [
   site("rethinkk", "Rethinkk", 310, 250, [1272, 700], { video: true }),
   site("numen", "Numen", 300, 243, [1100, 792], { page: [1110, 4100], top: true }),
@@ -56,8 +56,11 @@ export const PIECES: Piece[] = [
   thing("person", "Person charm", 66, 200, [297, 900]),
 ];
 
-/** Wide things land first and small ones on top of them, so the pile holds and nothing gets buried. */
-export const DROP_ORDER = [
-  "goichi", "rethinkk", "raydium", "atlus", "aries-sell", "blackbull", "adulthood", "o-card", "lively", "before", "tradyn", "shade", "o-usdc",
-  "create", "ai-job", "gainzalgo", "aries-unsold", "o-figma", "bennu", "o-rocket", "o-keys", "o-sun", "o-medal", "o-cursor", "o-person", "numen",
-];
+/** The websites and posts in the order you walk past them. */
+export const WALL = [
+  "rethinkk", "create", "adulthood", "numen", "gainzalgo", "before", "goichi", "shade", "bennu",
+  "lively", "raydium", "ai-job", "atlus", "aries-unsold", "tradyn", "blackbull", "aries-sell",
+].map((id) => PIECES.find((p) => p.id === id)!);
+
+/** The 3D things, which hang on the other side of the hall. */
+export const THINGS = ["figma", "usdc", "sun", "rocket", "medal", "keys", "cursor", "card", "person"].map((id) => PIECES.find((p) => p.id === `o-${id}`)!);

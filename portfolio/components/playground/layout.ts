@@ -14,10 +14,7 @@ const chunk = <T,>(list: T[], sizes: number[]) => {
 /** The side margin of the page, shared with the headline (see .play-pad in globals.css). */
 export const margin = (W: number) => (W < 768 ? 20 : Math.max(W < 1200 ? 32 : 64, (W - 1312) / 2));
 
-/** How big the pieces are in the pile: they fill the same share of the free space on every screen. */
-export const pileScale = (W: number, H: number, top: number) => Math.min(1.25, Math.max(0.36, (W < 1024 ? 0.00086 : 0.00092) * Math.sqrt(W * Math.max(260, H - top))));
-
-/** Lines up the websites and posts below `top`. The 3D things only live in the pile. */
+/** Lines up the websites and posts below `top`. The 3D things only live in the hall. */
 export function tidy(W: number, top: number): Tidy {
   const m = margin(W);
   const C = W - 2 * m;
