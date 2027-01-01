@@ -8,7 +8,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"], style: ["nor
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Alimi Akin, Product Designer for Startups", template: `%s | ${NAME}` },
+  title: { default: "Alimi Akin, Product and Web Designer", template: `%s | ${NAME}` },
   authors: [{ name: NAME, url: SITE }],
   creator: NAME,
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },

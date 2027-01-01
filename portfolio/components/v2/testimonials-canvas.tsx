@@ -238,7 +238,7 @@ export function TestimonialsCanvas() {
           <Label>Testimonials</Label>
           <SectionTitle>What people say</SectionTitle>
         </div>
-        <p className="max-w-[360px] text-base leading-normal tracking-[-0.3px] text-white/60">A few words from founders and teammates I&apos;ve worked with, in their own words.</p>
+        <p className="max-w-[360px] text-base leading-normal tracking-[-0.3px] text-white/60">A few words from people I&apos;ve worked with, in their own words.</p>
       </Reveal>
 
       <div
